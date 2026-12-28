@@ -12,6 +12,7 @@
 .dy-track,.dy-ink{height:9px;border-radius:20px;background:var(--dy-rail)}
 .dy-ink{background:var(--dy-main)}
 .dy-status{font-size:14px;color:var(--dy-main);margin:8px 0 20px;font-weight:600}
+.dy-credit{display:block;color:var(--dy-note);margin-top:5px;font-size:13px;font-weight:450;line-height:1.45;letter-spacing:normal}
 .dy-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;color:var(--dy-note);font-size:13px;border-block:1px solid var(--dy-edge);padding:16px 0}
 .dy-pair strong{display:block;color:var(--dy-text);font-size:21px;letter-spacing:-.04em;font-weight:620}
 .dy-form{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}

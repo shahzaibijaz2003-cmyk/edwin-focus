@@ -2,11 +2,15 @@
    schedules another occurrence. No background job or device alert is created. */
 (function () {
   'use strict';
+  const Daily=typeof module!=='undefined' && module.exports ? require('./daily.js') : globalThis.EdwinDaily;
   const labels = {
     priority: ['Priority','Ahmiyat'], normal: ['Normal','Aam'], high: ['High','Zaroori'], low: ['Low','Kam'],
     repeat: ['Repeat','Dohraayein'], once: ['Never','Nahi'], daily: ['Daily','Rozana'],
     weekdays: ['Mon to Fri','Peer se Jumma'], weekly: ['Weekly','Har haftay'],
     due: ['Due date','Aakhri tareekh'], today: ['Today','Aaj'], tomorrow: ['Tomorrow','Kal'],
+    checks: ['Checklist','Chhotay kaam'], addCheck: ['Add a step','Naya qadam'],
+    step: ['Step','Qadam'], drop: ['Remove step','Qadam hataayein'],
+    tick: ['Completed step','Mukammal qadam'],
     overdue: ['Overdue','Der ho gayi'], clear: ['Clear','Hataayein'],
     hint: ['Due dates don’t send alerts.','Sirf tareekh lagane se alert nahi aata.'],
     repeatHint: ['Finishing this task adds its next date to the queue. Alerts are separate.',
@@ -41,7 +45,7 @@
     }
     return shift(base,days);
   }
-  function finish(state,today=localDay()) {
+  function finish(state,today=localDay(),now=Date.now()) {
     const task = state.tasks[0];
     if (!task) return false;
     const due = nextDate(task,today);
@@ -53,8 +57,12 @@
         while (used.has(id)) id++;
         task.series = id;
       }
-      state.tasks.push({...task,due});
+      const next={...task,due};
+      delete next.uid;
+      if (task.checks) next.checks=task.checks.map(({label})=>({label,done:false}));
+      state.tasks.push(next);
     }
+    Daily.partial(state,now);
     state.done.push(state.tasks.shift());
     return true;
   }
@@ -66,7 +74,9 @@
       const hasNewer = state.done.slice(index).some(t=>t.series===item.series);
       const slot = state.tasks.findIndex(t=>t.series===item.series &&
         t.title===item.title && t.step===item.step && t.minutes===item.minutes &&
-        t.priority===item.priority && t.repeat===item.repeat);
+        t.priority===item.priority && t.repeat===item.repeat &&
+        (t.checks?.length||0)===(item.checks?.length||0) &&
+        (!t.checks || t.checks.every((step,i)=>!step.done && step.label===item.checks[i].label)));
       if (!hasNewer && slot>=0) {
         state.tasks[slot] = item;
         return;
@@ -77,7 +87,7 @@
     state.tasks.push(item);
   }
   function matches(task,query,filter,today) {
-    if (query && !(task.title+' '+task.step).toLowerCase().includes(query.trim().toLowerCase())) return false;
+    if (query && ![task.title,task.step,...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
     switch(filter) {
       case 'important': return task.priority==='high';
       case 'today': return task.due===today;
@@ -98,6 +108,56 @@
   function options(select,keys,t,value) {
     select.replaceChildren(...keys.map(k=>new Option(t(k),k)));
     select.value = value;
+  }
+  function editChecks(task,t) {
+    const box=el('details','task-check-edit'), legend=el('summary','',t('checks'));
+    const rows=el('div',''), add=el('button','mini','+ '+t('addCheck'));
+    rows.id='task-checks';
+    add.type='button';
+    box.append(legend,rows,add);
+    function number() {
+      Array.from(rows.children).forEach(({children:[tick,label,drop]},i)=>{
+        label.placeholder=t('step')+' '+(i+1);
+        label.setAttribute('aria-label',label.placeholder);
+        tick.setAttribute('aria-label',t('tick')+' '+(i+1));
+        drop.setAttribute('aria-label',t('drop')+' '+(i+1));
+      });
+      add.disabled=rows.children.length>=12;
+    }
+    function append(step) {
+      if (rows.children.length>=12) return;
+      const line=el('div','task-check-line'), tick=el('input',''), label=el('input',''), drop=el('button','','×');
+      tick.type='checkbox';
+      tick.checked=!!step?.done;
+      label.type='text';
+      label.maxLength=100;
+      label.dir='auto';
+      label.value=step?.label||'';
+      label.onkeydown=e=>{
+        if (e.key!=='Enter' || e.isComposing) return;
+        e.preventDefault();
+        if (label.value.trim()) append();
+      };
+      drop.type='button';
+      drop.onclick=()=>{
+        const target=line.nextElementSibling || line.previousElementSibling;
+        line.remove();
+        number();
+        (target?.children[1]||add).focus();
+      };
+      line.append(tick,label,drop);
+      rows.append(line);
+      number();
+      if (!step) label.focus();
+    }
+    add.onclick=()=>append();
+    if (task?.checks) {
+      task.checks.forEach(append);
+      box.open=true;
+    } else box.ontoggle=()=>{
+      if (box.open && !rows.children.length && box.isConnected) append();
+    };
+    return box;
   }
   function open(task,lang) {
     const t = words(lang), root = $('taskExtras');
@@ -133,7 +193,7 @@
       b.onclick=()=>{ due.value=name==='clear'?'':shift(localDay(),name==='today'?0:1);update(); };
       shortcuts.append(b);
     }
-    root.append(shortcuts,hint);
+    root.append(shortcuts,hint,editChecks(task,t));
     due.oninput=repeat.onchange=update;
     $('kind').addEventListener('change',update);
     $('editor').addEventListener('close',()=>$('kind').removeEventListener('change',update),{once:true});
@@ -146,6 +206,9 @@
     if(priority!=='normal') item.priority=priority;
     if(due) item.due=due;
     if(repeat!=='once') item.repeat=repeat;
+    const checks=Array.from($('task-checks').children,({children:[tick,field]})=>
+      ({label:field.value.trim(),done:tick.checked})).filter(step=>step.label);
+    if (checks.length) item.checks=checks;
   }
   function decorate(row,task,t,today) {
     const title=row.querySelector('.title');
@@ -168,7 +231,30 @@
     title.setAttribute('aria-label',(title.title||task.title)+', '+desc);
     title.append(box);
   }
-  function refresh(state) {
+  function showChecks(row,task,t,save,first) {
+    const prev=row.querySelector('.task-check-view');
+    const box=el('details','task-check-view'), legend=el('summary','');
+    const amount=()=>{legend.textContent=t('checks')+' · '+task.checks.filter(step=>step.done).length+' / '+task.checks.length;};
+    amount();
+    box.open=prev ? prev.open : first;
+    box.append(legend);
+    for (const step of task.checks) {
+      const line=el('label',''), tick=el('input',''), name=el('span','',step.label);
+      name.dir='auto';
+      tick.type='checkbox';
+      tick.checked=step.done;
+      tick.onchange=()=>{
+        step.done=tick.checked;
+        amount();
+        save();
+      };
+      line.append(tick,name);
+      box.append(line);
+    }
+    if (prev) prev.replaceWith(box);
+    else row.append(box);
+  }
+  function refresh(state,save) {
     const t=words(state.lang), root=$('taskTools'), today=localDay();
     const rows=Array.from($('pending').children);
     if(!state.tasks.length) {
@@ -176,7 +262,11 @@
       root.replaceChildren();
       return;
     }
-    state.tasks.forEach((task,i)=>{ if(rows[i])decorate(rows[i],task,t,today); });
+    state.tasks.forEach((task,i)=>{
+      if(!rows[i]) return;
+      decorate(rows[i],task,t,today);
+      if(task.checks) showChecks(rows[i],task,t,save,i===0);
+    });
     let search=$('task-search'), filter=$('task-filter'), reset=$('task-clear'), info=$('task-status');
     if(!search) {
       search=el('input','');search.id='task-search';search.type='search';search.maxLength=140;search.dir='auto';
