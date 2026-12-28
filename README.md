@@ -38,7 +38,18 @@ Choose **Backup & restore** to download a plain JSON copy of the active queue, c
 
 A compatible v0.3 workspace can be loaded explicitly if the browser exposes it in the same storage location. Its original copy stays in place. The application cannot discover data in another browser profile or at an isolated file address.
 
-The timer uses the device clock to calculate elapsed time when reopened. Changing that clock can affect the result. Neither edition has a background alarm or cross-device sync.
+The timer uses the device clock to calculate elapsed time when reopened. Changing that clock can affect the result. The countdown does not schedule a background alert. Workspaces do not sync across devices.
+
+## Phone reminders on the web
+
+Open **Reminders** on the Focus screen for a single task. To use the times in a plan, build the schedule and choose **Remind me of tasks**. Check your local time and upcoming tasks. Breaks and past start times are skipped.
+
+- **Set device reminders** uses Web Push. On iPhone or iPad with iOS/iPadOS 16.4 or newer, use Safari → Share → Add to Home Screen, then open the new icon. On Android try Chrome. Allow notifications on the device and enable lock screen alerts. Set a test a few minutes ahead and close the page. A locked phone can receive alerts with an internet connection. Power, Focus settings, browser restrictions and network delays can affect delivery. Notifications are best effort, with the schedule checked once a minute when active.
+- **Download calendar alerts (.ics)** works independently. Import the file into a compatible calendar, check the date, local time and alert at the start of the event, then enable calendar notifications. The calendar provider may sync imported task names. Avoid duplicate imports. The ordinary **Save .ics** export is unchanged.
+- The web planner checks whether the scheduling service is running when you open Reminders. If unavailable, use calendar alerts. Scheduling up to 50 alerts within 30 days sends the browser push address, due times and a random cancellation token to the reminder service, separate from usage sharing. The service stores a keyed digest of the token and removes completed or expired schedules when the clock runs. The push provider receives a wake-up without task text. The device reads titles locally for display, including on a lock screen.
+- Cancel scheduled notifications in **Reminders** before clearing browser data. Editing or clearing tasks, restoring a backup or turning usage sharing off does not cancel separate alerts. Calendar imports are managed in your calendar.
+
+**Roman Urdu.** Aik kaam ke liye **Yaad dehani** kholein. Pooray mansoobay ke liye **Kaam yaad dilayein** dabayein. Waqt dekh kar device alerts ki ijazat dein. iPhone par pehle Safari se Home Screen par icon lagayein aur usi se EDWIN kholein. Agar khudkaar alerts band hon to calendar file import kar ke alert check karein.
 
 ## Privacy and usage sharing
 
