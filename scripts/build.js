@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, 'src', file), 'utf8').replace(/\r\n/g, '\n').trimEnd();
-const html = read('index.html').replace(/<!-- bundle:([\w.-]+) -->/g, (_, file) => {
+const offline = read('index.html').replace(/<!-- bundle:([\w.-]+) -->/g, (_, file) => {
   if (file === 'license') {
     const notice = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
     if (notice.includes('--')) throw new Error('Invalid license comment');
@@ -17,6 +17,7 @@ const html = read('index.html').replace(/<!-- bundle:([\w.-]+) -->/g, (_, file) 
   throw new Error('Invalid bundle entry ' + file);
 }) + '\n';
 for (const name of ['dist/EDWIN-Focus.html','docs/index.html']) {
+  const html = name==='docs/index.html' ? require('./online.js').hosted(offline) : offline;
   const out = path.join(root,name);
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n') !== html) {
