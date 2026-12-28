@@ -549,6 +549,28 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 @media(max-width:420px){nav button svg{display:none}.ef-foot{gap:2px 12px}.ef-dialog{padding:17px}.ef-stars button[data-score]{width:38px}}
 
 
+#rem-next{display:flex;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:13px 18px;gap:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 2px 6px #143b2c04}
+#rem-next:hover{border-color:var(--leaf)}
+#rem-next .rem-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--wash);color:var(--leaf)}
+#rem-next .rem-mark svg{width:21px;height:21px}
+.rem-caption{display:flex;gap:3px;flex-direction:column;flex:1;min-width:0}
+.rem-caption small{font-size:12px;font-weight:400;color:var(--muted)}
+#rem-next-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.rem-timing{display:grid;gap:4px;text-align:right;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+#rem-left{font-weight:700;font-size:15px;color:var(--leaf)}
+#rem-next .rem-jump{flex:none;color:var(--leaf);width:16px;height:16px}
+#rem-count{margin-left:5px;font-weight:700;color:var(--leaf)}
+#rem-list-head{scroll-margin:20px}
+@media(max-width:600px){
+ #rem-next{padding:11px 12px;gap:9px;margin-bottom:12px;border-radius:14px}
+ #rem-next-title{font-size:14px}
+ #rem-left{font-size:13px}
+ .rem-timing,.rem-caption small{font-size:11px}
+ #rem-next .rem-mark{height:33px;width:33px}
+ #rem-next .rem-jump{display:none}
+}
+@media(max-width:360px){#rem-next .rem-mark{display:none}}
+
 .rem-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 #rem-open{background:#e2ece4;color:#195544;min-height:40px;padding:8px 13px}
 #rem-open:hover{background:#d6e5d8}
@@ -626,6 +648,13 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   <div id="warning" class="warning" role="alert" hidden></div>
   <section id="desk">
     <div class="meta"><span class="today"><span data-icon="plan"></span><span id="date"></span></span><div class="rem-meta"><span id="local"></span><button type="button" id="rem-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg><span data-rem="heading"></span></button></div></div>
+    
+    <button id="rem-next" type="button" aria-haspopup="dialog" hidden>
+      <span class="rem-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg></span>
+      <span class="rem-caption"><small><span data-rem="next"></span><span id="rem-count"></span></small><b dir="auto" id="rem-next-title"></b></span>
+      <span class="rem-timing"><b id="rem-left"></b><time id="rem-due"></time></span>
+      <svg class="rem-jump" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
     <section class="view" aria-labelledby="headline">
       <div class="art" aria-hidden="true"></div>
       <button id="expand" class="icon"></button>
@@ -732,7 +761,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
  <div class="ef-choices"><button type="button" data-choice="no" data-copy="no"></button><button type="button" data-choice="yes" data-copy="yes"></button></div>
 </aside>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.6.0 · Web</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.6.1 · Web</span>
     <div class="ef-foot"><button class="mini" type="button" data-privacy data-copy="privacy"></button><button class="mini" id="data" data-icon="save" data-t="data"></button>
   </div></footer>
 </main>
@@ -810,7 +839,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     <p class="hint" data-rem="apple"></p>
     <p class="hint" data-rem="guide"></p>
   </details>
-  <div class="rem-group"><h3 data-rem="upcoming"></h3>
+  <div class="rem-group"><h3 id="rem-list-head" tabindex="-1" data-rem="upcoming"></h3>
     <p class="hint" data-rem="independent"></p>
     <div id="rem-existing"></div>
     <button class="risk outline" id="rem-all" type="button" data-rem="clear" hidden></button>
@@ -1855,16 +1884,59 @@ globalThis.EdwinSharing=(function mount(endpoint,translations,sharing) {
 });
 </script>
 <script>
-globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy){
+globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,compute=nextReminder){
  const el=id=>document.getElementById('rem-'+id), dialog=el('dialog');
  const lang=()=>document.documentElement.lang.startsWith('ur')?'ur':'en';
  const t=k=>copy[k][lang()==='ur'?1:0];
  const P=globalThis.EdwinPlan;
  let client,plan=null,busy=false,ready=false,checked=0,opened=0,submitted=false;
  try{client=reminderClient(endpoint)}catch{client=null}
+ // This panel only reads existing local alarms. It never requests push permission.
+ let saved=[],refreshId=0,timerId=null;
+ function paint(){
+  if(timerId!==null)clearTimeout(timerId);
+  timerId=null;
+  const now=Date.now(),next=compute(saved,now,lang());
+  el('next').hidden=!next;
+  if(!next){el('next-title').textContent='';return}
+  const {item,label,count}=next;
+  const at=new Date(item.at),today=new Date(now),tomorrow=new Date(now);
+  tomorrow.setDate(today.getDate()+1);
+  const day=at.toDateString()===today.toDateString()?t('today'):
+    at.toDateString()===tomorrow.toDateString()?t('tomorrowLabel'):
+    at.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const write=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
+  write('next-title',item.title);
+  write('count',count>1?'+'+(count-1):'');
+  write('left',label);
+  write('due',day+' · '+at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}));
+  el('due').dateTime=at.toISOString();
+  if(document.hidden)return;
+  const ms=item.at-now,unit=ms<=60000?1000:60000;
+  timerId=setTimeout(()=>{
+   if(Date.now()>=item.at && dialog.open && !busy)list(el('existing'),saved.filter(row=>row.at>Date.now()),true);
+   paint();
+  },ms%unit||unit);
+ }
+ function remember(rows){
+  refreshId++;
+  saved=rows;
+  paint()
+ }
+ async function refresh(){
+  if(!client||busy||document.hidden)return;
+  const id=++refreshId;
+  try{
+   const records=await client.list();
+   if(id!==refreshId||busy)return;
+   remember(records);
+   if(dialog.open)list(el('existing'),records,true)
+  }catch{if(id===refreshId)remember([])}
+ }
  function translate(){
   document.querySelectorAll('[data-rem]').forEach(n=>n.textContent=t(n.dataset.rem));
   el('close').setAttribute('aria-label',t('close'));
+  paint();
  }
  const say=(key,error=false)=>{
   el('message').textContent=key?t(key):'';
@@ -1935,7 +2007,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
    busy=true;update();say('saving');
    // add runs synchronously up to its own permission request in the click task.
    const next=await (id===undefined?client.add(selection().alerts):client.remove(id));
-   list(el('existing'),next,true);submitted=id===undefined;
+   remember(next);list(el('existing'),next,true);submitted=id===undefined;
    say(submitted?'saved':'removed')
   }catch(error){
    if(['inactive','offline','denied'].includes(error?.message))availability(error.message);
@@ -1978,7 +2050,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   else {submitted=false;update();say('')}
  };
  el('close').onclick=()=>dialog.close();
- function open(task,schedule){
+ function open(task,schedule,showList=false){
   translate();plan=schedule||null;ready=false;submitted=false;say('');
   el('many').hidden=!plan;el('single').hidden=!!plan;
   if(plan){
@@ -1993,10 +2065,23 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   el('existing').replaceChildren();el('all').hidden=true;
   retry();dialog.showModal();dialog.scrollTop=0;
   const current=++opened;
+  if(showList){
+   list(el('existing'),saved.filter(r=>r.at>Date.now()),true);
+   el('list-head').focus({preventScroll:true});
+   el('list-head').scrollIntoView({block:'start'})
+  }
   if(client)Promise.resolve().then(()=>client.list()).then(records=>{
-   if(current===opened&&!busy&&!submitted){list(el('existing'),records,true);update()}
+   if(current===opened&&!busy&&!submitted){remember(records);list(el('existing'),records,true);update()}
   }).catch(()=>{if(current===opened&&!busy&&!submitted)el('existing').textContent=t('listFail')})
  }
+ el('next').onclick=()=>open(null,null,true);
+ document.addEventListener?.('visibilitychange',()=>{
+  if(document.hidden){if(timerId!==null)clearTimeout(timerId);timerId=null}
+  else {paint();refresh()}
+ });
+ globalThis.addEventListener?.('pageshow',event=>{if(event.persisted)refresh()});
+ globalThis.addEventListener?.('focus',refresh);
+ refresh();
  return {open,translate}
 })("https://edwin-focus-intake.gloriousotter3.chatgpt.site",function reminderClient(endpoint) {
   const api=(endpoint==='self'?location.origin:endpoint)+'/v1/reminders';
@@ -2196,7 +2281,22 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     alerts.push({at:+local,title:row.name,lang});
   }
   return {date,tasks,alerts};
-},{"heading":["Reminders","Yaad dehani"],"plan":["Remind me of tasks","Kaam yaad dilayein"],"planHint":["Upcoming tasks only, in local time. Breaks and past start times are skipped.","Sirf aanay walay kaam, aap ke maqami waqt par. Waqfay aur guzray huay auqaat shaamil nahi."],"title":["Reminder title","Yaad dehani ka naam"],"example":["Focus time","Kaam ka waqt"],"time":["Local date and time","Maqami tareekh aur waqt"],"five":["+5 min","+5 min"],"fifteen":["+15 min","+15 min"],"hour":["+1 hour","+1 ghanta"],"tomorrow":["Tomorrow 9 am","Kal subah 9 bajay"],"retry":["Retry availability","Dobara check karein"],"close":["Close reminders","Band karein"],"send":["Set device reminders","Device par yaad dehani lagayein"],"calendar":["Download calendar alerts (.ics)","Calendar alerts lein (.ics)"],"notice":["Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay on this device and may appear on the lock screen. Alerts can arrive late.","Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai."],"help":["iPhone and calendar setup","iPhone aur calendar ki madad"],"apple":["On iPhone, open EDWIN in Safari, tap Share, choose Add to Home Screen and open the new icon. Set a device reminder there and allow notifications.","iPhone par Safari mein EDWIN kholein. Share mein Add to Home Screen dabayein. Naye icon se EDWIN khol kar yaad dehani lagayein aur notifications ki ijazat dein."],"guide":["Import the .ics file once in your calendar. Check local times and turn on alerts. Calendar files include titles and may sync to your calendar account. Skip duplicate imports.","Calendar mein .ics file aik baar import karein. Maqami waqt check karein aur alerts on karein. File mein naam bhi hote hain jo calendar account par sync ho sakte hain."],"upcoming":["Device reminders","Device ki yaad dehaniyan"],"independent":["Changing a task or plan does not cancel alerts. Cancel device alerts here and imported events in your calendar.","Kaam ya mansooba badalne se alerts band nahi hote. Device alerts yahan se aur calendar ke alerts apne calendar se hatayein."],"cancel":["Cancel","Hatayein"],"clear":["Cancel all device alerts","Saari yaad dehaniyan hatayein"],"confirm":["Cancel all EDWIN reminders on this browser?","Is browser par EDWIN ki saari yaad dehaniyan hata dein?"],"checking":["Checking device alerts…","Device check ho raha hai…"],"ready":["Set up to 50 reminders in the next 30 days. Allow notifications when prompted.","Aglay 30 din mein 50 tak yaad dehaniyan laga sakte hain. Poochne par notifications ki ijazat dein."],"inactive":["Device reminders are temporarily unavailable. Try again in a minute or use calendar alerts.","Device alerts filhaal dastiyab nahi. Aik minute baad dobara check karein ya Calendar alerts lein."],"unsupported":["This browser does not support device alerts. Use calendar alerts.","Is browser par device alerts mumkin nahi. Calendar alerts lein."],"offline":["Device alerts need a connection. Reopen when online, or download calendar alerts.","Device alerts ke liye internet chahiye. Dobara online kholein ya calendar alerts lein."],"denied":["Notifications are blocked. Allow them in device or browser settings, then reopen. Calendar alerts are available too.","Notifications band hain. Device ya browser ki settings se ijazat de kar dobara kholein. Calendar alerts bhi le sakte hain."],"invalid":["Check the title and time. Device alerts must be within 30 days.","Naam aur waqt check karein. Device alerts aglay 30 din ke andar hone chahiye."],"gap":["This local time does not exist when the clock changes. Choose another time.","Ghadi badalne ki wajah se yeh waqt mumkin nahi. Doosra waqt chunein."],"full":["Only 50 device reminders can be active. Cancel some or use calendar alerts.","Sirf 50 device alerts lag sakte hain. Kuch hatayein ya calendar alerts lein."],"past":["Choose a future time.","Aanay wala waqt chunein."],"noPlan":["No future starts. Change your plan and build it again.","Koi aisa kaam nahi jo baad mein shuru ho. Waqt badal kar mansooba dobara banayein."],"empty":["No upcoming device alerts.","Koi yaad dehani baqi nahi."],"listFail":["Could not check existing device alerts.","Pehle se lagay alerts check nahi ho sakay."],"saving":["Saving…","Save ho raha hai…"],"saved":["Device reminders set.","Yaad dehani laga di gayi."],"removed":["Device alert cancelled.","Yaad dehani hata di gayi."],"failed":["Could not confirm the change. Check your connection and reopen reminders.","Tabdeeli ki tasdeeq nahi hui. Internet check kar ke dobara kholein."]});
+},{"next":["Next reminder","Agli yaad dehani"],"today":["Today","Aaj"],"tomorrowLabel":["Tomorrow","Kal"],"heading":["Reminders","Yaad dehani"],"plan":["Remind me of tasks","Kaam yaad dilayein"],"planHint":["Upcoming tasks only, in local time. Breaks and past start times are skipped.","Sirf aanay walay kaam, aap ke maqami waqt par. Waqfay aur guzray huay auqaat shaamil nahi."],"title":["Reminder title","Yaad dehani ka naam"],"example":["Focus time","Kaam ka waqt"],"time":["Local date and time","Maqami tareekh aur waqt"],"five":["+5 min","+5 min"],"fifteen":["+15 min","+15 min"],"hour":["+1 hour","+1 ghanta"],"tomorrow":["Tomorrow 9 am","Kal subah 9 bajay"],"retry":["Retry availability","Dobara check karein"],"close":["Close reminders","Band karein"],"send":["Set device reminders","Device par yaad dehani lagayein"],"calendar":["Download calendar alerts (.ics)","Calendar alerts lein (.ics)"],"notice":["Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay on this device and may appear on the lock screen. Alerts can arrive late.","Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai."],"help":["iPhone and calendar setup","iPhone aur calendar ki madad"],"apple":["On iPhone, open EDWIN in Safari, tap Share, choose Add to Home Screen and open the new icon. Set a device reminder there and allow notifications.","iPhone par Safari mein EDWIN kholein. Share mein Add to Home Screen dabayein. Naye icon se EDWIN khol kar yaad dehani lagayein aur notifications ki ijazat dein."],"guide":["Import the .ics file once in your calendar. Check local times and turn on alerts. Calendar files include titles and may sync to your calendar account. Skip duplicate imports.","Calendar mein .ics file aik baar import karein. Maqami waqt check karein aur alerts on karein. File mein naam bhi hote hain jo calendar account par sync ho sakte hain."],"upcoming":["Device reminders","Device ki yaad dehaniyan"],"independent":["Changing a task or plan does not cancel alerts. Cancel device alerts here and imported events in your calendar.","Kaam ya mansooba badalne se alerts band nahi hote. Device alerts yahan se aur calendar ke alerts apne calendar se hatayein."],"cancel":["Cancel","Hatayein"],"clear":["Cancel all device alerts","Saari yaad dehaniyan hatayein"],"confirm":["Cancel all EDWIN reminders on this browser?","Is browser par EDWIN ki saari yaad dehaniyan hata dein?"],"checking":["Checking device alerts…","Device check ho raha hai…"],"ready":["Set up to 50 reminders in the next 30 days. Allow notifications when prompted.","Aglay 30 din mein 50 tak yaad dehaniyan laga sakte hain. Poochne par notifications ki ijazat dein."],"inactive":["Device reminders are temporarily unavailable. Try again in a minute or use calendar alerts.","Device alerts filhaal dastiyab nahi. Aik minute baad dobara check karein ya Calendar alerts lein."],"unsupported":["This browser does not support device alerts. Use calendar alerts.","Is browser par device alerts mumkin nahi. Calendar alerts lein."],"offline":["Device alerts need a connection. Reopen when online, or download calendar alerts.","Device alerts ke liye internet chahiye. Dobara online kholein ya calendar alerts lein."],"denied":["Notifications are blocked. Allow them in device or browser settings, then reopen. Calendar alerts are available too.","Notifications band hain. Device ya browser ki settings se ijazat de kar dobara kholein. Calendar alerts bhi le sakte hain."],"invalid":["Check the title and time. Device alerts must be within 30 days.","Naam aur waqt check karein. Device alerts aglay 30 din ke andar hone chahiye."],"gap":["This local time does not exist when the clock changes. Choose another time.","Ghadi badalne ki wajah se yeh waqt mumkin nahi. Doosra waqt chunein."],"full":["Only 50 device reminders can be active. Cancel some or use calendar alerts.","Sirf 50 device alerts lag sakte hain. Kuch hatayein ya calendar alerts lein."],"past":["Choose a future time.","Aanay wala waqt chunein."],"noPlan":["No future starts. Change your plan and build it again.","Koi aisa kaam nahi jo baad mein shuru ho. Waqt badal kar mansooba dobara banayein."],"empty":["No upcoming device alerts.","Koi yaad dehani baqi nahi."],"listFail":["Could not check existing device alerts.","Pehle se lagay alerts check nahi ho sakay."],"saving":["Saving…","Save ho raha hai…"],"saved":["Device reminders set.","Yaad dehani laga di gayi."],"removed":["Device alert cancelled.","Yaad dehani hata di gayi."],"failed":["Could not confirm the change. Check your connection and reopen reminders.","Tabdeeli ki tasdeeq nahi hui. Internet check kar ke dobara kholein."]},function nextReminder(items,now,lang){
+ const pending=items.filter(row=>Number.isSafeInteger(row?.at)&&row.at>now&&row.at<=8640000000000000);
+ if(!pending.length)return null;
+ const item=pending.reduce((a,b)=>a.at<=b.at?a:b);
+ const ms=item.at-now,minutes=Math.ceil(ms/60000),ur=lang==='ur';
+ const days=Math.floor(minutes/1440),hours=Math.floor(minutes/60)%24,mins=minutes%60;
+ const parts=[];
+ if(ms<60000)parts.push(Math.ceil(ms/1000)+' sec');
+ else{
+  if(days)parts.push(days+(ur?' din':days===1?' day':' days'));
+  if(hours)parts.push(hours+(ur?(hours===1?' ghanta':' ghante'):' hr'));
+  if(mins&&!days)parts.push(mins+' min');
+ }
+ const value=parts.join(' ');
+ return {item,count:pending.length,label:ur?value+' baad':'In '+value};
+});
 </script>
 <script>
 /* EDWIN Focus. Keep user strings in textContent or native form controls. */

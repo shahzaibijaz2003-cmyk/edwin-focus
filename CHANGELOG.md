@@ -1,5 +1,10 @@
 # Changes
 
+## 0.6.1 · 28 December 2026 · Web
+
+- See the next device reminder, local time and time remaining on Focus. Tap the card to manage all upcoming reminders. It shows seconds in the last minute and advances after the scheduled time.
+- The countdown reads the local schedule without asking for notification permission. No new data is sent. The portable edition remains at 0.6.0.
+
 ## 0.6.0 · 28 December 2026
 
 - Start a 5, 25 or 50-minute session in one tap from the redesigned mountain view. Switch to dark mode or hide distractions in focus-only mode.
