@@ -61,7 +61,7 @@ test('only the hosted build includes optional sharing',()=>{
   assert.match(pages,/EdwinSharing\?\.toggle\(state.tasks\[0\]\?\.kind==='task'/);
   assert.doesNotMatch(pages,/<!-- bundle:|innerHTML|document\.write\b|\beval\s*\(/);
   const blocks=[...pages.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(blocks.length,5);
+  assert.equal(blocks.length,6);
   for (const [,body] of blocks) new vm.Script(body);
   const ids=[...pages.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
@@ -69,7 +69,11 @@ test('only the hosted build includes optional sharing',()=>{
     assert.equal(words[key]?.length,2,key);
     assert.ok(words[key].every(v=>v.trim()),key);
   }
-  for (const [,key] of pages.matchAll(/\bel\('([^']+)'\)/g)) assert.ok(ids.includes('ef-'+key),key);
+  for(const [name,prefix] of [['EdwinSharing','ef-'],['EdwinReminders','rem-']]){
+    const body=blocks.find(([,source])=>source.trimStart().startsWith('globalThis.'+name+'='))?.[1];
+    assert.ok(body,name);
+    for(const [,key] of body.matchAll(/\bel\('([^']+)'\)/g))assert.ok(ids.includes(prefix+key),key);
+  }
 });
 
 function experiment() {
