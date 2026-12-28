@@ -4,14 +4,14 @@ A small focus planner for getting back to a task after an interruption. Name the
 
 Use the English or Roman Urdu interface without an account. [Open the web planner](https://shahzaibijaz2003-cmyk.github.io/edwin-focus/) to use its optional feedback and usage sharing features, or download the **offline edition** to work without a connection. Both keep your workspace in your browser.
 
-[Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
+[What’s new in v0.6.0](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
 
 ## Try it in a minute
 
 1. Open the web planner or save [EDWIN-Focus.html](dist/EDWIN-Focus.html) to a stable location and open it in a modern browser. On GitHub, choose **Download raw file** to save the offline edition.
-2. Select **Try an example** for a writing session, or **Add a task** to start with your own work.
-3. Choose **Start timer**. Write a reminder under **Notes** and reload. With storage enabled, the active task, note and remaining time come back.
-4. Choose **Done** when the task is finished. **Completed** lets you return it to the queue. Choose **Just 5 min** if you need a smaller start. **Reset** returns to the task's chosen duration.
+2. On **Focus**, tap **5**, **25** or **50** minutes to start a session. To plan your own task first, add its name, first step and duration, then start the timer.
+3. Write a thought under **Notes** and reload. With storage enabled, your active task, note and remaining time come back. Switch to dark mode for evening work or use the focus-only view to hide distractions.
+4. Choose **Done** when you finish the task. **Completed** lets you return it to the queue. **Reset** returns to the task's chosen duration.
 
 Click a task name to edit it or the arrow beside it to change the order. The first arrow moves the current task to the end. Any other arrow brings that task to the front. Switching away from a timer in progress asks before resetting it.
 
@@ -20,6 +20,18 @@ Click a task name to edit it or the arrow beside it to change the order. The fir
 File apne computer par rakh kar browser mein kholein. Upar **Roman Urdu** chunein. **Kaam jorein** mein ek chhota sa qadam likhein. **Shuru karein** se timer chalega. Doosra khayal aaye to **Khayalat** mein rakh lein. Kaam ke baad **Ho gaya** dabayein. Browser ya file ki jagah badalne se pehle **Backup aur bahaali** se backup lein.
 
 Web par **Nahi, shukriya** chun kar bhi saare kaam kar sakte hain. **Raazdaari** mein ja kar sharing rok sakte hain aur is browser ke istemaal ka record mitwa sakte hain. **Raaye** se maalik ko niji taur par rating, tajweez ya kharabi ki tafseel bhejein. Naam ya zaati maloomat na likhein.
+
+## Organise your queue
+
+- Set a priority and due date when adding or editing a task. Choose **Repeat** for daily, Monday to Friday or weekly tasks. Marking a repeating task **Done** adds its next occurrence to the queue.
+- Search titles and first steps, or filter for today, overdue, upcoming, high-priority or repeating tasks. Search appears with four or more tasks or when a task has a due date, a repeat schedule or a non-default priority.
+- Due dates and repeats do not schedule alerts. On the web, use the bell beside a task to set a reminder for that occurrence.
+
+## Track focus time
+
+Open **Progress** to change the daily goal (60 minutes by default), review seven days at a time and select a day to see its minutes and sessions. Finishing at least one focus countdown each day keeps your streak going. Breaks and tasks marked done early earn no focus minutes.
+
+Minutes count on the local date the timer ends, even if you reopen the planner later. The last 366 active days of totals stay in your browser. You can use Progress with usage sharing turned off.
 
 ## Plan a fixed window
 
@@ -34,7 +46,7 @@ If you have one hour before a shift, enter 60 minutes and one task per line. Wit
 
 The app uses browser local storage. Keep the same path, browser and profile. Some browsers isolate or disable storage for local files. Moving or renaming the file, clearing site data or using private browsing can make saved work unavailable. Use one editing tab at a time. If a second tab changes the data, the stale tab stops saving and displays a warning.
 
-Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas and language choice. **Restore from JSON** validates the backup and asks before replacing your workspace. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
+Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas, language choice, daily goal and progress. **Restore from JSON** validates the backup and asks before replacing your workspace. Earlier v1 backups still work. Backups do not transfer device alerts. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
 
 A compatible v0.3 workspace can be loaded explicitly if the browser exposes it in the same storage location. Its original copy stays in place. The application cannot discover data in another browser profile or at an isolated file address.
 
@@ -42,7 +54,9 @@ The timer uses the device clock to calculate elapsed time when reopened. Changin
 
 ## Phone reminders on the web
 
-Open **Reminders** on the Focus screen for a single task. To use the times in a plan, build the schedule and choose **Remind me of tasks**. Check your local time and upcoming tasks. Breaks and past start times are skipped.
+Open **Reminders** on the Focus screen or tap the bell beside a task. Choose **+5 min**, **+15 min**, **+1 hour**, **Tomorrow 9 am** or enter a local date and time. Confirm with **Set device reminders** or download a calendar alert. If device alerts are temporarily unavailable, wait a minute and choose **Retry availability**.
+
+To use the times in a plan, build the schedule and choose **Remind me of tasks**. Review the local times. Breaks and past start times are skipped.
 
 - **Set device reminders** uses Web Push. On iPhone or iPad with iOS/iPadOS 16.4 or newer, use Safari → Share → Add to Home Screen, then open the new icon. On Android try Chrome. Allow notifications on the device and enable lock screen alerts. Set a test a few minutes ahead and close the page. A locked phone can receive alerts with an internet connection. Power, Focus settings, browser restrictions and network delays can affect delivery. Notifications are best effort, with the schedule checked once a minute when active.
 - **Download calendar alerts (.ics)** works independently. Import the file into a compatible calendar, check the date, local time and alert at the start of the event, then enable calendar notifications. The calendar provider may sync imported task names. Avoid duplicate imports. The ordinary **Save .ics** export is unchanged.
@@ -85,8 +99,6 @@ node scripts/build.js --check
 
 See [testing](docs/TESTING.md) for browser checks and [contributing](CONTRIBUTING.md) for changes. Report sensitive problems through the [security process](SECURITY.md). Changes are listed in the [changelog](CHANGELOG.md).
 
-**Retention.** Both windows roll forward. Usage records older than 90 days and feedback older than 180 days disappear from their respective views when they expire. The service removes expired rows from storage on its next use. If the service is idle, deletion waits until it runs again.
-
 ## Hosted build
 
 The build script generates both the standalone offline file and `docs/index.html`. The latter adds the web controls from `scripts/online.js` and uses the project's feedback and analytics endpoint. The web and offline editions can have separate workspaces. Use a private backup to move your planner between them.
@@ -99,8 +111,10 @@ In the web planner, open **Feedback**. Leave a rating of 1–5 stars, write a me
 
 The owner's private inbox receives the category, optional rating, message and app language. A random submission ID prevents duplicate retries. The inbox covers the most recent 180 days. Do not include names, account details, real tasks or other private information.
 
+**Retention.** Usage records older than 90 days and feedback older than 180 days disappear from their respective views. The service removes expired rows from storage on its next use.
+
 For a **public** conversation you can also choose **Issues → New issue → Feedback** on GitHub. English and Roman Urdu are welcome. Use fictional examples. For sensitive problems, follow the [security process](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 EDWIN Focus contributors.
+The application code is licensed under [MIT](LICENSE) © 2026 EDWIN Focus contributors. [src/assets.css](src/assets.css) embeds the generated mountain scene and the Manrope font. Manrope is distributed under the SIL Open Font License 1.1, included in that file.

@@ -1,5 +1,13 @@
 # Changes
 
+## 0.6.0 · 28 December 2026
+
+- Start a 5, 25 or 50-minute session in one tap from the redesigned mountain view. Switch to dark mode or hide distractions in focus-only mode.
+- Assign priorities, due dates and daily, weekday or weekly repeats. Search task names and first steps, then filter the queue.
+- Set a daily goal and review completed focus minutes, sessions and streaks in **Progress**. These totals stay on the device and travel with your backup.
+- On the web, use the bell beside a task to set a reminder, pick a suggested time or retry the availability check. Due dates and repeats never enable notifications on their own.
+- Keep using existing v1 backups. Both editions include the artwork and Manrope font locally.
+
 ## 0.4.0 · 28 December 2026
 
 - Start from an empty queue or try a writing session. Each task has a title, an optional next step and a duration.
