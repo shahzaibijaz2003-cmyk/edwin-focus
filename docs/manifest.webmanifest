@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "EDWIN Focus",
+  "short_name": "EDWIN Focus",
+  "description": "Plan a focus session and set task reminders in English or Roman Urdu.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5ee",
+  "theme_color": "#f6f5ee",
+  "icons": [
+    { "src": "./edwin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
