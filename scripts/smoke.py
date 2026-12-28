@@ -179,11 +179,71 @@ def exercise(page):
     check_restore(page, backup)
 
 
-def check_browser(browser, width, height, mobile):
+def exercise_upgrades(page):
+    """Run in a fresh, offline profile so previous backups cannot affect daily totals."""
+    at = page.locator
+    page.clock.set_fixed_time("2028-02-29T08:00:00Z")
+    page.goto(HTML.as_uri())
+    at("#theme").click()
+    expect(at("html")).to_have_attribute("data-theme", "dark")
+    at('#presets [data-min="5"]').click()
+    at("#quick").click()
+    page.clock.set_fixed_time("2028-02-29T08:00:12Z")
+    expect(at("#digits")).to_have_text("04:48")
+    at("#expand").click()
+    immersive = re.compile(r"\bimmersive\b")
+    expect(at("html")).to_have_class(immersive)
+    check_layout(page)
+    at("#expand").click()
+    expect(at("html")).not_to_have_class(immersive)
+
+    # Expiry must count exactly once, even after reopening a finished session.
+    page.clock.set_fixed_time("2028-02-29T08:05:01Z")
+    expect(at("#digits")).to_have_text("00:00")
+    at("#progressTab").click()
+    expect(at("#daily .dy-totals")).to_have_text("5 min · 1 session")
+    expect(at("#daily .dy-col")).to_have_count(7)
+    at("#dailyGoal").fill("5")
+    at("#daily .dy-form button").click()
+    expect(at("#daily .dy-status")).to_have_text("Daily goal reached")
+    check_layout(page)
+    page.reload()
+    expect(at("html")).to_have_attribute("data-theme", "dark")
+    at("#progressTab").click()
+    expect(at("#dailyGoal")).to_have_value("5")
+    expect(at("#daily .dy-totals")).to_have_text("5 min · 1 session")
+    at("#home").click()
+    at("#finish").click()
+
+    # A repeating task may be completed, filtered, then undone without duplicates.
+    at("#add").click()
+    at("#title").fill("Daily walk")
+    at("#task-priority").select_option("high")
+    at("#task-repeat").select_option("daily")
+    at("#task-due").fill("2028-02-29")
+    check_layout(page)
+    at("#apply").click()
+    expect(at("#pending .task-meta")).to_contain_text("Today")
+    at("#finish").click()
+    expect(at("#pending .task-meta")).to_contain_text("Tomorrow")
+    at("#task-filter").select_option("today")
+    expect(at("#task-status")).to_contain_text("No tasks")
+    at("#task-clear").click()
+    at("#historyTitle").click()
+    at("#completed .item").filter(has_text="Daily walk").locator("button").click()
+    expect(at("#pending .task-meta")).to_have_count(1)
+    expect(at("#pending .task-meta")).to_contain_text("Today")
+    page.reload()
+    expect(at("#pending .task-meta")).to_contain_text("High")
+    expect(at("#pending .task-meta")).to_contain_text("Daily")
+    check_layout(page)
+
+
+def check_browser(browser, width, height, mobile, scenario):
     context = browser.new_context(
         viewport={"width": width, "height": height}, is_mobile=mobile,
         has_touch=mobile, offline=True, service_workers="block", accept_downloads=True,
-        timezone_id="UTC",
+        timezone_id="UTC", color_scheme="light",
     )
     errors = []
 
@@ -202,12 +262,12 @@ def check_browser(browser, width, height, mobile):
     })""")
     page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
     try:
-        exercise(page)
+        scenario(page)
     finally:
         context.close()
         if errors:
             raise AssertionError("\n".join(errors))
-    print(f"Passed offline Chromium checks at {width} x {height}")
+    print(f"Passed offline Chromium {scenario.__name__} at {width} x {height}")
 
 
 if __name__ == "__main__":
@@ -220,6 +280,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(executable_path=os.environ.get("BROWSER_PATH") or None)
         try:
             for profile in [args.profile] if args.profile else PROFILES:
-                check_browser(browser, *PROFILES[profile])
+                for scenario in (exercise, exercise_upgrades):
+                    check_browser(browser, *PROFILES[profile], scenario)
         finally:
             browser.close()

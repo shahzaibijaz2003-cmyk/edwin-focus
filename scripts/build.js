@@ -10,7 +10,11 @@ const offline = read('index.html').replace(/<!-- bundle:([\w.-]+) -->/g, (_, fil
     if (notice.includes('--')) throw new Error('Invalid license comment');
     return '<!--\n' + notice + '\n-->';
   }
-  const data = read(file);
+  const groups = {
+    'style.css':['assets.css','style.css','daily.css','tasks.css'],
+    'core.js':['core.js','daily.js','tasks.js']
+  };
+  const data = (groups[file] || [file]).map(read).join('\n');
   if (file.endsWith('.js') && !/<\/script/i.test(data)) return '<script>\n' + data + '\n</script>';
   if (file.endsWith('.css')) return '<style>\n' + data + '\n</style>';
   if (file.endsWith('.svg')) return data;

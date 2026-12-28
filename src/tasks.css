@@ -1,0 +1,29 @@
+#taskExtras,#taskTools,.task-meta{--t-wash:#e8f4ef;--t-accent:#086a56;--t-urgent:#a9412c;--t-cool:#436685;--t-fade:#64726e}
+[data-theme=dark] :is(#taskExtras,#taskTools,.task-meta){--t-wash:#1d443b;--t-accent:#81e7c2;--t-urgent:#ffad94;--t-cool:#a8cdf1;--t-fade:#acbfb8}
+#taskExtras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:end}
+#taskExtras label{margin-bottom:12px}
+#taskExtras .task-due{margin-bottom:0}
+#taskExtras input,#taskExtras select{width:100%;min-height:44px;min-width:0;font-size:16px}
+#taskExtras .task-dates{display:flex;align-items:center;min-height:44px;gap:3px;flex-wrap:wrap}
+.task-dates button,#task-clear{background:transparent;padding:5px 7px;min-height:36px;font-size:12px;line-height:1.2;color:var(--t-accent);border-radius:8px}
+.task-dates button[aria-pressed=true],.task-dates button:hover:not(:disabled),#task-clear:hover{background:var(--t-wash)}
+.task-hint{grid-column:1/-1;color:var(--t-fade);font-size:12px;line-height:1.45;margin:8px 0}
+#taskTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:4px 8px;align-items:center;margin:14px 0 6px}
+#taskTools input,#taskTools select{width:100%;padding:7px 10px;min-height:39px;font-size:14px;border:1px solid var(--line,#dbe4e0);border-radius:10px}
+#task-clear{justify-self:end}
+#task-status{color:var(--t-fade);font-size:13px}
+#pending .title:has(.task-meta){white-space:normal;overflow-wrap:anywhere;display:block;text-overflow:clip;overflow:visible;height:auto}
+.task-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;color:var(--t-fade);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0;white-space:normal}
+.task-meta .task-loop{color:var(--t-accent)}
+.task-meta .task-late,.task-meta .task-high{color:var(--t-urgent);font-weight:650}
+.task-meta .task-low{color:var(--t-cool)}
+.task-meta .task-high::before,.task-meta .task-low::before{display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;content:"";vertical-align:2px;margin-right:5px}
+@media(max-width:520px){
+  #taskExtras{column-gap:10px}
+  #taskExtras .task-due,.task-dates{grid-column:1/-1}
+  #taskExtras .task-dates{justify-content:space-between}
+  .task-dates button{font-size:13px;flex:1;min-height:40px}
+  #taskTools input,#taskTools select{font-size:16px;min-height:42px}
+  #taskTools{grid-template-columns:minmax(0,1fr) minmax(0,45%)}
+}
+@media(max-width:365px){#taskTools{grid-template-columns:minmax(0,1fr)}#taskExtras{grid-template-columns:minmax(0,1fr)}}

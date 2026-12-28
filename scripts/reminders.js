@@ -36,6 +36,14 @@ const style=`
 #rem-dialog details{margin:0 0 5px;padding:0;border:0}
 #rem-title,#rem-at{font-size:16px;min-height:46px}
 #rem-at{appearance:none}
+#rem-quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+#rem-quick button,#rem-retry{background:var(--wash,#edf5f1);border:1px solid var(--line);color:var(--leaf);font-size:13px;border-radius:10px;min-height:38px;padding:7px 10px}
+#rem-quick button:hover:not(:disabled),#rem-retry:hover:not(:disabled){border-color:var(--leaf)}
+#rem-quick button[aria-pressed=true]{background:var(--leaf);color:var(--card);border-color:var(--leaf)}
+#rem-retry{display:flex;margin-top:-3px}
+#pending .task-bell{color:var(--muted)}
+#pending .task-bell:hover{color:var(--leaf);background:var(--wash)}
+#pending .task-bell svg{width:17px;height:17px}
 #rem-close{font-size:24px}
 #rem-availability,#rem-message:not(:empty){font-size:14px;color:#234c40;background:#e8f0e7;border-radius:12px;padding:12px 14px;margin:12px 0}
 #rem-message[data-error="true"]:not(:empty){background:#fff1df;color:#77340f}
@@ -47,11 +55,16 @@ const style=`
 #rem-calendar{margin-top:8px}
 #rem-all{margin-top:12px}
 #rem-agenda{max-height:180px;overflow-y:auto}
+[data-theme=dark] #rem-open,[data-theme=dark] #rem-availability,[data-theme=dark] #rem-message:not(:empty){background:var(--wash,#1e403a);color:var(--leaf,#95e1cc)}
+[data-theme=dark] #rem-message[data-error="true"]:not(:empty){background:#43291d;color:#ffbe97}
+[data-theme=dark] .rem-item button{color:#ffb29c}
 @media(max-width:600px){
  #desk>.meta{flex-wrap:wrap;gap:5px}
  .rem-meta{gap:7px;flex:1 1 auto;justify-content:flex-end}
  #rem-open{padding:6px 9px;gap:6px}
  #rem-dialog{padding:17px}
+ #rem-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rem-quick button{padding:6px;min-height:40px}
 }
 @media(max-width:455px){.rem-meta{flex-basis:100%;justify-content:space-between}#desk>.meta{gap:9px}}
 `;
@@ -61,9 +74,16 @@ const dialog=`
   <div id="rem-single">
     <label><span data-rem="title"></span><input id="rem-title" autocomplete="off" dir="auto" maxlength="140" required></label>
     <label><span data-rem="time"></span><input type="datetime-local" step="60" id="rem-at" required></label>
+    <div id="rem-quick">
+      <button type="button" id="rem-five" data-rem="five"></button>
+      <button type="button" id="rem-fifteen" data-rem="fifteen"></button>
+      <button type="button" id="rem-hour" data-rem="hour"></button>
+      <button type="button" id="rem-tomorrow" data-rem="tomorrow"></button>
+    </div>
   </div>
   <div id="rem-many" hidden><p data-rem="planHint"></p><div id="rem-agenda"></div></div>
   <p id="rem-availability" role="status"></p>
+  <button type="button" id="rem-retry" data-rem="retry" hidden></button>
   <p class="hint" data-rem="notice"></p>
   <button class="dark wide" id="rem-push" type="button" disabled>${bell}<span data-rem="send"></span></button>
   <button class="outline wide" id="rem-calendar" type="button" data-rem="calendar"></button>
@@ -86,6 +106,9 @@ const copy={
  title:['Reminder title','Yaad dehani ka naam'],
  example:['Focus time','Kaam ka waqt'],
  time:['Local date and time','Maqami tareekh aur waqt'],
+ five:['+5 min','+5 min'],fifteen:['+15 min','+15 min'],hour:['+1 hour','+1 ghanta'],
+ tomorrow:['Tomorrow 9 am','Kal subah 9 bajay'],
+ retry:['Retry availability','Dobara check karein'],
  close:['Close reminders','Band karein'],
  send:['Set device reminders','Device par yaad dehani lagayein'],
  calendar:['Download calendar alerts (.ics)','Calendar alerts lein (.ics)'],
@@ -103,7 +126,7 @@ const copy={
  confirm:['Cancel all EDWIN reminders on this browser?','Is browser par EDWIN ki saari yaad dehaniyan hata dein?'],
  checking:['Checking device alerts…','Device check ho raha hai…'],
  ready:['Set up to 50 reminders in the next 30 days. Allow notifications when prompted.','Aglay 30 din mein 50 tak yaad dehaniyan laga sakte hain. Poochne par notifications ki ijazat dein.'],
- inactive:['Automatic EDWIN alerts are not active yet. Use a calendar alert instead.','EDWIN ke khudkaar alerts abhi chaalu nahi. Calendar alerts istemaal karein.'],
+ inactive:['Device reminders are temporarily unavailable. Try again in a minute or use calendar alerts.','Device alerts filhaal dastiyab nahi. Aik minute baad dobara check karein ya Calendar alerts lein.'],
  unsupported:['This browser does not support device alerts. Use calendar alerts.','Is browser par device alerts mumkin nahi. Calendar alerts lein.'],
  offline:['Device alerts need a connection. Reopen when online, or download calendar alerts.','Device alerts ke liye internet chahiye. Dobara online kholein ya calendar alerts lein.'],
  denied:['Notifications are blocked. Allow them in device or browser settings, then reopen. Calendar alerts are available too.',
@@ -125,7 +148,7 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
  const lang=()=>document.documentElement.lang.startsWith('ur')?'ur':'en';
  const t=k=>copy[k][lang()==='ur'?1:0];
  const P=globalThis.EdwinPlan;
- let client,plan=null,busy=false,ready=false,checked=0,submitted=false;
+ let client,plan=null,busy=false,ready=false,checked=0,opened=0,submitted=false;
  try{client=reminderClient(endpoint)}catch{client=null}
  function translate(){
   document.querySelectorAll('[data-rem]').forEach(n=>n.textContent=t(n.dataset.rem));
@@ -158,8 +181,24 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
  function update(){
   el('push').disabled=!ready||busy||submitted;
   el('all').disabled=busy;
-  dialog.querySelectorAll('.rem-item button,input').forEach(n=>n.disabled=busy)
+  el('retry').disabled=busy;
+  dialog.querySelectorAll('.rem-item button,input,#rem-quick button').forEach(n=>n.disabled=busy)
  }
+ function availability(state){
+  ready=state==='ready';
+  el('retry').hidden=state!=='inactive' && state!=='offline';
+  el('availability').textContent=t(state==='install'?'apple':state);
+  update()
+ }
+ function retry(){
+  const check=++checked;
+  availability('checking');
+  Promise.resolve().then(()=>client?client.status():{state:'unsupported'}).catch(()=>({state:'offline'})).then(result=>{
+   if(check!==checked)return;
+   availability(['ready','install','denied','unsupported','offline','inactive'].includes(result?.state)?result.state:'unsupported')
+  })
+ }
+ el('retry').onclick=()=>{if(!busy){say('');retry()}};
  function selection(){
   let date,rows;
   if(plan)({date,rows}=plan);
@@ -186,7 +225,10 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
    const next=await (id===undefined?client.add(selection().alerts):client.remove(id));
    list(el('existing'),next,true);submitted=id===undefined;
    say(submitted?'saved':'removed')
-  }catch(error){fail(error)}
+  }catch(error){
+   if(['inactive','offline','denied'].includes(error?.message))availability(error.message);
+   fail(error)
+  }
   finally{busy=false;update()}
  }
  el('push').onclick=()=>change();
@@ -201,7 +243,28 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
    setTimeout(()=>URL.revokeObjectURL(url),30000);say('guide')
   }catch(e){fail(e)}
  };
- el('single').oninput=()=>{submitted=false;update();say('')};
+ const shortcuts={five:5,fifteen:15,hour:60,tomorrow:null};
+ function selectShortcut(selected){
+  for(const name of Object.keys(shortcuts))el(name).setAttribute('aria-pressed',String(name===selected))
+ }
+ function wallTime(d){
+  return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
+ }
+ function changeTime(selected){
+  selectShortcut(selected);
+  submitted=false;update();say('')
+ }
+ for(const [name,minutes] of Object.entries(shortcuts))el(name).onclick=()=>{
+  if(plan||busy)return;
+  const now=new Date(Date.now());
+  const when=minutes===null?new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,9):new Date(+now+minutes*60000);
+  el('at').value=wallTime(when);
+  changeTime(name)
+ };
+ el('single').oninput=event=>{
+  if(event?.target===el('at'))changeTime(null);
+  else {submitted=false;update();say('')}
+ };
  el('close').onclick=()=>dialog.close();
  function open(task,schedule){
   translate();plan=schedule||null;ready=false;submitted=false;say('');
@@ -211,21 +274,16 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
    try{selection()}catch(e){fail(e)}
   }else{
    el('title').value=task?.kind==='task'?task.title:t('example');
-   const d=new Date(Date.now()+10*60000);
-   el('at').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
+   const now=Date.now(),today=wallTime(new Date(now)).slice(0,10);
+   el('at').value=task?.kind==='task'&&task.due>today?task.due+'T09:00':wallTime(new Date(now+10*60000));
+   selectShortcut(null)
   }
-  el('availability').textContent=t('checking');
   el('existing').replaceChildren();el('all').hidden=true;
-  update();dialog.showModal();dialog.scrollTop=0;
-  const check=++checked;
-  Promise.resolve().then(()=>client?client.status():{state:'unsupported'}).catch(()=>({state:'offline'})).then(result=>{
-   if(check!==checked)return;
-   const state=['ready','install','denied','unsupported','offline','inactive'].includes(result?.state)?result.state:'unsupported';
-   ready=state==='ready';el('availability').textContent=t(state==='install'?'apple':state);update()
-  });
+  retry();dialog.showModal();dialog.scrollTop=0;
+  const current=++opened;
   if(client)Promise.resolve().then(()=>client.list()).then(records=>{
-   if(check===checked&&!busy&&!submitted){list(el('existing'),records,true);update()}
-  }).catch(()=>{if(check===checked&&!busy&&!submitted)el('existing').textContent=t('listFail')})
+   if(current===opened&&!busy&&!submitted){list(el('existing'),records,true);update()}
+  }).catch(()=>{if(current===opened&&!busy&&!submitted)el('existing').textContent=t('listFail')})
  }
  return {open,translate}
 }
@@ -244,6 +302,16 @@ function addReminders(input,endpoint) {
  patch('<div id="toast"',dialog+'\n<div id="toast"');
  patch('<script>\n/* EDWIN Focus.', '<script>\n'+script+'\n</script>\n<script>\n/* EDWIN Focus.');
  patch('globalThis.EdwinSharing?.translate();','globalThis.EdwinSharing?.translate();\n    globalThis.EdwinReminders?.translate();');
+ patch('/* online:task-bell */',`if(task.kind==='task'){
+        const bellButton=document.createElement('button');
+        bellButton.type='button';
+        bellButton.className='icon task-bell';
+        bellButton.setAttribute('aria-haspopup','dialog');
+        bellButton.append(icon('bell'));
+        label(bellButton,(state.lang==='ur'?'Yaad dehani lagaayein':'Set reminder')+' · '+task.title);
+        bellButton.onclick=()=>globalThis.EdwinReminders.open(task);
+        row.append(bellButton);
+      }`);
  patch("$('calendar').onclick = ()=>{",`$('rem-open').onclick=()=>globalThis.EdwinReminders?.open(state.tasks[0]);
   $('rem-plan').onclick=()=>{if(rows)globalThis.EdwinReminders?.open(null,{date:$('day').value,rows})};
   $('calendar').onclick = ()=>{`);

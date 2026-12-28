@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <!-- bundle:license -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ee">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<meta name="theme-color" content="#f5f7f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; img-src data:">
 <meta name="description" content="Plan a work session with breaks, keep one small step in focus and save ideas offline. English and Roman Urdu.">
 <title>EDWIN Focus</title>
 <!-- bundle:style.css -->
@@ -22,9 +22,11 @@
     <nav aria-label="Workspace">
       <button id="home" aria-pressed="true" data-icon="focus" data-t="focus"></button>
       <button id="plan" aria-pressed="false" data-icon="plan" data-t="planner"></button>
+      <button id="progressTab" aria-pressed="false" data-icon="chart" data-t="progressTab"></button>
     </nav>
     <div class="tools">
       <button id="lang" data-icon="globe" data-t="lang"></button>
+      <button id="theme" class="icon"></button>
       <button id="settings" class="icon" data-icon="gear" data-label="settings"></button>
     </div>
   </div>
@@ -33,14 +35,16 @@
 <main class="wrap">
   <div id="warning" class="warning" role="alert" hidden></div>
   <section id="desk">
-    <div class="meta"><span id="date"></span><span id="local"></span></div>
+    <div class="meta"><span class="today"><span data-icon="plan"></span><span id="date"></span></span><span id="local"></span></div>
     <section class="view" aria-labelledby="headline">
-      <!-- bundle:landscape.svg -->
+      <div class="art" aria-hidden="true"></div>
+      <button id="expand" class="icon"></button>
       <div class="description">
         <div class="over"><i></i><span id="mode"></span></div>
         <div class="line"><h1 id="headline" dir="auto"></h1><button class="icon" id="edit" data-label="edit" data-icon="edit"></button></div>
         <p id="step" dir="auto"></p>
-        <div class="actions">
+        <div class="actions" id="heroActions">
+          <button id="quick" class="sun" data-t="quick" data-icon="play"></button>
           <button class="sun" id="start"></button><button class="glass" id="finish"></button>
         </div>
       </div>
@@ -53,17 +57,30 @@
           </svg>
           <div class="numbers"><span id="digits" role="timer">25:00</span><span id="status"></span></div>
         </div>
-        <div class="micro">
+        <div class="micro" id="presets">
+          <button data-min="5" aria-pressed="false">5 min</button>
+          <button data-min="25" aria-pressed="true">25 min</button>
+          <button data-min="50" aria-pressed="false">50 min</button>
+        </div>
+        <div class="micro" id="activeTools" hidden>
           <button id="reset" data-icon="reset" data-t="reset"></button>
           <button id="short" data-t="short"></button>
         </div>
       </div>
     </section>
+    <button id="todayStats" type="button" class="stats">
+      <span class="metric"><span data-icon="target"></span><span><span data-t="goalToday"></span><b id="todayMinutes"></b></span></span>
+      <span class="metric"><span data-icon="clock"></span><span><span data-t="sessionsToday"></span><b id="todaySessions"></b></span></span>
+      <span class="metric"><span data-icon="fire"></span><span><span data-t="streak"></span><b id="todayStreak"></b></span></span>
+      <span class="stats-link" data-icon="right" data-t="seeProgress"></span>
+    </button>
     <div class="panes">
       <section class="card queue">
-        <div class="row"><h2 data-t="queue"></h2><button class="add" id="add" data-icon="plus" data-t="add"></button></div>
+        <div class="row"><h2 data-icon="tick" data-t="queue"></h2><button class="add" id="add" data-icon="plus" data-t="add"></button></div>
         <div class="progress"><div><b id="fill"></b></div><span id="count"></span></div>
+        <div id="taskTools" hidden></div>
         <div id="pending"></div>
+        <div id="exampleSpot"></div>
         <details id="history">
           <summary id="historyTitle"></summary>
           <div id="completed"></div>
@@ -117,8 +134,9 @@
       </section>
     </div>
   </section>
+  <section id="daily" hidden></section>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.4.0</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.6.0</span>
     <button class="mini" id="data" data-icon="save" data-t="data"></button>
   </footer>
 </main>
@@ -131,6 +149,7 @@
       <label><span data-t="mins"></span><input id="minutes" type="number" min="1" max="1440" required></label>
       <label><span data-t="kind"></span><select id="kind"><option value="task" data-t="task"></option><option value="break" data-t="break"></option></select></label>
     </div>
+    <div id="taskExtras"></div>
     <div class="row end"><button id="delete" type="button" class="risk" data-t="delete" data-icon="trash"></button><button class="dark" id="apply" type="submit" data-t="saveTask"></button></div>
     <p class="error" id="taskError" role="alert"></p>
   </form>
