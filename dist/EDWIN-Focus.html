@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+MIT License
+
+Copyright (c) 2026 EDWIN Focus contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<meta name="description" content="Plan a work session with breaks, keep one small step in focus and save ideas offline. English and Roman Urdu.">
+<title>EDWIN Focus</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153733;--muted:#586962;--line:#dedfd6;--leaf:#216755;--sun:#ffca81;--card:#fffefa;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+body{margin:0;background:#f6f5ee;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.13}
+h1{font-size:clamp(34px,4vw,50px);letter-spacing:-.03em}
+h2{font-size:29px;letter-spacing:-.025em}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;display:inline-flex;min-height:42px;padding:8px 16px;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.25;font-weight:600;border-radius:12px;transition:background .16s ease,color .16s ease}
+button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled){background:#173f3510}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #bd5b15;outline-offset:3px}
+.view :focus-visible{outline-color:var(--sun)}
+button svg,span svg{flex:none;width:18px;height:18px}
+.icon{width:38px;flex-shrink:0;min-height:38px;padding:6px;border-radius:50%}
+.wrap{width:min(1136px,92%);margin:auto}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.tools,.meta,.line,.row,.over,.actions,.micro,.item,.tabs,footer,#park,.slot{display:flex;align-items:center}
+.bar{min-height:82px;justify-content:space-between;gap:14px}
+.brand{font-size:21px;letter-spacing:-.02em;gap:6px}
+.brand b{font-weight:750;margin-left:4px;letter-spacing:.015em}
+.brand span{color:var(--leaf);font-family:var(--serif);font-style:italic;font-size:24px}
+nav,.tools,.micro{gap:4px}
+nav button,.tools button,.tabs button{color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--ink);background:#e5eee6}
+.tools button{font-size:13px}
+#settings{border:1px solid var(--line)}
+.meta,footer{font-size:13px;color:var(--muted);justify-content:space-between;gap:12px}
+#desk>.meta{padding:26px 3px 16px}
+#date{font-size:15px;font-weight:600;color:var(--ink)}
+#local{display:inline-flex;gap:7px;align-items:center}
+#local svg{color:var(--leaf);width:16px}
+.view{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:63% 37%;min-height:328px;align-items:center;border-radius:25px;background:#123d39;color:#fffdf6}
+.art{width:100%;height:100%;inset:0;position:absolute;z-index:-1}
+.description{padding:38px 0 42px clamp(28px,4vw,57px);min-width:0}
+.over,#status{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
+.over{color:#ffda9d;gap:9px}
+.over i{background:var(--sun);width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #ffcf8420}
+.line{gap:10px;margin:17px 0 10px}
+#headline,#step,.title,.idea,.slot,.hint,.error{overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+#step{max-width:510px;color:#eff4e9;font-size:17px;line-height:1.56;text-shadow:0 1px 5px #102e2d99}
+#edit{color:#fbf9ea;background:#ffffff14}
+.actions{gap:12px;flex-wrap:wrap;margin-top:27px}
+.actions button{min-height:46px;padding:12px 21px}
+.sun{background:var(--sun);color:#15332d}
+.sun:hover:not(:disabled){background:#ffdfa9}
+.glass{border:1px solid #ffffff63;background:#102e2d55}
+.view button:not(.sun):hover:not(:disabled){background:#ffffff23}
+.dialwrap,.dial,.numbers{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.dialwrap{padding:25px 0 12px;gap:5px}
+.dial{width:218px;position:relative;filter:drop-shadow(0 3px 18px #0e2f2c30)}
+.dial>svg{width:100%;transform:rotate(-90deg);display:block}
+.track{fill:#123835e8;stroke:#ffffff42;stroke-width:6}
+#arc{fill:none;stroke-width:6;stroke-linecap:round;stroke:#ffd095}
+#ticks{stroke:#edf4e9;opacity:.65}
+.numbers{position:absolute;inset:0;padding-top:5px}
+#digits{font-size:49px;letter-spacing:-.045em;line-height:1.18;font-weight:500;font-variant-numeric:tabular-nums}
+#digits.long{font-size:34px}
+#status{font-size:10px;margin-top:7px;color:#ffddab}
+.micro{background:#0b302ec9;border-radius:22px;padding:1px 5px}
+.micro button{padding:7px 10px;min-height:34px;font-size:13px}
+.micro svg,.mini svg{width:15px;height:15px}
+.panes{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.card,dialog{background:var(--card);border-radius:21px;border:1px solid var(--line);padding:26px 28px;box-shadow:0 3px 6px #143b2c03;min-width:0}
+.card{min-height:282px}
+.row{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.add{color:var(--leaf);background:#e7f0e9;padding:8px 13px;min-height:38px}
+.add:hover:not(:disabled){background:#d7e8dc}
+.progress{display:flex;align-items:center;gap:15px;margin:18px 0 8px;font-size:13px;color:var(--muted)}
+.progress>div{flex:1;background:#e7ebe3;height:5px;border-radius:6px}
+#fill{display:block;background:var(--leaf);height:100%;border-radius:6px}
+.item{gap:10px;border-bottom:1px solid #e8e8df;padding:11px 0}
+.item:last-child{border-bottom:0}
+.item .title{flex:1;font-size:15px;font-weight:550;min-height:38px;display:block;text-align:start;padding:5px 2px;line-height:1.45}
+.item .seq{color:#6e7c73;min-width:24px;font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.item .seq.active{color:var(--leaf)}
+.item .duration{font-size:13px;color:var(--muted)}
+.item button.icon{color:var(--muted);width:34px;min-height:36px;padding:5px}
+.item button.icon:hover{color:var(--leaf)}
+.completed .title{text-decoration:line-through;color:var(--muted)}
+.idea{flex:1;font-size:15px}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+summary{font-size:14px;font-weight:600;color:var(--leaf)}
+.tabs{gap:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{border-radius:0;padding:5px 4px 14px;position:relative;font-size:16px}
+.tabs [aria-pressed=true]{color:var(--ink)}
+.tabs [aria-pressed=true]::after{content:'';position:absolute;bottom:-1px;height:2px;left:0;right:0;background:var(--leaf)}
+input,textarea,select{width:100%;display:block;background:#fcfcf7;padding:11px 13px;border:1px solid #d5d9cd;border-radius:10px;min-width:0;max-width:100%;line-height:1.4}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#6c776e;opacity:1}
+#park{gap:8px}
+#park .icon{border-radius:12px;width:45px;height:45px}
+#note{margin-bottom:10px}
+.empty{font-size:15px;line-height:1.55;color:var(--muted);max-width:360px;margin:29px auto 16px;text-align:center;padding:0 8px}
+.empty svg{width:29px;height:29px;display:block;margin:0 auto 13px;color:#769689}
+.dark{color:white;background:#19493f}
+.dark:hover:not(:disabled){background:#2b6053}
+.outline{border:1px solid #cbd4ca}
+.wide{width:100%;margin-top:12px}
+.mini{padding:6px 0;min-height:36px;color:var(--leaf);font-size:13px;font-weight:600}
+.mini:hover:not(:disabled){text-decoration:underline;background:none}
+footer{padding:18px 3px 26px}
+.intro{margin:35px 2px 22px}
+.intro p,.hint{margin-top:12px;color:var(--muted)}
+.hint,.error{font-size:14px}
+.error,.risk{color:#9e3423}
+.error:not(:empty){margin-top:10px}
+#build label,dialog label{display:block;margin:0 0 15px;min-width:0}
+label>span{display:block;margin:0 0 6px;font-weight:600;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.slot{padding:13px 0;gap:12px;border-bottom:1px solid var(--line);font-size:14px}
+.slot span:first-child{font-variant-numeric:tabular-nums;min-width:63px;font-weight:600;color:var(--leaf)}
+.slot b{flex:1;font-weight:500;overflow-wrap:anywhere;min-width:0}
+.slot.rest{font-style:italic;color:var(--muted)}
+#build .row{margin:-10px 0 8px}
+#output{margin-top:15px}
+#output>.hint{font-weight:600;color:var(--ink)}
+dialog{width:min(490px,94%);max-width:none;max-height:92dvh;color:var(--ink);box-shadow:0 20px 70px #112c2733}
+dialog::backdrop{background:#0a252793;backdrop-filter:blur(4px)}
+dialog .row:first-child{margin-bottom:18px}
+dialog .end{margin-top:8px}
+#apply{margin-left:auto}
+#wipe{margin-top:16px}
+.warning{padding:14px 16px;margin-top:14px;border:1px solid #ce8b48;background:#fff2d6;color:#693708;border-radius:12px}
+#toast:not(:empty){position:fixed;bottom:26px;left:50%;transform:translateX(-50%);border-radius:13px;box-shadow:0 6px 20px #16302b27;background:#103e36;color:white;padding:13px 22px;font-size:15px;width:max-content;max-width:92%;pointer-events:none;z-index:5}
+@media(max-width:850px){
+  .wrap{width:94%}.bar{gap:4px}.tools button,nav button{padding:7px 11px}.panes{gap:15px}.card{padding:20px}
+  .view{grid-template-columns:60% 40%}.dial{width:195px}.item{gap:6px}.actions{gap:8px}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;padding:13px 0 9px;gap:8px}.brand{font-size:18px}.brand>svg{width:32px;height:32px}.brand span{font-size:21px}
+  nav{order:3;flex:0 0 100%;gap:8px}nav button{flex:1;min-height:38px}
+  .tools button{padding:5px 8px}#desk>.meta{padding:15px 0 12px}#date,#local{font-size:12px}#local{gap:4px}
+  .panes{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+  .view{grid-template-columns:1fr;min-height:auto;border-radius:20px}
+  .art{height:61%;width:145%;left:-45%;top:auto;bottom:0;mask-image:linear-gradient(to bottom,transparent,#000 33%)}
+  .description{padding:25px 23px 0}.line{margin:12px 0 8px}
+  #headline{font-size:32px}#step{font-size:16px}.actions{margin-top:18px}
+  .actions button{min-height:43px;padding:10px 14px}
+  .dialwrap{padding:16px 0 14px}.dial{width:165px}.dial #digits{font-size:38px}.dial #digits.long{font-size:26px}
+  .card{min-height:auto;border-radius:18px}h2{font-size:26px}
+  .progress{margin-top:14px}.item{padding:7px 0}.item .seq{min-width:18px}.item .title{font-size:14px}
+  .intro h1{font-size:34px}.intro{margin-top:22px}
+  .empty{margin:18px auto 8px;font-size:14px}footer{font-size:11px;gap:8px;flex-wrap:wrap}.mini{font-size:12px}
+  .duo{gap:0 10px}label>span{font-size:13px}input,textarea,select{padding:10px}
+  #build input{padding:9px 5px}dialog{padding:20px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 20px)}.brand{gap:3px}.tools{gap:0}.tools button{font-size:12px}
+  .card,.description{padding-left:15px;padding-right:15px}.duo{grid-template-columns:1fr}
+  .meta{flex-wrap:wrap;gap:5px}#headline{font-size:29px}
+}
+.item>svg{width:19px;height:19px;flex-shrink:0;color:var(--leaf)}
+.view>*:not(.art),.view .line,.card .row,.duo>label{min-width:0}
+.over,#status{font-size:12px}
+#step{max-width:480px}
+#headline{color:#fffdf6;text-shadow:0 2px 6px #0f332f42}
+@media(max-width:720px){
+  .view{grid-template-columns:minmax(0,1fr)}
+  .over,#status{font-size:11px}
+  .item button.icon{width:40px;min-height:40px}
+  .item .duration{font-size:12px}
+  .actions button,.tools button,.micro button{min-height:40px}
+  .micro{border-radius:24px}
+}
+@media(max-width:350px){
+  #lang svg{display:none}
+  .bar{column-gap:4px}
+  .tools button{padding-left:6px;padding-right:6px}
+  .brand>svg{width:28px;height:28px}
+  .brand{font-size:16px}
+  .brand span{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+      <rect x="1" y="1" width="40" height="40" rx="12" fill="#163e39"/>
+      <circle cx="21" cy="19" r="7" fill="#f3bd73"/>
+      <path d="M7 25l9-8 9 10 5-6 5 5v8H7z" fill="#163e39"/>
+      <path d="M8 25l8-8 10 11m-5-6 4-4 9 9M9 30h10" stroke="#f8f6ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg><b>EDWIN</b><span>Focus</span></div>
+    <nav aria-label="Workspace">
+      <button id="home" aria-pressed="true" data-icon="focus" data-t="focus"></button>
+      <button id="plan" aria-pressed="false" data-icon="plan" data-t="planner"></button>
+    </nav>
+    <div class="tools">
+      <button id="lang" data-icon="globe" data-t="lang"></button>
+      <button id="settings" class="icon" data-icon="gear" data-label="settings"></button>
+    </div>
+  </div>
+</header>
+<noscript>To use EDWIN Focus, open the saved HTML in a browser with JavaScript enabled.</noscript>
+<main class="wrap">
+  <div id="warning" class="warning" role="alert" hidden></div>
+  <section id="desk">
+    <div class="meta"><span id="date"></span><span id="local"></span></div>
+    <section class="view" aria-labelledby="headline">
+      <svg class="art" viewBox="0 0 1200 330" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0.85" y2="0.74">
+      <stop stop-color="#103534"/><stop offset="0.52" stop-color="#306363"/>
+      <stop offset="0.84" stop-color="#b5b794"/><stop offset="1" stop-color="#ffce91"/>
+    </linearGradient>
+    <linearGradient id="fog" x2="0" y2="1">
+      <stop stop-color="#71948b"/><stop offset="1" stop-color="#b8b68c"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#0e302e" stop-opacity=".96"/><stop offset=".35" stop-color="#103834" stop-opacity=".83"/><stop offset=".68" stop-color="#123635" stop-opacity=".08"/><stop offset="1" stop-color="#123635" stop-opacity=".16"/>
+    </linearGradient>
+    <pattern id="stars" width="250" height="160" patternUnits="userSpaceOnUse" fill="#fff0bd">
+      <circle cx="17" cy="21" r="1.25"/><circle cx="87" cy="38" r=".7"/><circle cx="154" cy="68" r="1.5"/><circle cx="102" cy="145" r=".85"/><circle cx="202" cy="102" r=".8"/><circle cx="235" cy="7" r=".8"/>
+    </pattern>
+    <path id="pine" d="M0 0l-2 17 1-1-4 12 3-2-5 12 4-2-6 14 4-2-6 13 9-2-1 10h6L2 59l9 2-6-13 4 2-6-14 4 2-5-12 3 2-4-12 1 1z"/>
+    <g id="trees">
+      <use href="#pine" transform="translate(0 26) scale(.74)"/><use href="#pine" x="13"/>
+      <use href="#pine" transform="translate(25 20) scale(.78)"/><use href="#pine" x="39" y="12"/>
+      <use href="#pine" transform="translate(54 32) scale(.6)"/><use href="#pine" transform="translate(64 20) scale(.78)"/>
+    </g>
+  </defs>
+  <rect width="1200" height="330" fill="url(#sky)"/>
+  <rect width="1200" height="145" fill="url(#stars)" opacity=".55"/>
+  <path d="M339 180l87-56 34 8 34-28 31 16 24-9 68 42 21-7 29 9 23-22 21 3 68-56 31 18 18-3 19 14 45 12 28-13 100 48 30-7 33-46 12 2 50-37 45 16v246H300z" fill="url(#fog)"/>
+  <path d="M604 201l89-28 29-20 18 2 39-41 13-6 15 22 17-13 47 26 97 41 83-24 29-25 16-2 27-32 19 16 31-23 27 16v220H600z" fill="#517a73"/>
+  <path d="M0 153l281-16 96-34 75 55 42 2 31 22 18-12 33 11 19 1 37 31 82 25 86-27 53 5 54 28 116-53 40-6 36-26 30-5 71-35v211H0z" fill="#315e58"/>
+  <path d="M427 256q95-31 209-15t163 5q45-8 128 6l163 78H427" fill="#76938a"/>
+  <path d="M595 250h204l-102 5 81 4-106 1 174 5-170 1 152 6-192 4 89 6H616z" fill="#e1c89d" opacity=".58"/>
+  <path d="M0 235l234-58 87 30 55-4 90 24 65-10 48 9 51 24 55 25 44 31 65 24H0z" fill="#1d4743"/>
+  <path d="M750 330l97-42 57-10 33-22 44-1 79-47 21 3 37-33 82-21v173z" fill="#193f3d"/>
+  <g fill="#193f3d">
+    <use href="#trees" transform="translate(989 216) scale(.55)"/><use href="#trees" transform="translate(1021 180) scale(.83)"/>
+    <use href="#trees" transform="translate(1080 147)"/><use href="#trees" transform="translate(1140 90) scale(1.34)"/>
+  </g>
+  <path d="M0 300l272-59 175-7 97 14 49 19 92 19 90 35 81-16 70 3 50-15 76-5 78-36 70-68v146H0z" fill="#0d312f"/>
+  <g fill="#0d312f">
+    <use href="#trees" transform="translate(452 166) scale(1.4)"/><use href="#trees" transform="translate(539 217) scale(.86)"/><use href="#trees" transform="translate(588 241) scale(.56)"/>
+    <use href="#trees" transform="translate(625 255) scale(.5)"/><use href="#trees" transform="translate(658 275) scale(.33)"/>
+    <use href="#trees" transform="translate(1040 240) scale(.78)"/><use href="#trees" transform="translate(1080 208)"/>
+    <use href="#trees" transform="translate(1126 127) scale(1.65)"/>
+  </g>
+  <path d="M625 66q10-2 15 5 4-10 14-10M657 49q6-1 10 4 3-8 9-8M694 70q6-2 10 3 4-7 9-6" fill="none" stroke="#1b4541" stroke-width="2.1" stroke-linecap="round"/>
+  <rect width="1200" height="330" fill="url(#shade)"/>
+</svg>
+      <div class="description">
+        <div class="over"><i></i><span id="mode"></span></div>
+        <div class="line"><h1 id="headline" dir="auto"></h1><button class="icon" id="edit" data-label="edit" data-icon="edit"></button></div>
+        <p id="step" dir="auto"></p>
+        <div class="actions">
+          <button class="sun" id="start"></button><button class="glass" id="finish"></button>
+        </div>
+      </div>
+      <div class="dialwrap">
+        <div class="dial">
+          <svg viewBox="0 0 210 210" aria-hidden="true">
+            <circle class="track" cx="105" cy="105" r="98"/>
+            <circle id="arc" cx="105" cy="105" r="98" pathLength="100" stroke-dasharray="100 100"/>
+            <g id="ticks"></g>
+          </svg>
+          <div class="numbers"><span id="digits" role="timer">25:00</span><span id="status"></span></div>
+        </div>
+        <div class="micro">
+          <button id="reset" data-icon="reset" data-t="reset"></button>
+          <button id="short" data-t="short"></button>
+        </div>
+      </div>
+    </section>
+    <div class="panes">
+      <section class="card queue">
+        <div class="row"><h2 data-t="queue"></h2><button class="add" id="add" data-icon="plus" data-t="add"></button></div>
+        <div class="progress"><div><b id="fill"></b></div><span id="count"></span></div>
+        <div id="pending"></div>
+        <details id="history">
+          <summary id="historyTitle"></summary>
+          <div id="completed"></div>
+          <button class="mini" id="clearDone" data-t="clearDone"></button>
+        </details>
+      </section>
+      <section class="card pad">
+        <div class="tabs">
+          <button aria-pressed="true" id="ideasTab" data-icon="bulb" data-t="ideas"></button>
+          <button aria-pressed="false" id="notesTab" data-icon="note" data-t="notes"></button>
+        </div>
+        <div id="ideasPane">
+          <form id="park">
+            <input id="idea" data-label="idea" maxlength="300" required dir="auto">
+            <button type="submit" class="icon dark" data-label="saveIdea" data-icon="plus"></button>
+          </form>
+          <div id="ideas"></div>
+        </div>
+        <div id="notePane" hidden>
+          <textarea id="note" rows="6" maxlength="10000" data-label="notes" dir="auto"></textarea>
+          <div class="meta"><span data-t="auto"></span><span id="chars"></span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="planning" hidden>
+    <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <div class="panes">
+      <form class="card" id="build">
+        <div class="duo">
+          <label><span data-t="date"></span><input id="day" type="date" min="0001-01-01" max="9999-12-30" required></label>
+          <label><span data-t="time"></span><input id="from" type="time" required></label>
+          <label><span data-t="total"></span><input id="total" type="number" min="1" max="1440" value="120" required></label>
+          <label><span data-t="gap"></span><input id="gap" type="number" min="0" max="60" value="5" required></label>
+        </div>
+        <label><span data-t="each"></span><textarea rows="5" id="list" maxlength="1800" required dir="auto"></textarea></label>
+        <div class="row"><button id="pull" type="button" class="mini" data-t="fromTasks"></button>
+          <button id="samplePlan" type="button" class="mini" data-t="example"></button></div>
+        <button class="dark wide" type="submit" data-t="build" data-icon="plan"></button>
+      </form>
+      <section class="card">
+        <h2 data-t="schedule"></h2>
+        <div id="output" aria-live="polite"></div>
+        <div id="usePlan" hidden>
+          <div class="actions">
+            <button class="dark" id="append" data-icon="plus" data-t="append"></button>
+            <button class="outline" id="calendar" data-icon="save" data-t="calendar"></button>
+          </div>
+          <p class="hint" data-t="planHint"></p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.4.0</span>
+    <button class="mini" id="data" data-icon="save" data-t="data"></button>
+  </footer>
+</main>
+<dialog id="editor" aria-labelledby="formTitle">
+  <form id="taskForm">
+    <div class="row"><h2 id="formTitle"></h2><button class="icon" type="button" data-close data-label="close" data-icon="x"></button></div>
+    <label><span data-t="taskTitle"></span><input id="title" maxlength="140" dir="auto" required></label>
+    <label><span data-t="step"></span><textarea rows="3" maxlength="300" id="next" dir="auto"></textarea></label>
+    <div class="duo">
+      <label><span data-t="mins"></span><input id="minutes" type="number" min="1" max="1440" required></label>
+      <label><span data-t="kind"></span><select id="kind"><option value="task" data-t="task"></option><option value="break" data-t="break"></option></select></label>
+    </div>
+    <div class="row end"><button id="delete" type="button" class="risk" data-t="delete" data-icon="trash"></button><button class="dark" id="apply" type="submit" data-t="saveTask"></button></div>
+    <p class="error" id="taskError" role="alert"></p>
+  </form>
+</dialog>
+<dialog id="vault" aria-labelledby="vaultTitle">
+  <div class="row"><h2 id="vaultTitle" data-t="data"></h2><button class="icon" data-close data-label="close" data-icon="x"></button></div>
+  <p class="hint" data-t="private"></p>
+  <button class="dark wide" id="backup" data-icon="save" data-t="backup"></button>
+  <button class="outline wide" id="restore" data-icon="open" data-t="restore"></button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button class="outline wide" id="old" data-t="old" hidden></button>
+  <p id="dataError" class="error" role="alert"></p>
+  <button class="risk" id="wipe" data-icon="trash" data-t="wipe"></button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  const MINUTE = 60000;
+  const MAX_DATE = 8640000000000000;
+
+  function check(condition, field) {
+    if (!condition) throw new TypeError('Invalid ' + field);
+  }
+
+  function integer(value, min, max, field) {
+    check(Number.isSafeInteger(value) && value >= min && value <= max, field);
+    return value;
+  }
+
+  function timer(minutes = 25) {
+    const duration = integer(minutes, 1, 1440, 'minutes') * MINUTE;
+    return { duration, left: duration, end: 0 };
+  }
+
+  // An absolute deadline keeps time while the tab sleeps. The balance at
+  // the last start caps the result if the system clock moves backwards.
+  function remaining(value, now) {
+    if (!value.end) return value.left;
+    integer(now, 0, MAX_DATE, 'clock');
+    return Math.max(0, Math.min(value.left, value.end - now));
+  }
+
+  function toggle(value, now) {
+    integer(now, 0, MAX_DATE, 'clock');
+    const duration = value.duration;
+    const balance = remaining(value, now);
+    if (value.end && balance > 0) return { duration, left: balance, end: 0 };
+    const left = balance || duration;
+    return { duration, left, end: integer(now + left, 1, MAX_DATE, 'deadline') };
+  }
+
+  function settle(value, now) {
+    if (value.end && remaining(value, now) === 0) {
+      return { duration: value.duration, left: 0, end: 0 };
+    }
+    return value;
+  }
+
+  // Accept JSON data only. Check own fields before reading them, then
+  // construct fresh records so no imported object is retained as state.
+  function dataField(value, key) {
+    const desc = Object.getOwnPropertyDescriptor(value, key);
+    return desc && desc.enumerable && Object.prototype.hasOwnProperty.call(desc, 'value');
+  }
+
+  function record(value, fields, label) {
+    check(value !== null && typeof value === 'object' && !Array.isArray(value), label);
+    const proto = Object.getPrototypeOf(value);
+    check(proto === Object.prototype || proto === null, label);
+    check(Reflect.ownKeys(value).length === fields.length, label);
+    for (const key of fields) check(dataField(value, key), label + '.' + key);
+  }
+
+  function list(value, limit, label) {
+    check(Array.isArray(value) && value.length <= limit, label);
+    check(Object.getPrototypeOf(value) === Array.prototype, label);
+    check(Reflect.ownKeys(value).length === value.length + 1, label);
+    for (let i = 0; i < value.length; i++) check(dataField(value, i), label);
+  }
+
+  function text(value, limit, label, required = false) {
+    check(typeof value === 'string' && value.length <= limit, label);
+    if (required) check(value.trim().length > 0, label);
+    return value;
+  }
+
+  function copyTask(item) {
+    record(item, ['title', 'step', 'minutes', 'kind'], 'task');
+    const title = text(item.title, 140, 'title', true);
+    const step = text(item.step, 300, 'step');
+    const minutes = integer(item.minutes, 1, 1440, 'minutes');
+    check(item.kind === 'task' || item.kind === 'break', 'kind');
+    return { title, step, minutes, kind: item.kind };
+  }
+
+  function copyTimer(value, hasTask) {
+    record(value, ['duration', 'left', 'end'], 'timer');
+    const duration = integer(value.duration, MINUTE, 1440 * MINUTE, 'duration');
+    check(duration % MINUTE === 0, 'duration');
+    const left = integer(value.left, 0, duration, 'left');
+    const end = integer(value.end, 0, hasTask ? MAX_DATE : 0, 'end');
+    return { duration, left, end };
+  }
+
+  function validate(state) {
+    record(state, ['version', 'lang', 'tasks', 'done', 'ideas', 'note', 'timer'], 'backup');
+    check(state.version === 1, 'version');
+    check(state.lang === 'en' || state.lang === 'ur', 'lang');
+    list(state.tasks, 500, 'tasks');
+    list(state.done, 500 - state.tasks.length, 'done');
+    list(state.ideas, 300, 'ideas');
+    return {
+      version: 1,
+      lang: state.lang,
+      tasks: state.tasks.map(copyTask),
+      done: state.done.map(copyTask),
+      ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
+      note: text(state.note, 10000, 'note'),
+      timer: copyTimer(state.timer, state.tasks.length > 0)
+    };
+  }
+
+  function legacyTask(row) {
+    list(row, 3, 'legacy task');
+    check(row.length === 3, 'legacy task');
+    const title = text(row[0], 140, 'title', true);
+    const next = text(row[1], 300, 'step');
+    const tip = text(row[2], 300, 'tip');
+    const step = tip && tip !== next ? (next ? next + '\n' : '') + tip : next;
+    return { title, step, minutes: 10, kind: 'task' };
+  }
+
+  function legacy(old, now) {
+    const fields = ['i', 'extra', 'ideas', 'note', 'end', 'left', 'short', 'expired'];
+    const hasQueue = old != null && Object.prototype.hasOwnProperty.call(old, 'queue');
+    if (hasQueue) fields.push('queue');
+    record(old, fields, 'legacy backup');
+    integer(now, 0, MAX_DATE, 'clock');
+    check(typeof old.short === 'boolean' && typeof old.expired === 'boolean', 'legacy flags');
+    const queue = hasQueue && old.queue !== null ? old.queue : [];
+    list(queue, 500, 'queue');
+    list(old.extra, 500 - queue.length, 'extra');
+    const items = queue.map(legacyTask);
+    for (const row of old.extra) {
+      items.push(legacyTask(typeof row === 'string' ? [row, '', ''] : row));
+    }
+    const i = integer(old.i, 0, items.length, 'task index');
+    const tasks = items.slice(i);
+    const minutes = old.short ? 5 : 10;
+    const seconds = integer(old.left, 0, minutes * 60, 'legacy seconds');
+    const end = integer(old.end, 0, MAX_DATE, 'legacy deadline');
+    let clock = timer();
+    if (tasks.length) {
+      tasks[0].minutes = minutes;
+      clock = timer(minutes);
+      if (old.expired) clock.left = 0;
+      else if (end) clock = settle({ ...clock, end }, now);
+      else clock.left = seconds * 1000;
+    } else {
+      check(end === 0 || end <= now || old.expired, 'legacy timer without a task');
+    }
+    return validate({
+      version: 1, lang: 'en', tasks, done: items.slice(0, i),
+      ideas: old.ideas, note: old.note, timer: clock
+    });
+  }
+
+  const api = Object.freeze({ timer, remaining, toggle, settle, validate, legacy });
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else globalThis.EdwinCore = api;
+})();
+</script>
+<script>
+// Standalone planner for the browser and the Node test suite.
+(function () {
+  'use strict';
+
+  const DAY = 1440;
+
+  function checkInteger(value, min, max, message) {
+    if (!Number.isInteger(value) || value < min || value > max) {
+      throw new RangeError(message);
+    }
+  }
+
+  function taskName(value) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 140) {
+      throw new RangeError('Give each task a name of 1 to 140 characters.');
+    }
+    return value.trim();
+  }
+
+  function createPlan(start, total, gap, tasks) {
+    if (typeof start !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(start)) {
+      throw new RangeError('Choose a start time between 00:00 and 23:59.');
+    }
+    checkInteger(total, 1, DAY, 'Enter a total of 1 to 1440 whole minutes.');
+    checkInteger(gap, 0, 60, 'Enter a break of 0 to 60 whole minutes.');
+    if (!Array.isArray(tasks) || tasks.length < 1 || tasks.length > 12) {
+      throw new RangeError('Enter 1 to 12 tasks.');
+    }
+    const names = Array.from(tasks, taskName);
+    const breakMinutes = gap * (names.length - 1);
+    const minimum = breakMinutes + names.length;
+    if (total < minimum) {
+      throw new RangeError('Allow at least ' + minimum + ' minutes or shorten the breaks.');
+    }
+
+    const [hour, minute] = start.split(':').map(Number);
+    let cursor = hour * 60 + minute;
+    const rows = [];
+    function append(name, minutes, rest) {
+      rows.push({ name, minutes, rest, from: cursor, to: cursor + minutes });
+      cursor += minutes;
+    }
+
+    // Assign remaining whole minutes in task order, with breaks only between tasks.
+    const work = total - breakMinutes;
+    const base = Math.floor(work / names.length);
+    const extra = work % names.length;
+    names.forEach((name, i) => {
+      if (i > 0 && gap > 0) append('Break', gap, true);
+      append(name, base + (i < extra ? 1 : 0), false);
+    });
+    return rows;
+  }
+
+  function clockLabel(t) {
+    checkInteger(t, 0, 2 * DAY - 1, 'Time must be a minute in this day or the next.');
+    const hour = String(Math.floor(t / 60) % 24).padStart(2, '0');
+    const minute = String(t % 60).padStart(2, '0');
+    return hour + ':' + minute + (t >= DAY ? ' +1' : '');
+  }
+
+  function calendarText(text) {
+    return text
+      .replace(/[\uD800-\uDFFF]/gu, '\uFFFD') // Unpaired UTF-16 surrogates
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+      .replace(/[\\,;]/g, '\\$&')
+      .replace(/\r\n|[\r\n\u0085\u2028\u2029]/g, '\\n');
+  }
+
+  // RFC 5545 limits each physical line to 75 UTF-8 bytes including a continuation space.
+  function fold(line) {
+    let result = '';
+    let bytes = 0;
+    for (const char of line) {
+      const point = char.codePointAt(0);
+      const size = point < 0x80 ? 1 : point < 0x800 ? 2 : point < 0x10000 ? 3 : 4;
+      if (bytes + size > 75) {
+        result += '\r\n ';
+        bytes = 1;
+      }
+      result += char;
+      bytes += size;
+    }
+    return result;
+  }
+
+  function calendarTime(date) {
+    const iso = date.toISOString();
+    if (iso[0] === '+') throw new RangeError('The plan runs past year 9999.');
+    return iso.slice(0, 19).replace(/[-:]/g, '');
+  }
+
+  function toIcs(rows, date) {
+    if (!Array.isArray(rows) || !rows.length) {
+      throw new RangeError('Create a plan before exporting.');
+    }
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date.startsWith('0000')) {
+      throw new RangeError('Choose a calendar date in YYYY-MM-DD format.');
+    }
+    // UTC arithmetic preserves wall-clock labels even on a daylight saving transition.
+    // Only the export timestamp has a Z suffix. Events float in the calendar's local time.
+    const midnight = new Date(date + 'T00:00:00Z');
+    if (Number.isNaN(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== date) {
+      throw new RangeError('Choose a valid calendar date.');
+    }
+    const at = minute => calendarTime(new Date(midnight.getTime() + minute * 60000));
+    const stamp = calendarTime(new Date()) + 'Z';
+    const id = globalThis.crypto?.randomUUID?.() ||
+      Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//EDWIN//Focus//EN',
+      'CALSCALE:GREGORIAN'
+    ];
+    for (const [i, row] of rows.entries()) {
+      const summary = calendarText(taskName(row?.name));
+      checkInteger(row.from, 0, 2 * DAY - 2, 'Invalid event start.');
+      checkInteger(row.to, row.from + 1, 2 * DAY - 1, 'Invalid event end.');
+      lines.push(
+        'BEGIN:VEVENT',
+        'UID:' + id + '-' + i + '@edwin-focus.local',
+        'DTSTAMP:' + stamp,
+        'DTSTART:' + at(row.from),
+        'DTEND:' + at(row.to),
+        'SUMMARY:' + summary,
+        'END:VEVENT'
+      );
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join('\r\n') + '\r\n';
+  }
+
+  const api = { createPlan, clockLabel, toIcs };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else globalThis.EdwinPlan = api;
+})();
+</script>
+<script>
+// The second entry in each pair is Roman Urdu, displayed left to right.
+globalThis.EdwinWords = {
+  focus:['Focus','Focus'], planner:['Planner','Mansooba'], lang:['Roman Urdu','English'],
+  settings:['Data settings','Data ki settings'],local:['Saved on this device','Is device par save hai'],
+  privateMode:['Temporary session','Aarzi session'],
+  blocked:['Saving is unavailable. Download a backup before closing this page.','Save nahi ho raha. Page band karne se pehle backup lein.'],
+  invalid:['The saved copy could not be read. It has been left untouched. Download your current work before leaving.','Purana data khul nahi saka aur usay badla nahi gaya. Jaane se pehle naya kaam download karein.'],
+  conflict:['This workspace changed in another tab. Saving has stopped here. Back up this tab before reloading.','Doosre tab mein data badla hai. Yahan save hona ruk gaya hai. Reload se pehle backup lein.'],
+  ready:['Ready','Tayyar'], active:['In progress','Jaari hai'], paused:['Paused','Ruka hua'], expired:['Time’s up','Waqt poora'],
+  welcome:['Focus session','Focus ka waqt'],now:['In focus','Abhi ka kaam'],rest:['Take a break','Thora aaram'],
+  question:['What’s on your mind?','Aaj kya karna hai?'],
+  help:['Pick a task and one small step to get started.','Ek kaam chunein aur us ka pehla chhota sa qadam likhein.'],
+  allDone:['That’s a wrap.','Kaam poora hua.'],allInfo:['Your list is clear. Finished tasks are saved below.','List poori ho gayi. Mukammal kaam neeche hain.'],
+  first:['Add a task','Kaam jorein'],example:['Try an example','Misaal dekhein'],
+  edit:['Edit task','Kaam badlein'],start:['Start timer','Shuru karein'],pause:['Pause','Rokein'],resume:['Resume','Jaari rakhein'],
+  again:['Start again','Dobara shuru'],finish:['Done','Ho gaya'],endRest:['End break','Waqfa khatam'],
+  reset:['Reset','Reset'],short:['Just 5 min','Sirf 5 min'],later:['Move to end','Aakhir mein rakhein'],
+  next:['Focus now','Abhi karein'],up:['Move up','Upar laayein'],
+  queue:['My tasks','Mere kaam'],add:['Add task','Kaam jorein'],
+  complete:['complete','mukammal'],completed:['Completed','Mukammal kaam'],
+  clearDone:['Clear completed tasks','Mukammal kaam hatayein'],undo:['Return to queue','List mein wapas'],
+  emptyTasks:['Add a task here or make a schedule in the planner.','Yahan kaam likhein ya planner mein waqt taqseem karein.'],
+  emptyDone:['Nothing left in the queue.','Koi kaam baqi nahi hai.'],
+  ideas:['Ideas','Khayalat'],notes:['Notes','Notes'],
+  idea:['Capture an idea for later…','Koi khayal likh lein…'],saveIdea:['Save idea','Khayal rakhein'],
+  promote:['Turn into a task','Kaam bana lein'],drop:['Delete idea','Khayal hatayein'],
+  emptyIdeas:['Keep a thought here without interrupting your timer.','Timer chalta rahega. Jo zehan mein aaye yahan likh lein.'],
+  noteHint:['What will help you pick this up again?','Agli baar kahan se shuru karein ge?'],auto:['Saved as you type','Saath saath save hota hai'],
+  block:['Plan a session','Waqt taqseem karein'],
+  blockInfo:['Share your time evenly across tasks, with a break between each one.','Kaamon mein waqt barabar baantein aur darmiyan mein waqfa rakhein.'],
+  date:['Date','Tareekh'],time:['Start time','Shuru ka waqt'],total:['Total minutes','Kul minute'],gap:['Break in minutes','Waqfa (minute)'],
+  each:['Tasks, one per line (up to 12)','Har line par ek kaam (zyada se zyada 12)'],
+  fromTasks:['Copy task names','List se naam lein'],build:['Build schedule','Waqt baantein'],
+  schedule:['Your schedule','Aap ka schedule'],append:['Add to queue','List mein jorein'],calendar:['Save .ics','Calendar file lein'],
+  planHint:['Adding creates new tasks and breaks. It won’t start timers automatically. The calendar file contains titles and local times. Import it only once.','List mein naye kaam aur waqfay shamil honge. Timer aap khud chalayein. Calendar mein naam aur maqami waqt hain. File sirf ek baar import karein.'],
+  emptyPlan:['Set a time and add tasks to see where each one fits.','Waqt aur kaam likhein. Har kaam ka waqt yahan nazar aayega.'],
+  invalidPlan:['Use 1–12 tasks of up to 140 characters each. Allow at least a minute for each task in addition to breaks.','1 se 12 kaam likhein. Har naam 140 huroof tak ho. Waqfon ke ilawa har kaam ko kam az kam ek minute dein.'],
+  noCopy:['Add 1–12 active tasks first.','Pehle list mein 1 se 12 kaam rakhein.'],
+  replaceList:['Replace the planner draft with these names?','Planner mein pehle se likhe naam badal dein?'],
+  savedPlan:['Plan added to your queue.','Schedule list mein shamil ho gaya.'],
+  close:['Close','Band karein'],taskTitle:['Task name','Kaam ka naam'],step:['First small step (optional)','Pehla chhota qadam (agar chahein)'],
+  mins:['Minutes','Minute'],kind:['Type','Qism'],task:['Focus','Kaam'],break:['Break','Waqfa'],
+  delete:['Delete','Hatayein'],saveTask:['Save task','Mehfooz karein'],
+  titleError:['Enter a task name.','Kaam ka naam likhein.'],
+  deleteAsk:['Delete this item?','Isay hata dein?'],clearAsk:['Remove all completed tasks?','Saare mukammal kaam hata dein?'],
+  resetAsk:['Reset the current timer and discard its progress?','Maujooda timer dobara shuru se lagayein?'],
+  full:['There’s no more room. Back up and remove older items first.','Jagah bhar gayi hai. Backup le kar purani cheezein hatayein.'],
+  data:['Backup & restore','Backup aur bahaali'],
+  private:['Use the same file and browser to come back. Local storage can be cleared or blocked. Back up before moving the file or changing browsers. The unencrypted JSON includes your tasks, notes, ideas and timer. It excludes unsaved planner drafts. Keep it private.','Wapas aane ke liye wohi file aur browser kholein. Data mit sakta hai. File ki jagah ya browser badalne se pehle backup lein. JSON mein kaam, notes, khayalat aur timer saaf likhe hain. Planner ka kachcha kaam shamil nahi. File apne paas rakhein.'],
+  backup:['Download backup','Backup lein'],restore:['Restore from JSON','JSON se wapas laayein'],old:['Load local v0.3 data','Purana v0.3 data kholein'],
+  wipe:['Clear workspace','Sab kuch hatayein'],
+  wipeAsk:['Clear all tasks, ideas, notes and timer data for this version? Back up first if you need them.','Saare kaam, khayalat, notes aur timer mita dein? Zaroorat ho to pehle backup lein.'],
+  restoreAsk:['Replace the workspace with this backup? This also replaces the running timer.','Is backup se saara kaam aur timer badal dein?'],
+  dataBad:['Could not restore this file. Use a valid EDWIN backup under 2 MB. Your workspace is unchanged.','Yeh file khul nahi saki. 2 MB se chhota sahi backup chunein. Aap ka kaam mehfooz hai.'],
+  restored:['Backup restored.','Data wapas aa gaya.'],
+  sample1:['Outline a chapter','Baab ka khaaka banayein'],step1:['Write the opening sentence before choosing a title.','Unwaan se pehle pehla jumla likhein.'],
+  sample2:['Review yesterday’s draft','Kal ka musawada parhein'],step2:['Mark one passage worth keeping.','Ek pasandeeda ibarat par nishaan lagayein.'],
+  sample3:['Collect reference photos','Tasveerein jama karein'],step3:['Pick a location for the next scene.','Agle manzar ke liye ek jagah chunein.'],
+  ended:['Time’s up. Finish this task or start another round.','Waqt poora hua. Kaam mukammal karein ya timer phir chalayein.']
+};
+</script>
+<script>
+/* EDWIN Focus. Keep user strings in textContent or native form controls. */
+(function () {
+  'use strict';
+  const C = globalThis.EdwinCore;
+  const P = globalThis.EdwinPlan;
+  const $ = id => document.getElementById(id);
+  const all = selector => document.querySelectorAll(selector);
+  const key = 'edwin-focus-v1', oldKey = 'edwin-focus-local-v2';
+  const fresh = () => ({version:1,lang:'en',tasks:[],done:[],ideas:[],note:'',timer:C.timer()});
+  let state = fresh(), lastSaved = null, warning = '', previous = null;
+  let editAt = -1, ideaAt = -1, rows = null, toastTimer;
+  const word = name => globalThis.EdwinWords[name][state.lang === 'ur' ? 1 : 0];
+  const text = (id,value) => { $(id).textContent = value; };
+  const path = {
+    focus:'M9 3H4a1 1 0 0 0-1 1v5m12-6h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m12-6v5a1 1 0 0 1-1 1h-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+    plan:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2',
+    globe:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m0 0h18M12 3q-8 9 0 18 8-9 0-18',
+    gear:'M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2M11 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0m8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+    lock:'M6 10h12q1 0 1 1v9q0 1-1 1H6q-1 0-1-1v-9q0-1 1-1M8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+    edit:'M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4',
+    plus:'M12 5v14M5 12h14',play:'M6 4v16l13-8z',pause:'M8 5v14m8-14v14',
+    check:'M4 12l5 5L20 6',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    x:'M6 6l12 12M6 18 18 6',up:'M12 20V4m-7 7 7-7 7 7',
+    down:'M12 4v16m-7-7 7 7 7-7',tick:'M4 7l2 2 3-4m3 2h8M4 16l2 2 3-4m3 2h8',
+    bulb:'M9 17c0-5-4-4-4-9a7 7 0 0 1 14 0c0 5-4 4-4 9zM10 21h4m-2-4v-5l-2-2m2 2 2-2',
+    note:'M6 3h12q2 0 2 2v10l-6 6H6q-2 0-2-2V5q0-2 2-2M14 21v-6h6M8 8h8m-8 4h5',
+    save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    open:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+    trash:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7',
+    back:'M9 6l-6 6 6 6M3 12h13q5 0 5 6'
+  };
+  const ns = 'http://www.w3.org/2000/svg';
+  function icon(name) {
+    const svg = document.createElementNS(ns,'svg'), p = document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    p.setAttribute('fill',name === 'play' ? 'currentColor' : 'none');
+    p.setAttribute('stroke','currentColor');
+    p.setAttribute('stroke-width',name === 'pause' ? '3.7' : '1.8');
+    p.setAttribute('stroke-linecap','round');
+    p.setAttribute('stroke-linejoin','round');
+    p.setAttribute('d',path[name]);
+    svg.append(p);
+    return svg;
+  }
+  for (let i=0; i<60; i++) {
+    const mark = document.createElementNS(ns,'path');
+    mark.setAttribute('d','M105 17v' + (i % 5 ? 3 : 7));
+    mark.setAttribute('transform','rotate(' + i*6 + ' 105 105)');
+    $('ticks').append(mark);
+  }
+  function node(tag,cls,content='') {
+    const n = document.createElement(tag);
+    n.className = cls;
+    n.textContent = content;
+    return n;
+  }
+  function label(button,value) {
+    button.setAttribute('aria-label',value);
+    button.title = value;
+  }
+  function action(symbol,key,click,detail='') {
+    const button = node('button','icon');
+    button.type = 'button';
+    button.append(icon(symbol));
+    label(button,word(key)+(detail?' · '+detail:''));
+    button.onclick = click;
+    return button;
+  }
+  function button(id,symbol,key) {
+    $(id).replaceChildren(icon(symbol),word(key));
+  }
+  function toast(message) {
+    clearTimeout(toastTimer);
+    text('toast',message);
+    toastTimer = setTimeout(()=>text('toast',''),3600);
+  }
+  function storageStatus() {
+    $('warning').hidden = !warning;
+    text('warning',warning ? word(warning) : '');
+    $('local').replaceChildren(icon('lock'),word(warning ? 'privateMode':'local'));
+    text('chars',state.note.length+' / 10000');
+    $('chars').previousElementSibling.textContent = word(warning ? 'privateMode':'auto');
+  }
+  // Refuse to overwrite malformed data or work from a second tab.
+  try {
+    lastSaved = localStorage.getItem(key);
+    previous = localStorage.getItem(oldKey);
+    if (lastSaved !== null) {
+      try { state = C.validate(JSON.parse(lastSaved)); }
+      catch { warning = 'invalid'; }
+    }
+  } catch { warning = 'blocked'; }
+  function save() {
+    if (!warning) {
+      try {
+        if (localStorage.getItem(key) !== lastSaved) warning = 'conflict';
+        else {
+          const value = JSON.stringify(state);
+          localStorage.setItem(key,value);
+          lastSaved = value;
+        }
+      } catch { warning = 'blocked'; }
+    }
+    storageStatus();
+  }
+  window.addEventListener('storage',e=>{
+    if ((e.key === key || e.key === null) && e.newValue !== lastSaved) {
+      warning = 'conflict';
+      storageStatus();
+    }
+  });
+  function dateLabel() {
+    const now = new Date();
+    if (state.lang === 'ur') {
+      const days = ['Itwaar','Peer','Mangal','Budh','Jumeraat','Jumma','Hafta'];
+      text('date',days[now.getDay()]+' '+now.toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+    } else text('date',now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}));
+  }
+  function translate() {
+    document.documentElement.lang = state.lang === 'ur' ? 'ur-Latn' : 'en';
+    all('[data-t]').forEach(n=>{ n.textContent = word(n.dataset.t); });
+    all('[data-icon]').forEach(n=>{
+      if (!n.dataset.t) n.replaceChildren();
+      n.prepend(icon(n.dataset.icon));
+    });
+    all('[data-label]').forEach(n=>label(n,word(n.dataset.label)));
+    $('idea').placeholder = word('idea');
+    $('note').placeholder = word('noteHint');
+    $('list').placeholder = samples().map(t=>t.title).join('\n');
+    dateLabel();
+    storageStatus();
+  }
+  function samples() {
+    return [25,15,20].map((minutes,i)=>({title:word('sample'+(i+1)),step:word('step'+(i+1)),minutes,kind:'task'}));
+  }
+  function empty(id,which,symbol) {
+    const box = node('p','empty',word(which));
+    box.prepend(icon(symbol));
+    $(id).replaceChildren(box);
+  }
+  function freshTimer() {
+    state.timer = C.timer(state.tasks[0]?.minutes || 25);
+  }
+  function confirmReset() {
+    return (!state.timer.end && state.timer.left === state.timer.duration) ||
+      !C.remaining(state.timer,Date.now()) || window.confirm(word('resetAsk'));
+  }
+  const pad = x => String(x).padStart(2,'0');
+  function tick() {
+    const now = Date.now(), settled = C.settle(state.timer,now);
+    if (settled !== state.timer) {
+      state.timer = settled;
+      save();
+      toast(word('ended'));
+      hero();
+      return;
+    }
+    const ms = C.remaining(state.timer,now);
+    const seconds = Math.ceil(ms/1000);
+    const digits = pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+    text('digits',digits);
+    $('digits').classList.toggle('long',digits.length>5);
+    $('arc').setAttribute('stroke-dashoffset',100*(1-ms/state.timer.duration));
+    text('status',word(!ms?'expired':state.timer.end?'active':ms===state.timer.duration?'ready':'paused'));
+    document.title = (state.timer.end ? digits+' · ' : !ms ? word('expired')+' · ' : '') + 'EDWIN Focus';
+  }
+  function hero() {
+    const task = state.tasks[0], done = state.done.length, rest = task?.kind === 'break';
+    text('mode',word(!task?'welcome':rest?'rest':'now'));
+    text('headline',task ? task.title : word(done?'allDone':'question'));
+    text('step',task ? task.step : word(done?'allInfo':'help'));
+    $('step').hidden = !!task && !task.step;
+    $('edit').hidden = !task;
+    $('short').parentElement.style.visibility = task ? 'visible':'hidden';
+    $('short').disabled = $('reset').disabled = !task;
+    if (!task) {
+      button('start','plus','first');
+      button('finish','play','example');
+    } else {
+      const t = state.timer;
+      button('start',t.end?'pause':'play',t.end?'pause':!t.left?'again':t.left<t.duration?'resume':'start');
+      button('finish','check',rest?'endRest':'finish');
+    }
+    tick();
+  }
+  function canAdd(n=1) { return state.tasks.length + state.done.length + n <= 500; }
+  function draw() {
+    const total = state.tasks.length + state.done.length;
+    $('count').parentElement.hidden = !total;
+    text('count',state.done.length+' / '+ total+' '+word('complete'));
+    $('fill').style.width = (total ? 100*state.done.length/total : 0)+'%';
+    $('pending').replaceChildren();
+    if (!state.tasks.length) empty('pending',total ? 'emptyDone':'emptyTasks','tick');
+    state.tasks.forEach((task,i)=>{
+      const row = node('div','item');
+      const num = node('span','seq'+(i?'':' active'),i ? pad(i+1) : '');
+      if (!i) num.append(icon('focus'));
+      const title = node('button','title',task.title);
+      title.dir = 'auto';
+      title.onclick = ()=>edit(i);
+      label(title,word('edit')+' · '+task.title);
+      row.append(num,title,node('span','duration',task.minutes+' min'));
+      if (i) row.append(action('up','next',()=>{
+        if (!confirmReset()) return;
+        state.tasks.unshift(state.tasks.splice(i,1)[0]);
+        freshTimer();
+        commit();
+      },task.title));
+      else if (state.tasks.length>1) row.append(action('down','later',()=>{
+        if (!confirmReset()) return;
+        state.tasks.push(state.tasks.shift());
+        freshTimer();
+        commit();
+      },task.title));
+      else row.append(action('edit','edit',()=>edit(i),task.title));
+      $('pending').append(row);
+    });
+    $('history').hidden = !state.done.length;
+    text('historyTitle',word('completed')+' ('+state.done.length+')');
+    $('completed').replaceChildren();
+    state.done.forEach((task,i)=>{
+      const row = node('div','item completed');
+      const name = node('span','title',task.title);
+      name.dir = 'auto';
+      row.append(icon('check'),name,action('back','undo',()=>{
+        state.tasks.push(state.done.splice(i,1)[0]);
+        if (state.tasks.length===1) freshTimer();
+        commit();
+      },task.title));
+      $('completed').prepend(row);
+    });
+    $('ideas').replaceChildren();
+    if (!state.ideas.length) empty('ideas','emptyIdeas','bulb');
+    state.ideas.forEach((idea,i)=>{
+      const row = node('div','item'), name = node('span','idea',idea);
+      name.dir = 'auto';
+      row.append(name,action('plus','promote',()=>edit(-1,i),idea),action('x','drop',()=>{
+        if (!window.confirm(word('deleteAsk'))) return;
+        state.ideas.splice(i,1);
+        commit();
+      },idea));
+      $('ideas').append(row);
+    });
+    if ($('note').value !== state.note) $('note').value = state.note;
+    hero();
+    storageStatus();
+  }
+  function commit() { save(); draw(); }
+  $('start').onclick = ()=>{
+    if (!state.tasks.length) return edit();
+    const now = Date.now();
+    // A click on a stale Pause button must not restart an elapsed timer.
+    if (state.timer.end && !C.remaining(state.timer,now)) return tick();
+    state.timer = C.toggle(state.timer,now);
+    save();
+    hero();
+  };
+  $('finish').onclick = ()=>{
+    if (!state.tasks.length) {
+      const examples = samples();
+      if (!canAdd(examples.length)) return toast(word('full'));
+      state.tasks = examples;
+    } else state.done.push(state.tasks.shift());
+    freshTimer();
+    commit();
+  };
+  $('reset').onclick = ()=>{ if (confirmReset()) { freshTimer(); commit(); } };
+  $('short').onclick = ()=>{ if (confirmReset()) { state.timer=C.timer(5); commit(); } };
+  $('clearDone').onclick = ()=>{
+    if (!window.confirm(word('clearAsk'))) return;
+    state.done = [];
+    commit();
+  };
+  function edit(i=-1,fromIdea=-1) {
+    if (i<0 && !canAdd()) return toast(word('full'));
+    editAt = i;
+    ideaAt = fromIdea;
+    const task = state.tasks[i], idea = state.ideas[fromIdea] || '';
+    text('taskError','');
+    text('formTitle',word(task ? 'edit':'add'));
+    $('title').value = task?.title ?? (idea.length<=140 ? idea : '');
+    $('next').value = task?.step ?? (idea.length>140 ? idea : '');
+    $('minutes').value = task?.minutes ?? 25;
+    $('kind').value = task?.kind ?? 'task';
+    $('delete').hidden = !task;
+    $('editor').showModal();
+    $('title').focus();
+  }
+  $('edit').onclick = ()=>edit(0);
+  $('add').onclick = ()=>edit();
+  $('delete').onclick = ()=>{
+    if (editAt<0 || !window.confirm(word('deleteAsk'))) return;
+    state.tasks.splice(editAt,1);
+    if (editAt===0) freshTimer();
+    $('editor').close();
+    commit();
+  };
+  $('taskForm').onsubmit = e=>{
+    e.preventDefault();
+    const item = {title:$('title').value.trim(),step:$('next').value.trim(),
+      minutes:Number($('minutes').value),kind:$('kind').value};
+    if (!item.title) return text('taskError',word('titleError'));
+    const resets = editAt===0 && state.tasks[0].minutes!==item.minutes;
+    if (resets && !confirmReset()) return;
+    if (editAt<0) {
+      state.tasks.push(item);
+      if (ideaAt>=0) state.ideas.splice(ideaAt,1);
+      if (state.tasks.length===1) freshTimer();
+    } else {
+      state.tasks[editAt] = item;
+      if (resets) freshTimer();
+    }
+    $('editor').close();
+    commit();
+  };
+  $('park').onsubmit = e=>{
+    e.preventDefault();
+    const v = $('idea').value.trim();
+    if (!v) return;
+    if (state.ideas.length>=300) return toast(word('full'));
+    state.ideas.push(v);
+    $('idea').value = '';
+    commit();
+  };
+  $('note').oninput = ()=>{ state.note = $('note').value; save(); };
+  function tabs(second,left,right,firstPane,secondPane) {
+    $(left).setAttribute('aria-pressed',String(!second));
+    $(right).setAttribute('aria-pressed',String(second));
+    $(firstPane).hidden = second;
+    $(secondPane).hidden = !second;
+  }
+  $('ideasTab').onclick = ()=>tabs(false,'ideasTab','notesTab','ideasPane','notePane');
+  $('notesTab').onclick = ()=>tabs(true,'ideasTab','notesTab','ideasPane','notePane');
+  $('home').onclick = ()=>tabs(false,'home','plan','desk','planning');
+  $('plan').onclick = ()=>tabs(true,'home','plan','desk','planning');
+  $('lang').onclick = ()=>{
+    state.lang = state.lang==='en'?'ur':'en';
+    translate();
+    renderPlan();
+    commit();
+  };
+
+  function localDate(d=new Date()) {
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function newPlan() {
+    const now = new Date();
+    $('day').value = localDate(now);
+    $('from').value = pad(now.getHours())+':'+pad(now.getMinutes());
+    $('list').value = '';
+    $('total').value = 120;
+    $('gap').value = 5;
+    rows = null;
+    renderPlan();
+  }
+  function renderPlan(failed=false) {
+    $('usePlan').hidden = !rows;
+    if (!rows) {
+      empty('output',failed?'invalidPlan':'emptyPlan','plan');
+      if (failed) $('output').firstChild.classList.add('error');
+      return;
+    }
+    $('output').replaceChildren();
+    for (const row of rows) {
+      const slot = node('div',row.rest?'slot rest':'slot');
+      const name = node('b','',row.rest?word('break'):row.name);
+      name.dir='auto';
+      slot.append(node('span','',P.clockLabel(row.from)),name,node('span','',row.minutes+' min'));
+      $('output').append(slot);
+    }
+    $('output').append(node('p','hint',P.clockLabel(rows[0].from)+' – '+
+      P.clockLabel(rows.at(-1).to)+'  ·  '+$('total').value+' min'));
+  }
+  $('build').oninput = ()=>{ rows=null; renderPlan(); };
+  $('build').onsubmit = e=>{
+    e.preventDefault();
+    const tasks = $('list').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    try {
+      rows = P.createPlan($('from').value,Number($('total').value),Number($('gap').value),tasks);
+      renderPlan();
+    } catch { rows = null; renderPlan(true); }
+  };
+  function loadNames(tasks) {
+    if (!tasks.length || tasks.length>12) return toast(word('noCopy'));
+    if ($('list').value.trim() && !window.confirm(word('replaceList'))) return;
+    $('list').value = tasks.map(t=>t.title.replace(/[\r\n]/g,' ')).join('\n');
+    rows = null;
+    renderPlan();
+  }
+  $('pull').onclick = ()=>loadNames(state.tasks.filter(t=>t.kind==='task'));
+  $('samplePlan').onclick = ()=>loadNames(samples());
+  $('append').onclick = ()=>{
+    if (!rows) return;
+    if (!canAdd(rows.length)) return toast(word('full'));
+    const idle = !state.tasks.length;
+    state.tasks.push(...rows.map(row=>({title:row.rest ? word('break') : row.name,step:'',
+      kind:row.rest?'break':'task',minutes:row.minutes})));
+    if (idle) freshTimer();
+    commit();
+    $('home').click();
+    $('start').focus();
+    toast(word('savedPlan'));
+  };
+  function download(name,type,content) {
+    const a = node('a','');
+    const url = URL.createObjectURL(new Blob([content],{type}));
+    a.download = name;
+    a.href = url;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  $('calendar').onclick = ()=>{
+    if (!rows) return;
+    const localized = rows.map(r=>r.rest ? {...r,name:word('break')} : r);
+    download('EDWIN-'+$('day').value+'.ics','text/calendar;charset=utf-8',P.toIcs(localized,$('day').value));
+  };
+  all('[data-close]').forEach(n=>{ n.onclick=()=>n.closest('dialog').close(); });
+  $('settings').onclick = $('data').onclick = ()=>{
+    text('dataError','');
+    $('old').hidden = previous===null;
+    $('wipe').hidden = !!warning;
+    $('vault').showModal();
+  };
+  $('backup').onclick = ()=>download('EDWIN-backup-'+localDate()+'.json','application/json',JSON.stringify(state,null,2));
+  $('restore').onclick = ()=>$('file').click();
+  function replace(next) {
+    state = next;
+    $('vault').close();
+    $('idea').value = '';
+    $('history').open = false;
+    translate();
+    newPlan();
+    commit();
+    $('home').click();
+    $('ideasTab').click();
+  }
+  function restore(raw,legacy=false) {
+    const parsed = JSON.parse(raw);
+    const next = legacy ? C.legacy(parsed,Date.now()) : C.validate(parsed);
+    if (!window.confirm(word('restoreAsk')+'\n'+next.tasks.length+' '+word('queue')+
+       ' · '+next.ideas.length+' '+word('ideas'))) return;
+    next.timer = C.settle(next.timer,Date.now());
+    replace(next);
+    toast(word('restored'));
+  }
+  $('file').onchange = async ()=>{
+    const file = $('file').files[0];
+    $('file').value = '';
+    if (!file) return;
+    text('dataError','');
+    try {
+      if (file.size>2000000) throw new RangeError();
+      const raw = await file.text();
+      if ($('vault').open) restore(raw);
+    } catch { text('dataError',word('dataBad')); }
+  };
+  $('old').onclick = ()=>{
+    try { restore(previous,true); }
+    catch { text('dataError',word('dataBad')); }
+  };
+  $('wipe').onclick = ()=>{
+    if (!window.confirm(word('wipeAsk'))) return;
+    replace({...fresh(),lang:state.lang});
+  };
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) { tick(); dateLabel(); } });
+  if (!warning) {
+    // Check an actual write before claiming that local saving is available.
+    try {
+      const probe = key+'-probe-'+Date.now();
+      localStorage.setItem(probe,'1');
+      localStorage.removeItem(probe);
+    } catch { warning = 'blocked'; }
+  }
+  translate();
+  newPlan();
+  draw();
+  setInterval(tick,500);
+  setInterval(dateLabel,60000);
+})();
+</script>
+</body>
+</html>
