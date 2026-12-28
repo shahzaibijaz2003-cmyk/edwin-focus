@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- bundle:license -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<meta name="description" content="Plan a work session with breaks, keep one small step in focus and save ideas offline. English and Roman Urdu.">
+<title>EDWIN Focus</title>
+<!-- bundle:style.css -->
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+      <rect x="1" y="1" width="40" height="40" rx="12" fill="#163e39"/>
+      <circle cx="21" cy="19" r="7" fill="#f3bd73"/>
+      <path d="M7 25l9-8 9 10 5-6 5 5v8H7z" fill="#163e39"/>
+      <path d="M8 25l8-8 10 11m-5-6 4-4 9 9M9 30h10" stroke="#f8f6ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg><b>EDWIN</b><span>Focus</span></div>
+    <nav aria-label="Workspace">
+      <button id="home" aria-pressed="true" data-icon="focus" data-t="focus"></button>
+      <button id="plan" aria-pressed="false" data-icon="plan" data-t="planner"></button>
+    </nav>
+    <div class="tools">
+      <button id="lang" data-icon="globe" data-t="lang"></button>
+      <button id="settings" class="icon" data-icon="gear" data-label="settings"></button>
+    </div>
+  </div>
+</header>
+<noscript>To use EDWIN Focus, open the saved HTML in a browser with JavaScript enabled.</noscript>
+<main class="wrap">
+  <div id="warning" class="warning" role="alert" hidden></div>
+  <section id="desk">
+    <div class="meta"><span id="date"></span><span id="local"></span></div>
+    <section class="view" aria-labelledby="headline">
+      <!-- bundle:landscape.svg -->
+      <div class="description">
+        <div class="over"><i></i><span id="mode"></span></div>
+        <div class="line"><h1 id="headline" dir="auto"></h1><button class="icon" id="edit" data-label="edit" data-icon="edit"></button></div>
+        <p id="step" dir="auto"></p>
+        <div class="actions">
+          <button class="sun" id="start"></button><button class="glass" id="finish"></button>
+        </div>
+      </div>
+      <div class="dialwrap">
+        <div class="dial">
+          <svg viewBox="0 0 210 210" aria-hidden="true">
+            <circle class="track" cx="105" cy="105" r="98"/>
+            <circle id="arc" cx="105" cy="105" r="98" pathLength="100" stroke-dasharray="100 100"/>
+            <g id="ticks"></g>
+          </svg>
+          <div class="numbers"><span id="digits" role="timer">25:00</span><span id="status"></span></div>
+        </div>
+        <div class="micro">
+          <button id="reset" data-icon="reset" data-t="reset"></button>
+          <button id="short" data-t="short"></button>
+        </div>
+      </div>
+    </section>
+    <div class="panes">
+      <section class="card queue">
+        <div class="row"><h2 data-t="queue"></h2><button class="add" id="add" data-icon="plus" data-t="add"></button></div>
+        <div class="progress"><div><b id="fill"></b></div><span id="count"></span></div>
+        <div id="pending"></div>
+        <details id="history">
+          <summary id="historyTitle"></summary>
+          <div id="completed"></div>
+          <button class="mini" id="clearDone" data-t="clearDone"></button>
+        </details>
+      </section>
+      <section class="card pad">
+        <div class="tabs">
+          <button aria-pressed="true" id="ideasTab" data-icon="bulb" data-t="ideas"></button>
+          <button aria-pressed="false" id="notesTab" data-icon="note" data-t="notes"></button>
+        </div>
+        <div id="ideasPane">
+          <form id="park">
+            <input id="idea" data-label="idea" maxlength="300" required dir="auto">
+            <button type="submit" class="icon dark" data-label="saveIdea" data-icon="plus"></button>
+          </form>
+          <div id="ideas"></div>
+        </div>
+        <div id="notePane" hidden>
+          <textarea id="note" rows="6" maxlength="10000" data-label="notes" dir="auto"></textarea>
+          <div class="meta"><span data-t="auto"></span><span id="chars"></span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="planning" hidden>
+    <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <div class="panes">
+      <form class="card" id="build">
+        <div class="duo">
+          <label><span data-t="date"></span><input id="day" type="date" min="0001-01-01" max="9999-12-30" required></label>
+          <label><span data-t="time"></span><input id="from" type="time" required></label>
+          <label><span data-t="total"></span><input id="total" type="number" min="1" max="1440" value="120" required></label>
+          <label><span data-t="gap"></span><input id="gap" type="number" min="0" max="60" value="5" required></label>
+        </div>
+        <label><span data-t="each"></span><textarea rows="5" id="list" maxlength="1800" required dir="auto"></textarea></label>
+        <div class="row"><button id="pull" type="button" class="mini" data-t="fromTasks"></button>
+          <button id="samplePlan" type="button" class="mini" data-t="example"></button></div>
+        <button class="dark wide" type="submit" data-t="build" data-icon="plan"></button>
+      </form>
+      <section class="card">
+        <h2 data-t="schedule"></h2>
+        <div id="output" aria-live="polite"></div>
+        <div id="usePlan" hidden>
+          <div class="actions">
+            <button class="dark" id="append" data-icon="plus" data-t="append"></button>
+            <button class="outline" id="calendar" data-icon="save" data-t="calendar"></button>
+          </div>
+          <p class="hint" data-t="planHint"></p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.4.0</span>
+    <button class="mini" id="data" data-icon="save" data-t="data"></button>
+  </footer>
+</main>
+<dialog id="editor" aria-labelledby="formTitle">
+  <form id="taskForm">
+    <div class="row"><h2 id="formTitle"></h2><button class="icon" type="button" data-close data-label="close" data-icon="x"></button></div>
+    <label><span data-t="taskTitle"></span><input id="title" maxlength="140" dir="auto" required></label>
+    <label><span data-t="step"></span><textarea rows="3" maxlength="300" id="next" dir="auto"></textarea></label>
+    <div class="duo">
+      <label><span data-t="mins"></span><input id="minutes" type="number" min="1" max="1440" required></label>
+      <label><span data-t="kind"></span><select id="kind"><option value="task" data-t="task"></option><option value="break" data-t="break"></option></select></label>
+    </div>
+    <div class="row end"><button id="delete" type="button" class="risk" data-t="delete" data-icon="trash"></button><button class="dark" id="apply" type="submit" data-t="saveTask"></button></div>
+    <p class="error" id="taskError" role="alert"></p>
+  </form>
+</dialog>
+<dialog id="vault" aria-labelledby="vaultTitle">
+  <div class="row"><h2 id="vaultTitle" data-t="data"></h2><button class="icon" data-close data-label="close" data-icon="x"></button></div>
+  <p class="hint" data-t="private"></p>
+  <button class="dark wide" id="backup" data-icon="save" data-t="backup"></button>
+  <button class="outline wide" id="restore" data-icon="open" data-t="restore"></button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button class="outline wide" id="old" data-t="old" hidden></button>
+  <p id="dataError" class="error" role="alert"></p>
+  <button class="risk" id="wipe" data-icon="trash" data-t="wipe"></button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- bundle:core.js -->
+<!-- bundle:planner.js -->
+<!-- bundle:words.js -->
+<!-- bundle:app.js -->
+</body>
+</html>
