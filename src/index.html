@@ -68,6 +68,7 @@
         </div>
       </div>
     </section>
+    <button id="agendaNext" type="button" hidden></button>
     <button id="todayStats" type="button" class="stats">
       <span class="metric"><span data-icon="target"></span><span><span data-t="goalToday"></span><b id="todayMinutes"></b></span></span>
       <span class="metric"><span data-icon="clock"></span><span><span data-t="sessionsToday"></span><b id="todaySessions"></b></span></span>
@@ -108,6 +109,8 @@
   </section>
   <section id="planning" hidden>
     <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <div id="agenda"></div>
+    <div id="shiftPlanner"></div>
     <details id="smart">
       <summary id="smart-title"></summary>
       <label id="smart-label" for="smart-input"></label>
@@ -149,7 +152,7 @@
   </section>
   <section id="daily" hidden></section>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.7.0</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.8.0</span>
     <button class="mini" id="data" data-icon="save" data-t="data"></button>
   </footer>
 </main>

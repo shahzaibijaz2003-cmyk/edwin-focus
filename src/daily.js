@@ -52,6 +52,9 @@
       row.sessions++;
     }
     if (seconds) row.partialSec=partialSec;
+    // The per-task balance travels with that task, including when Done is undone.
+    const task=state.tasks[0];
+    task.focusedSec=Math.min(1e11,(task.focusedSec||0)+minutes*60+seconds);
     return true;
   }
   function setGoal(state,minutes) {
@@ -158,6 +161,7 @@
       if (!setGoal(state,field.valueAsNumber)) return;
       save();
       render(state,save);
+      globalThis.EdwinInsights?.render(state,save);
       root.querySelector('.dy-notice').textContent=t('Goal updated','Hadaf badal gaya');
       root.querySelector('.dy-form button').focus({preventScroll:true});
     };

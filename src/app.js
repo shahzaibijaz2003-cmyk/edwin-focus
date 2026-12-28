@@ -308,6 +308,7 @@
     D.render(state,save);
     T.refresh(state,save);
     globalThis.EdwinRoutine.render(state,save);
+    agenda.render();
     storageStatus();
   }
   function commit() { save(); draw(); }
@@ -366,7 +367,7 @@
     $('minutes').value = task?.minutes ?? picked;
     $('kind').value = task?.kind ?? 'task';
     $('delete').hidden = !task;
-    T.open(task,state.lang);
+    T.open(task,state.lang,state);
     $('editor').showModal();
     $('title').focus();
   }
@@ -388,6 +389,7 @@
     if (err) return text('taskError',err);
     const original = state.tasks[editAt];
     if (original?.uid) item.uid=original.uid;
+    if (item.kind==='task' && original?.focusedSec) item.focusedSec=original.focusedSec;
     if (original?.series && item.repeat && item.repeat===original.repeat) item.series=original.series;
     const resets = editAt===0 && state.tasks[0].minutes!==item.minutes;
     if (resets && !confirmReset()) return;
@@ -429,6 +431,7 @@
     dateLabel();
     if (selected===2) D.render(state,save);
     globalThis.EdwinRoutine.render(state,save);
+    if (selected===1) agenda.render();
     window.scrollTo(0,0);
   }
   $('home').onclick = ()=>screen(0);
@@ -531,6 +534,7 @@
   $('restore').onclick = ()=>$('file').click();
   function replace(next) {
     state = next;
+    agenda.reset();
     $('vault').close();
     $('idea').value = '';
     $('history').open = false;
@@ -579,10 +583,15 @@
   }
   const smart=globalThis.EdwinSmart.mount({getState:()=>state,localDate,commitPlan:list=>{rows=list;renderPlan();}});
   /* online:features */
+  const agenda=globalThis.EdwinAgenda.mount({
+    getState:()=>state,save,commit,localDate,freshTimer,screen,edit,icon,download,canWrite:()=>!warning,
+    /* online:agenda-alerts */
+  });
   /* online:linked-init */
   translate();
   newPlan();
   draw();
   setInterval(tick,500);
   setInterval(dateLabel,60000);
+  setInterval(agenda.next,30000);
 })();

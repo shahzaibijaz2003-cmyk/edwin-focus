@@ -59,22 +59,25 @@
       }
       const next={...task,due};
       delete next.uid;
+      delete next.focusedSec;
       if (task.checks) next.checks=task.checks.map(({label})=>({label,done:false}));
       state.tasks.push(next);
     }
     Daily.partial(state,now);
+    if(task.kind==='task')task.finishedOn=today;
     state.done.push(state.tasks.shift());
     return true;
   }
   function undo(state,index) {
     const [item] = state.done.splice(index,1);
+    delete item.finishedOn;
     if (item.series) {
       // An untouched next occurrence can be rolled back in place, keeping
       // any in-progress timer. A later edit owns its own recurrence.
       const hasNewer = state.done.slice(index).some(t=>t.series===item.series);
       const slot = state.tasks.findIndex(t=>t.series===item.series &&
         t.title===item.title && t.step===item.step && t.minutes===item.minutes &&
-        t.priority===item.priority && t.repeat===item.repeat &&
+        t.project===item.project && !t.focusedSec && t.priority===item.priority && t.repeat===item.repeat &&
         (t.checks?.length||0)===(item.checks?.length||0) &&
         (!t.checks || t.checks.every((step,i)=>!step.done && step.label===item.checks[i].label)));
       if (!hasNewer && slot>=0) {
@@ -87,7 +90,7 @@
     state.tasks.push(item);
   }
   function matches(task,query,filter,today) {
-    if (query && ![task.title,task.step,...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
+    if (query && ![task.title,task.step,task.project||'',...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
     switch(filter) {
       case 'important': return task.priority==='high';
       case 'today': return task.due===today;
@@ -159,7 +162,7 @@
     };
     return box;
   }
-  function open(task,lang) {
+  function open(task,lang,state) {
     const t = words(lang), root = $('taskExtras');
     function field(name,keys,value) {
       const label = el('label','task-'+name), control = el(keys?'select':'input','');
@@ -174,6 +177,7 @@
       return control;
     }
     root.replaceChildren();
+    globalThis.EdwinInsights?.projectField(root,task,state);
     field('priority',['normal','high','low'],task?.priority||'normal');
     const repeat=field('repeat',['once','daily','weekdays','weekly'],task?.repeat||'once');
     const due=field('due',null,task?.due||'');
@@ -203,6 +207,8 @@
     if(item.kind!=='task') return;
     const priority=$('task-priority').value, due=$('task-due').value, repeat=$('task-repeat').value;
     if (!$('task-due').checkValidity()) return words(document.documentElement.lang==='ur-Latn'?'ur':'en')('invalid');
+    const project=$('task-project')?.value.trim();
+    if(project)item.project=project;
     if(priority!=='normal') item.priority=priority;
     if(due) item.due=due;
     if(repeat!=='once') item.repeat=repeat;
@@ -214,9 +220,10 @@
     const title=row.querySelector('.title');
     if (!title) return;
     title.querySelector('.task-meta')?.remove();
-    if (!task.priority && !task.due && !task.repeat) return;
+    if (!task.priority && !task.due && !task.repeat && !task.project) return;
     const box=el('span','task-meta');
     box.dir='ltr';
+    if (task.project) box.append(el('span','task-project-tag',task.project));
     if (task.priority) box.append(el('span','task-'+task.priority,t(task.priority)));
     if (task.due) {
       const d=new Date(task.due);
@@ -285,7 +292,7 @@
     reset.textContent=t('clear');
     function apply() {
       const filtering=!!search.value.trim()||filter.value!=='all';
-      root.hidden=!filtering && state.tasks.length<4 && !state.tasks.some(x=>x.priority||x.due||x.repeat);
+      root.hidden=!filtering && state.tasks.length<4 && !state.tasks.some(x=>x.priority||x.due||x.repeat||x.project);
       let shown=0;
       state.tasks.forEach((task,i)=>{
         if (!rows[i]) return;
