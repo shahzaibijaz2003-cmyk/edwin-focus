@@ -467,6 +467,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .dy-track,.dy-ink{height:9px;border-radius:20px;background:var(--dy-rail)}
 .dy-ink{background:var(--dy-main)}
 .dy-status{font-size:14px;color:var(--dy-main);margin:8px 0 20px;font-weight:600}
+.dy-credit{display:block;color:var(--dy-note);margin-top:5px;font-size:13px;font-weight:450;line-height:1.45;letter-spacing:normal}
 .dy-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;color:var(--dy-note);font-size:13px;border-block:1px solid var(--dy-edge);padding:16px 0}
 .dy-pair strong{display:block;color:var(--dy-text);font-size:21px;letter-spacing:-.04em;font-weight:620}
 .dy-form{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
@@ -519,6 +520,72 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   #taskTools{grid-template-columns:minmax(0,1fr) minmax(0,45%)}
 }
 @media(max-width:365px){#taskTools{grid-template-columns:minmax(0,1fr)}#taskExtras{grid-template-columns:minmax(0,1fr)}}
+.task-check-edit{grid-column:1/-1;margin:4px 0 0;padding-top:0}
+.task-check-edit summary,.task-check-view summary{line-height:1.4;padding:11px 0}
+.task-check-edit .mini{padding:7px 3px}
+.task-check-line{display:grid;grid-template-columns:24px minmax(0,1fr) 36px;align-items:center;gap:7px;margin-bottom:6px}
+.task-check-line button{font-size:21px;padding:0;color:var(--muted)}
+#pending .item:has(.task-check-view){flex-wrap:wrap;row-gap:0}
+.task-check-view{flex:0 0 100%;min-width:0;margin:0;padding:0 0 0 32px;border-top:0}
+.task-check-view summary{font-size:13px;font-weight:600}
+.task-check-view label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:42px;padding:4px 8px;border-radius:9px}
+.task-check-view label:hover{background:var(--wash)}
+.task-check-view label span{font-size:14px;line-height:1.4;font-weight:450;margin:0;overflow-wrap:anywhere;min-width:0}
+#taskExtras .task-check-line input[type=checkbox],.task-check-view input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;margin:0;padding:0;accent-color:#147461;cursor:pointer}
+.task-check-view input:checked+span{text-decoration:line-through;color:var(--muted)}
+@media(max-width:720px){.task-check-view{padding-left:22px}}
+/* Weekly dates, daily reviews and habits */
+.rt-short,.rt-controls,.rt-modes,.rt-form,.rt-task{display:flex;align-items:center}
+.rt-short{justify-content:space-between;margin:3px 4px -10px;gap:8px}
+.rt-short .mini{min-height:40px}
+.rt-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.rt-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,27px);min-width:0;font-size:14px;overflow-wrap:anywhere;scroll-margin-top:16px}
+.rt-card h2{font-size:20px;letter-spacing:-.03em}
+.rt-card .row{gap:6px}
+.rt-meta{font-size:13px;color:var(--muted);margin:5px 0}
+.rt-controls,.rt-form{gap:6px}
+.rt-controls button{border:1px solid var(--line);min-width:40px;padding:5px 11px;font-size:13px}
+.rt-controls button:not(:nth-child(2)){font-size:22px}
+.rt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0 0}
+.rt-grid button{flex-direction:column;min-width:0;padding:7px 0;gap:3px;background:var(--paper);border:1px solid transparent;font-variant-numeric:tabular-nums}
+.rt-grid button span{font-size:12px;font-weight:500}
+.rt-grid button strong{font-size:18px}
+.rt-grid [aria-current=date]{border-color:var(--leaf);color:var(--leaf)}
+.rt-grid button[aria-pressed=true],.rt-grid button[aria-pressed=true]:hover{background:#126855;color:#fff}
+.rt-grid small{line-height:1;font-size:12px;opacity:.92}
+.rt-detail{margin-top:12px}
+.rt-detail .row{border-top:1px solid var(--line);padding-top:6px}
+.rt-task{gap:8px;width:100%;padding:8px 0;border-radius:4px;text-align:start;border-top:1px solid var(--line);justify-content:space-between;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.rt-task small{flex:none;color:var(--leaf);font-size:13px}
+.rt-modes{padding:4px;border-radius:14px;background:var(--paper);gap:3px}
+.rt-modes button{min-width:0;flex:1;padding:5px;color:var(--muted);font-size:13px}
+.rt-modes [aria-pressed=true]{background:var(--card);color:var(--leaf);box-shadow:0 1px 5px #0e493c15}
+.rt-summary{font-weight:650;font-size:16px;letter-spacing:-.03em;margin:16px 0 8px}
+.rt-context,.rt-history p{white-space:pre-wrap;color:var(--muted)}
+.rt-history strong{display:block;margin-top:12px}
+.rt-agenda{margin:12px auto}
+.rt-agenda strong{display:block;font-size:13px;margin:7px 0}
+.rt-form{margin:14px 0 0}
+.rt-form button{flex:none;padding-inline:12px;min-height:46px}
+.rt-form input,.rt-prompt textarea{font-size:16px}
+.rt-hname{border-top:1px solid var(--line);padding-top:7px;margin-top:14px}
+.rt-hname strong{flex:1;min-width:0}
+.rt-hname .risk{font-size:20px;width:38px;min-height:38px;padding:3px}
+.rt-hname+.rt-grid{margin-top:4px}
+.rt-count{color:var(--leaf)}
+@media(max-width:760px){.rt-deck{grid-template-columns:minmax(0,1fr);gap:14px}.rt-card{border-radius:15px}.rt-short{margin-top:0}}
+@media(max-width:480px){.rt-card{padding:14px}.rt-card h2{font-size:18px}.rt-grid{gap:3px}.rt-grid button span{font-size:11px}.rt-grid button{border-radius:9px}.rt-controls button{min-width:35px;padding:3px 7px}.rt-form input{padding:9px}.rt-form button{font-size:13px}}
+#smart{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:17px 22px;margin-top:18px}
+#smart>summary{font-size:17px}
+#smart label{display:block;margin:14px 0 6px;font-size:15px}
+#smart .actions{gap:8px;margin-top:12px}
+#smart button{padding:10px 15px}
+#smart-status:empty{margin:0}
+#smart-status{color:var(--leaf);font-weight:550}
+#smart-input{font-size:16px}
+#smart-ai-info{display:block;font-size:13px;color:var(--muted);margin:8px 0}
+#rt-short{flex-wrap:wrap}
+@media(max-width:500px){#smart{padding:15px}#smart .actions button{flex:auto}}
 </style>
 </head>
 <body>
@@ -619,6 +686,19 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   </section>
   <section id="planning" hidden>
     <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <details id="smart">
+      <summary id="smart-title"></summary>
+      <label id="smart-label" for="smart-input"></label>
+      <textarea id="smart-input" rows="2" maxlength="1200" dir="auto"></textarea>
+      <p class="hint" id="smart-help"></p>
+      <div class="actions">
+        <button id="smart-go" type="button" class="dark"></button>
+        <button id="smart-now" type="button" class="outline"></button>
+        <button id="smart-ai" type="button" class="outline" hidden></button>
+      </div>
+      <span id="smart-ai-info"></span>
+      <p class="hint" id="smart-status" role="status"></p>
+    </details>
     <div class="panes">
       <form class="card" id="build">
         <div class="duo">
@@ -647,7 +727,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   </section>
   <section id="daily" hidden></section>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.6.0</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.7.0</span>
     <button class="mini" id="data" data-icon="save" data-t="data"></button>
   </footer>
 </main>
@@ -751,7 +831,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 
   function copyTask(item) {
     const fields = ['title', 'step', 'minutes', 'kind'];
-    for (const key of ['priority','due','repeat','series']) {
+    for (const key of ['priority','due','repeat','series','checks','uid']) {
       if (item != null && dataField(item,key)) fields.push(key);
     }
     record(item, fields, 'task');
@@ -760,8 +840,23 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     const minutes = integer(item.minutes, 1, 1440, 'minutes');
     check(item.kind === 'task' || item.kind === 'break', 'kind');
     const task = { title, step, minutes, kind: item.kind };
-    if (fields.length === 4) return task;
+    if (fields.includes('uid')) {
+      const uid=text(item.uid,36,'task.uid',true);
+      check(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(uid),'task.uid');
+      task.uid=uid;
+    }
+    if (fields.length === (task.uid ? 5 : 4)) return task;
     check(item.kind === 'task', 'task options');
+    if (fields.includes('checks')) {
+      list(item.checks,12,'task.checks');
+      check(item.checks.length>0,'task.checks');
+      task.checks=item.checks.map(entry=>{
+        record(entry,['label','done'],'checklist step');
+        const label=text(entry.label,100,'step label',true);
+        check(!/[\r\n]/.test(label) && typeof entry.done==='boolean','checklist step');
+        return {label,done:entry.done};
+      });
+    }
     if (fields.includes('priority')) {
       check(item.priority === 'high' || item.priority === 'low', 'priority');
       task.priority = item.priority;
@@ -800,16 +895,20 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     list(value.days, 366, 'daily.days');
     let previous = '';
     const days = value.days.map(row => {
-      record(row, ['date', 'minutes', 'sessions'], 'daily entry');
+      const fields=['date','minutes','sessions'];
+      const hasPartial=row!=null && dataField(row,'partialSec');
+      if (hasPartial) fields.push('partialSec');
+      record(row, fields, 'daily entry');
       const date = text(row.date, 10, 'daily.date');
       check(/^\d{4}-\d{2}-\d{2}$/.test(date) && date > previous, 'daily.date');
       const parsed = new Date(date + 'T00:00:00Z');
       check(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date, 'daily.date');
       previous = date;
-      const minutes = integer(row.minutes, 1, 1000000, 'daily.minutes');
-      const sessions = integer(row.sessions, 1, minutes, 'daily.sessions');
-      check(minutes <= sessions * 1440, 'daily.minutes');
-      return { date, minutes, sessions };
+      const partialSec = hasPartial ? integer(row.partialSec,1,60000000,'daily.partialSec') : 0;
+      const minutes = integer(row.minutes, hasPartial?0:1, 1000000, 'daily.minutes');
+      const sessions = integer(row.sessions, minutes?1:0, minutes, 'daily.sessions');
+      check(minutes <= sessions * 1440 && minutes*60+partialSec<=60000000, 'daily.minutes');
+      return { date, minutes, sessions, ...(hasPartial ? {partialSec} : {}) };
     });
     return { goal, lastEnd, days };
   }
@@ -818,21 +917,27 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     const fields = ['version', 'lang', 'tasks', 'done', 'ideas', 'note', 'timer'];
     const hasDaily = state != null && dataField(state, 'daily');
     if (hasDaily) fields.push('daily');
+    const hasRoutine = state != null && dataField(state, 'routine');
+    if (hasRoutine) fields.push('routine');
     record(state, fields, 'backup');
     check(state.version === 1, 'version');
     check(state.lang === 'en' || state.lang === 'ur', 'lang');
     list(state.tasks, 500, 'tasks');
     list(state.done, 500 - state.tasks.length, 'done');
     list(state.ideas, 300, 'ideas');
+    const tasks=state.tasks.map(copyTask),done=state.done.map(copyTask);
+    const links=[...tasks,...done].map(task=>task.uid).filter(Boolean);
+    check(new Set(links).size===links.length,'duplicate task.uid');
     return {
       version: 1,
       lang: state.lang,
-      tasks: state.tasks.map(copyTask),
-      done: state.done.map(copyTask),
+      tasks,
+      done,
       ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
       note: text(state.note, 10000, 'note'),
       timer: copyTimer(state.timer, state.tasks.length > 0),
-      ...(hasDaily ? { daily: copyDaily(state.daily) } : {})
+      ...(hasDaily ? { daily: copyDaily(state.daily) } : {}),
+      ...(hasRoutine ? { routine: (globalThis.EdwinRoutine || require('./routine.js')).validate(state.routine) } : {})
     };
   }
 
@@ -901,7 +1006,28 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   function record(state,now) {
     const {end,duration} = state.timer;
     if (!end || end>now || state.tasks[0]?.kind!=='task' || state.daily?.lastEnd===end) return false;
-    const date=day(new Date(end));
+    if (!addTime(state,end,duration/60000,0)) return false;
+    state.daily.lastEnd=end;
+    return true;
+  }
+  // Only Done commits an early finish. A paused clock's remaining balance
+  // already excludes pauses, and the same balance caps a clock rollback.
+  function partial(state,now=Date.now()) {
+    const timer=state.timer;
+    if (!timer || !timer.left || state.tasks[0]?.kind!=='task') return false;
+    const left=timer.end ? Math.min(timer.left,timer.end-now) : timer.left;
+    if (left<=0) {
+      // The deadline can pass between the last tick and the Done handler.
+      if (!record(state,now)) return false;
+    } else {
+      const seconds=Math.floor((timer.duration-left)/1000);
+      if (seconds<1 || !addTime(state,now,0,seconds)) return false;
+    }
+    state.timer={duration:timer.duration,left:0,end:0};
+    return true;
+  }
+  function addTime(state,when,minutes,seconds) {
+    const date=day(new Date(when));
     if (date.length!==10) return false;
     const data=state.daily ??= empty();
     let row=data.days.find(d=>d.date===date);
@@ -911,11 +1037,13 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       data.days.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
       if (data.days.length>366) data.days.shift();
     }
-    const minutes=duration/60000;
-    if (row.minutes+minutes>1000000) return false;
-    row.minutes+=minutes;
-    row.sessions++;
-    data.lastEnd=end;
+    const partialSec=(row.partialSec||0)+seconds;
+    if ((row.minutes+minutes)*60+partialSec>60000000) return false;
+    if (minutes) {
+      row.minutes+=minutes;
+      row.sessions++;
+    }
+    if (seconds) row.partialSec=partialSec;
     return true;
   }
   function setGoal(state,minutes) {
@@ -927,15 +1055,19 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   function summary(state,now=new Date(),back=0) {
     const data=state.daily || empty();
     const rows=new Map(data.days.map(row=>[row.date,row]));
-    const at=date=>rows.get(day(date)) || {date:day(date),minutes:0,sessions:0};
+    const at=date=>{
+      const row=rows.get(day(date)) || {date:day(date),minutes:0,sessions:0};
+      return row.partialSec ? {...row,minutes:row.minutes+Math.floor(row.partialSec/60)} : row;
+    };
     const today=at(now);
     let streak=0;
-    for (let i=today.sessions?0:1; rows.has(day(shift(now,-i))); i++) streak++;
+    for (let i=today.sessions?0:1; rows.get(day(shift(now,-i)))?.sessions; i++) streak++;
     const week=Array.from({length:7},(_,i)=>at(shift(now,i-6-back*7)));
-    const minutes=week.reduce((sum,r)=>sum+r.minutes,0);
+    const partialSec=week.reduce((sum,r)=>sum+(r.partialSec||0),0);
+    const minutes=Math.floor(week.reduce((sum,r)=>sum+r.minutes*60+(r.partialSec||0)%60,0)/60);
     const sessions=week.reduce((sum,r)=>sum+r.sessions,0);
     const older=data.days.length>0 && data.days[0].date<week[0].date;
-    return {today,goal:data.goal,streak,week,minutes,sessions,older};
+    return {today,goal:data.goal,streak,week,minutes,sessions,older,partialSec};
   }
   const element=(tag,cls='',text='')=>{
     const el=document.createElement(tag);
@@ -963,28 +1095,34 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     const days=n=>n+(n===366?'+':'')+t(n===1?' day':' days',' din');
     const count=n=>n+t(n===1?' session':' sessions',' daur');
     const {today,goal,streak}=summary(state,now);
-    const fill=Math.min(100,today.minutes*100/goal);
+    const exact=row=>row.minutes*60+(row.partialSec||0)%60;
+    const whole=row=>row.minutes || (row.partialSec ? '<1' : 0);
+    const duration=seconds=>[seconds>=60?Math.floor(seconds/60)+' min':'',seconds%60?(seconds%60)+' sec':''].filter(Boolean).join(' ')||'0 min';
+    const partLabel=row=>row.partialSec?t('Includes ','Is mein ')+duration(row.partialSec)+
+      t(' from early finishes.',' waqt se pehle khatam kiye gaye kaamon ke hain.'):'';
+    const fill=Math.min(100,exact(today)*100/(goal*60));
     function metric(id,value) {
       const field=document.getElementById(id);
       if(field) field.textContent=value;
     }
-    metric('todayMinutes',today.minutes+' / '+goal+' min');
+    metric('todayMinutes',whole(today)+' / '+goal+' min');
     metric('todaySessions',String(today.sessions));
     metric('todayStreak',days(streak));
     const head=element('div','intro');
     head.append(element('h1','',t('Your progress','Aap ki taraqqi')),
-      element('p','',t('Only finished focus timers count. Breaks and tasks marked done early are excluded.',
-        'Sirf poore chale hue focus timer gine jaate hain. Waqfay aur waqt se pehle khatam kiye gaye kaam is mein shaamil nahi.')));
+      element('p','',t('Tap Done early to keep the time you focused. Only full timers count as sessions. Breaks and pauses are excluded.',
+        'Waqt se pehle kaam mukammal karein to guzra hua focus ka waqt bhi gina jaata hai. Sirf poora timer ek daur hai. Waqfay shaamil nahi.')));
     const grid=element('div','dy-grid');
     const panel=element('section','dy-panel');
     const heading=element('h2','dy-h',t('Today','Aaj'));
-    const number=element('p','dy-number',today.minutes+' ');
+    const number=element('p','dy-number',whole(today)+' ');
     number.append(element('span','',t('of ','/ ')+goal+' min'));
     const bar=element('div','dy-track'), ink=element('div','dy-ink');
     ink.style.width=fill+'%';
     bar.append(ink);
     const status=element('p','dy-status',fill===100?t('Daily goal reached','Aaj ka hadaf poora hua'):
-      (goal-today.minutes)+t(' min to go',' min baqi hain'));
+      duration(goal*60-exact(today))+t(' to go',' baqi hain'));
+    if (today.partialSec) status.append(element('span','dy-credit',partLabel(today)));
     const pair=element('div','dy-pair');
     for (const [label,value] of [[t('Sessions today','Aaj ke daur'),today.sessions],
       [t('Current streak','Lagataar'),days(streak)]]) {
@@ -1047,22 +1185,24 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       title.textContent=back===0?t('Last 7 days','Pichhle 7 din'):t('Weekly focus','Haftay ka focus');
       const period=dateName(stats.week[0])+' – '+dateName(stats.week[6]);
       range.textContent=period;
-      totals.textContent=stats.minutes+' min · '+count(stats.sessions);
-      const maximum=Math.max(1,...stats.week.map(row=>row.minutes));
+      totals.textContent=duration(exact(stats))+' · '+count(stats.sessions);
+      if (stats.partialSec) totals.append(element('span','dy-credit',partLabel(stats)));
+      const maximum=Math.max(1,...stats.week.map(exact));
       columns.replaceChildren();
       function choose(i){
         const row=stats.week[i];
-        detail.textContent=dateName(row)+'  ·  '+row.minutes+' min  ·  '+count(row.sessions);
+        detail.textContent=dateName(row)+'  ·  '+duration(exact(row))+'  ·  '+count(row.sessions);
+        if (row.partialSec) detail.append(element('span','dy-credit',partLabel(row)));
         for(let j=0;j<7;j++)columns.children[j].setAttribute('aria-pressed',String(j===i));
       }
       stats.week.forEach((row,i)=>{
         const date=new Date(row.date+'T12:00:00');
         const b=button('','dy-col',()=>choose(i));
-        b.setAttribute('aria-label',dateName(row)+', '+row.minutes+' min, '+count(row.sessions));
+        b.setAttribute('aria-label',dateName(row)+', '+duration(exact(row))+', '+count(row.sessions));
         const track=element('span','dy-rail'), value=element('span','dy-value');
-        value.style.height=row.minutes?Math.max(3,100*row.minutes/maximum)+'%':'0%';
+        value.style.height=exact(row)?Math.max(3,100*exact(row)/maximum)+'%':'0%';
         track.append(value);
-        b.append(element('span','dy-n',row.minutes),track,element('span','',weekdays[date.getDay()]));
+        b.append(element('span','dy-n',whole(row)),track,element('span','',weekdays[date.getDay()]));
         columns.append(b);
       });
       choose(6);
@@ -1075,7 +1215,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     root.replaceChildren(head,grid,hint);
     if(editing!==null)field.focus({preventScroll:true});
   }
-  const api=Object.freeze({record,setGoal,summary,render});
+  const api=Object.freeze({record,partial,setGoal,summary,render});
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else globalThis.EdwinDaily=api;
 })();
@@ -1083,11 +1223,15 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
    schedules another occurrence. No background job or device alert is created. */
 (function () {
   'use strict';
+  const Daily=typeof module!=='undefined' && module.exports ? require('./daily.js') : globalThis.EdwinDaily;
   const labels = {
     priority: ['Priority','Ahmiyat'], normal: ['Normal','Aam'], high: ['High','Zaroori'], low: ['Low','Kam'],
     repeat: ['Repeat','Dohraayein'], once: ['Never','Nahi'], daily: ['Daily','Rozana'],
     weekdays: ['Mon to Fri','Peer se Jumma'], weekly: ['Weekly','Har haftay'],
     due: ['Due date','Aakhri tareekh'], today: ['Today','Aaj'], tomorrow: ['Tomorrow','Kal'],
+    checks: ['Checklist','Chhotay kaam'], addCheck: ['Add a step','Naya qadam'],
+    step: ['Step','Qadam'], drop: ['Remove step','Qadam hataayein'],
+    tick: ['Completed step','Mukammal qadam'],
     overdue: ['Overdue','Der ho gayi'], clear: ['Clear','Hataayein'],
     hint: ['Due dates don’t send alerts.','Sirf tareekh lagane se alert nahi aata.'],
     repeatHint: ['Finishing this task adds its next date to the queue. Alerts are separate.',
@@ -1122,7 +1266,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     }
     return shift(base,days);
   }
-  function finish(state,today=localDay()) {
+  function finish(state,today=localDay(),now=Date.now()) {
     const task = state.tasks[0];
     if (!task) return false;
     const due = nextDate(task,today);
@@ -1134,8 +1278,12 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
         while (used.has(id)) id++;
         task.series = id;
       }
-      state.tasks.push({...task,due});
+      const next={...task,due};
+      delete next.uid;
+      if (task.checks) next.checks=task.checks.map(({label})=>({label,done:false}));
+      state.tasks.push(next);
     }
+    Daily.partial(state,now);
     state.done.push(state.tasks.shift());
     return true;
   }
@@ -1147,7 +1295,9 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       const hasNewer = state.done.slice(index).some(t=>t.series===item.series);
       const slot = state.tasks.findIndex(t=>t.series===item.series &&
         t.title===item.title && t.step===item.step && t.minutes===item.minutes &&
-        t.priority===item.priority && t.repeat===item.repeat);
+        t.priority===item.priority && t.repeat===item.repeat &&
+        (t.checks?.length||0)===(item.checks?.length||0) &&
+        (!t.checks || t.checks.every((step,i)=>!step.done && step.label===item.checks[i].label)));
       if (!hasNewer && slot>=0) {
         state.tasks[slot] = item;
         return;
@@ -1158,7 +1308,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     state.tasks.push(item);
   }
   function matches(task,query,filter,today) {
-    if (query && !(task.title+' '+task.step).toLowerCase().includes(query.trim().toLowerCase())) return false;
+    if (query && ![task.title,task.step,...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
     switch(filter) {
       case 'important': return task.priority==='high';
       case 'today': return task.due===today;
@@ -1179,6 +1329,56 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   function options(select,keys,t,value) {
     select.replaceChildren(...keys.map(k=>new Option(t(k),k)));
     select.value = value;
+  }
+  function editChecks(task,t) {
+    const box=el('details','task-check-edit'), legend=el('summary','',t('checks'));
+    const rows=el('div',''), add=el('button','mini','+ '+t('addCheck'));
+    rows.id='task-checks';
+    add.type='button';
+    box.append(legend,rows,add);
+    function number() {
+      Array.from(rows.children).forEach(({children:[tick,label,drop]},i)=>{
+        label.placeholder=t('step')+' '+(i+1);
+        label.setAttribute('aria-label',label.placeholder);
+        tick.setAttribute('aria-label',t('tick')+' '+(i+1));
+        drop.setAttribute('aria-label',t('drop')+' '+(i+1));
+      });
+      add.disabled=rows.children.length>=12;
+    }
+    function append(step) {
+      if (rows.children.length>=12) return;
+      const line=el('div','task-check-line'), tick=el('input',''), label=el('input',''), drop=el('button','','×');
+      tick.type='checkbox';
+      tick.checked=!!step?.done;
+      label.type='text';
+      label.maxLength=100;
+      label.dir='auto';
+      label.value=step?.label||'';
+      label.onkeydown=e=>{
+        if (e.key!=='Enter' || e.isComposing) return;
+        e.preventDefault();
+        if (label.value.trim()) append();
+      };
+      drop.type='button';
+      drop.onclick=()=>{
+        const target=line.nextElementSibling || line.previousElementSibling;
+        line.remove();
+        number();
+        (target?.children[1]||add).focus();
+      };
+      line.append(tick,label,drop);
+      rows.append(line);
+      number();
+      if (!step) label.focus();
+    }
+    add.onclick=()=>append();
+    if (task?.checks) {
+      task.checks.forEach(append);
+      box.open=true;
+    } else box.ontoggle=()=>{
+      if (box.open && !rows.children.length && box.isConnected) append();
+    };
+    return box;
   }
   function open(task,lang) {
     const t = words(lang), root = $('taskExtras');
@@ -1214,7 +1414,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       b.onclick=()=>{ due.value=name==='clear'?'':shift(localDay(),name==='today'?0:1);update(); };
       shortcuts.append(b);
     }
-    root.append(shortcuts,hint);
+    root.append(shortcuts,hint,editChecks(task,t));
     due.oninput=repeat.onchange=update;
     $('kind').addEventListener('change',update);
     $('editor').addEventListener('close',()=>$('kind').removeEventListener('change',update),{once:true});
@@ -1227,6 +1427,9 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     if(priority!=='normal') item.priority=priority;
     if(due) item.due=due;
     if(repeat!=='once') item.repeat=repeat;
+    const checks=Array.from($('task-checks').children,({children:[tick,field]})=>
+      ({label:field.value.trim(),done:tick.checked})).filter(step=>step.label);
+    if (checks.length) item.checks=checks;
   }
   function decorate(row,task,t,today) {
     const title=row.querySelector('.title');
@@ -1249,7 +1452,30 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     title.setAttribute('aria-label',(title.title||task.title)+', '+desc);
     title.append(box);
   }
-  function refresh(state) {
+  function showChecks(row,task,t,save,first) {
+    const prev=row.querySelector('.task-check-view');
+    const box=el('details','task-check-view'), legend=el('summary','');
+    const amount=()=>{legend.textContent=t('checks')+' · '+task.checks.filter(step=>step.done).length+' / '+task.checks.length;};
+    amount();
+    box.open=prev ? prev.open : first;
+    box.append(legend);
+    for (const step of task.checks) {
+      const line=el('label',''), tick=el('input',''), name=el('span','',step.label);
+      name.dir='auto';
+      tick.type='checkbox';
+      tick.checked=step.done;
+      tick.onchange=()=>{
+        step.done=tick.checked;
+        amount();
+        save();
+      };
+      line.append(tick,name);
+      box.append(line);
+    }
+    if (prev) prev.replaceWith(box);
+    else row.append(box);
+  }
+  function refresh(state,save) {
     const t=words(state.lang), root=$('taskTools'), today=localDay();
     const rows=Array.from($('pending').children);
     if(!state.tasks.length) {
@@ -1257,7 +1483,11 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       root.replaceChildren();
       return;
     }
-    state.tasks.forEach((task,i)=>{ if(rows[i])decorate(rows[i],task,t,today); });
+    state.tasks.forEach((task,i)=>{
+      if(!rows[i]) return;
+      decorate(rows[i],task,t,today);
+      if(task.checks) showChecks(rows[i],task,t,save,i===0);
+    });
     let search=$('task-search'), filter=$('task-filter'), reset=$('task-clear'), info=$('task-status');
     if(!search) {
       search=el('input','');search.id='task-search';search.type='search';search.maxLength=140;search.dir='auto';
@@ -1293,6 +1523,430 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   const api = Object.freeze({open,read,refresh,finish,undo,localDay,nextDate,matches});
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   else globalThis.EdwinTasks=api;
+})();
+/* A civil calendar. Every key is a local date, never a timestamp. */
+(function(){
+  'use strict';
+  const empty=()=>({habits:[],notes:[]});
+  const check=ok=>{ if(!ok) throw new TypeError('Invalid routine'); };
+  const date=d=>typeof d==='string' && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(d) &&
+    Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+  function shape(obj,keys){
+    check(obj && [Object.prototype,null].includes(Object.getPrototypeOf(obj)) &&
+      Reflect.ownKeys(obj).length===keys.length);
+    for(const key of keys){
+      const prop=Object.getOwnPropertyDescriptor(obj,key);
+      check(prop?.enumerable && Object.hasOwn(prop,'value'));
+    }
+  }
+  function list(rows,limit){
+    check(Array.isArray(rows) && rows.length<=limit && Object.getPrototypeOf(rows)===Array.prototype &&
+      Reflect.ownKeys(rows).length===rows.length+1);
+    for(let i=0;i<rows.length;i++){
+      const prop=Object.getOwnPropertyDescriptor(rows,i);
+      check(prop?.enumerable && Object.hasOwn(prop,'value'));
+    }
+    return rows;
+  }
+  function validate(raw){
+    shape(raw,['habits','notes']);
+    const unique=new Set();
+    const habits=list(raw.habits,20).map(h=>{
+      shape(h,['name','days']);
+      check(typeof h.name==='string' && h.name.length<=60 && h.name.trim() && !unique.has(h.name.trim().toLowerCase()));
+      unique.add(h.name.trim().toLowerCase());
+      const days=list(h.days,366).map((d,i)=>{check(date(d) && (!i||d>h.days[i-1]));return d;});
+      return {name:h.name.trim(),days};
+    });
+    const notes=list(raw.notes,30).map((n,i)=>{
+      shape(n,['date','am','pm']);
+      check(date(n.date) && (!i||n.date>raw.notes[i-1].date));
+      for(const field of [n.am,n.pm])check(typeof field==='string'&&field.length<=240);
+      return {date:n.date,am:n.am,pm:n.pm};
+    });
+    return {habits,notes};
+  }
+  function shift(day,n){
+    const d=new Date(day);
+    d.setUTCDate(d.getUTCDate()+n);
+    return d.toISOString().slice(0,10);
+  }
+  function week(day,tasks){
+    const start=(new Date(day).getUTCDay()+6)%7;
+    return Array.from({length:7},(_,i)=>{
+      const key=shift(day,i-start);
+      return {date:key,due:tasks.filter(item=>item.kind==='task'&&item.due===key)};
+    });
+  }
+  function mark(h,day,today){
+    if(!date(day)||day>today) return;
+    if(h.days.includes(day)) h.days=h.days.filter(d=>d!==day);
+    else h.days=[...h.days,day].sort().slice(-366);
+  }
+  function putNote(data,day,part,text){
+    check(date(day)&&['am','pm'].includes(part)&&typeof text==='string'&&text.length<=240);
+    const note=data.notes.find(n=>n.date===day)||{date:day,am:'',pm:''};
+    note[part]=text;
+    data.notes=data.notes.filter(n=>n.date!==day);
+    if(note.am||note.pm)data.notes.push(note);
+    data.notes.sort((a,b)=>a.date.localeCompare(b.date));
+    data.notes=data.notes.slice(-30);
+  }
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls='',value='')=>{
+    const item=document.createElement(tag);
+    item.className=cls;
+    item.textContent=value;
+    return item;
+  };
+  function button(value,cls,fn,label){
+    const b=el('button',cls,value);
+    b.type='button';
+    if(label)b.setAttribute('aria-label',label);
+    b.onclick=fn;
+    return b;
+  }
+  const short=d=>new Date(d).toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
+  const dir=n=>{n.dir='auto';return n;};
+  let prior,last,selected,mode;
+  function render(state,save){
+    const now=new Date(), today=globalThis.EdwinTasks.localDay(now);
+    const changed=state!==prior, evening=now.getHours()>=17;
+    if(changed||last!==today){selected=today;mode=evening?'pm':'am';}
+    prior=state;last=today;
+    const t=(en,ur)=>state.lang==='ur'?ur:en;
+    const weekday=d=>t(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['Itw','Peer','Mng','Budh','Jmr','Jum','Hft'])[new Date(d).getUTCDay()];
+    const data=state.routine||empty();
+    const saveData=()=>{state.routine=data;save();};
+    const completed=data.habits.filter(h=>h.days.includes(today)).length;
+    const tasks=state.tasks.filter(item=>item.kind==='task');
+    const due=tasks.filter(item=>item.due===today);
+    const late=tasks.filter(item=>item.due&&item.due<today);
+    const am=t('Morning briefing','Subha ka jaiza'),pm=t('Evening review','Shaam ka jaiza');
+    const habitTitle=t('Habits','Aadatein');
+    const count=completed+' / '+data.habits.length;
+    const todayLabel=t('Today','Aaj');
+    const fast=$('rt-short')||el('div','rt-short');
+    if(!fast.id){fast.id='rt-short';$('todayStats').after(fast);}
+    function jump(id){
+      mode=evening?'pm':'am';
+      $('progressTab').click();
+      $(id).focus({preventScroll:true});
+      $(id).scrollIntoView({block:'start'});
+    }
+    fast.replaceChildren(button((evening?pm:am)+'  ›','mini',()=>jump('rt-digest')),
+      button(habitTitle+(data.habits.length?'  '+count:'')+'  ›','mini',()=>jump('rt-habits')));
+    if(globalThis.EdwinVoice?.shortcut)fast.append(globalThis.EdwinVoice.shortcut);
+    function taskLine(item){
+      const b=button('','rt-task',()=>{
+        const index=state.tasks.indexOf(item);
+        $('pending').children[index]?.querySelector('.title')?.click();
+      });
+      b.append(dir(el('span','',item.title)),el('small','',item.minutes+' min'));
+      return b;
+    }
+    const panel=$('rt-week')||el('section','rt-card');
+    if(!panel.id){panel.id='rt-week';$('planning').querySelector('.intro').after(panel);}
+    function calendar(){
+      const days=week(selected,tasks);
+      const top=el('div','row'),controls=el('div','rt-controls');
+      const period=short(days[0].date)+' – '+short(days[6].date)+' '+days[6].date.slice(0,4);
+      top.append(el('h2','',t('Weekly calendar','Haftay ka calendar')),controls);
+      function move(key,i){
+        selected=key;
+        calendar();
+        panel.querySelector('.rt-controls').children[i].focus({preventScroll:true});
+      }
+      controls.append(button('‹','',()=>move(shift(selected,-7),0),t('Previous calendar week','Pichhla hafta')),
+        button(todayLabel,'',()=>move(today,1)),
+        button('›','',()=>move(shift(selected,7),2),t('Next calendar week','Agla hafta')));
+      const grid=el('div','rt-grid'),detail=el('div','rt-detail');
+      detail.setAttribute('aria-live','polite');
+      function choose(day){
+        selected=day.date;
+        days.forEach((value,i)=>grid.children[i].setAttribute('aria-pressed',String(value===day)));
+        const line=el('div','row');
+        const n=day.due.length;
+        line.append(el('strong','',short(selected)+' · '+n+t(' due',' kaam')),
+          button(t('+ Add task','+ Kaam jorein'),'mini',()=>{
+            $('add').click();
+            if($('editor').open&&$('task-due')){
+              $('task-due').value=selected;
+              $('task-due').dispatchEvent(new Event('input'));
+            }
+          }));
+        detail.replaceChildren(line);
+        if(n)detail.append(...day.due.map(taskLine));
+      }
+      for(const day of days){
+        const b=button('','rt-day',()=>choose(day),weekday(day.date)+' '+short(day.date)+', '+day.due.length+t(' due',' kaam'));
+        if(day.date===today)b.setAttribute('aria-current','date');
+        b.append(el('span','',weekday(day.date)),el('strong','',String(Number(day.date.slice(-2)))),el('small','',day.due.length||'·'));
+        grid.append(b);
+      }
+      panel.replaceChildren(top,el('p','rt-meta',period),grid,detail);
+      choose(days.find(day=>day.date===selected));
+    }
+    if(!$('planning').hidden)calendar();
+    else if(changed)panel.replaceChildren();
+    const deck=$('rt-deck')||el('div','rt-deck');
+    if(!deck.id){deck.id='rt-deck';$('daily').after(deck);}
+    deck.hidden=$('daily').hidden;
+    if(deck.hidden){
+      if(changed)deck.replaceChildren();
+      return;
+    }
+    const draft=changed?'':$('rt-name')?.value||'';
+    const active=document.activeElement, focus=deck.contains(active)?active.id:null;
+    const caret=focus==='rt-reflect'||focus==='rt-name'?[active.selectionStart,active.selectionEnd]:null;
+    const habits=el('section','rt-card'),digest=el('section','rt-card');
+    habits.tabIndex=digest.tabIndex=-1;
+    habits.id='rt-habits';digest.id='rt-digest';
+    function briefing(){
+      const review=mode==='pm';
+      const tabs=el('div','rt-modes');
+      for(const part of ['am','pm']){
+        const b=button(part==='am'?am:pm,'',()=>{
+          mode=part;briefing();
+          digest.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+        });
+        b.setAttribute('aria-pressed',String(part===mode));
+        tabs.append(b);
+      }
+      const minutes=globalThis.EdwinDaily.summary(state,now).today.minutes;
+      const tomorrow=tasks.filter(item=>item.due===shift(today,1));
+      const next=review?tomorrow:[...late,...due,...tasks.filter(item=>!item.due&&item.priority==='high')];
+      const info=review?minutes+' min '+t('focused','focus')+(data.habits.length?' · '+count+' '+habitTitle.toLowerCase():''):
+        due.length+t(' due today',' kaam aaj')+' · '+late.length+t(' overdue',' baqi reh gaye');
+      const section=el('div','rt-agenda');
+      if(next.length){
+        section.append(el('strong','',review?t('Due tomorrow','Kal ke kaam'):t('First up','Pehle yeh')),
+          ...next.slice(0,3).map(taskLine));
+      }else section.append(el('p','rt-meta',review?t('No deadlines tomorrow.','Kal kisi kaam ki aakhri tareekh nahi.'):
+         t('No urgent tasks today.','Aaj koi zaroori kaam nahi.')));
+      const label=el('label','rt-prompt');
+      const field=dir(el('textarea'));field.id='rt-reflect';field.maxLength=240;field.rows=2;
+      const note=data.notes.find(note=>note.date===today);
+      field.value=note?.[mode]||'';
+      field.oninput=()=>{putNote(data,today,mode,field.value);saveData();};
+      label.append(el('span','',review?t('What went well? What can wait?','Kya achha hua? Kya kal ho sakta hai?'):
+        t('What matters most today?','Aaj sab se zaroori kya hai?')),field);
+      digest.replaceChildren(tabs,el('p','rt-summary',info));
+      if(review&&note?.am)digest.append(dir(el('p','rt-context',am+' · '+note.am)));
+      digest.append(section,label);
+      const log=el('details','rt-history');
+      log.append(el('summary','',t('Daily notes · last 30 entries','Roz ki likhai · pichhli 30 tareekhein')));
+      log.ontoggle=()=>{
+        if(!log.open)return;
+        log.replaceChildren(log.firstChild);
+        if(!data.notes.length)log.append(el('p','rt-meta',t('Your notes will appear here.','Aap ki likhai yahan nazar aayegi.')));
+        for(const entry of [...data.notes].reverse()){
+          log.append(el('strong','',short(entry.date)+' '+entry.date.slice(0,4)));
+          if(entry.am)log.append(dir(el('p','',am+' · '+entry.am)));
+          if(entry.pm)log.append(dir(el('p','',pm+' · '+entry.pm)));
+        }
+      };
+      digest.append(log);
+    }
+    function tracker(){
+      const head=el('div','row');
+      head.append(el('h2','',habitTitle));
+      if(data.habits.length)head.append(el('strong','rt-count',todayLabel+'  '+count));
+      habits.append(head,el('p','rt-meta',data.habits.length?
+        t('Tap a day to check in or undo.','Nishaan lagane ya hatane ke liye din par tap karein.'):
+        t('Add something you want to do every day.','Koi aisa kaam likhein jo aap roz karna chahein.')));
+      const days=Array.from({length:7},(_,i)=>shift(today,i-6));
+      const form=el('form','rt-form'),input=dir(el('input')),error=el('p','error');
+      error.setAttribute('role','alert');input.id='rt-name';input.maxLength=60;input.required=true;
+      input.placeholder=t('e.g. Read 10 pages','Maslan 10 safhay parhna');
+      input.setAttribute('aria-label',t('Habit name','Aadat ka naam'));input.value=draft;
+      const submit=el('button','dark',t('Add habit','Aadat jorein'));
+      submit.type='submit';form.append(input,submit);
+      function redraw(id){
+        saveData();render(state,save);$(id)?.focus({preventScroll:true});
+      }
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const name=input.value.trim();
+        if(!name||data.habits.some(h=>h.name.toLowerCase()===name.toLowerCase()))
+          return error.textContent=t('Choose a new habit name.','Aadat ka naya naam likhein.');
+        if(data.habits.length>=20)return;
+        input.value='';
+        data.habits.push({name,days:[]});
+        redraw('rt-check-'+(data.habits.length-1)+'-6');
+      };
+      if(data.habits.length<20)habits.append(form,error);
+      else habits.append(el('p','rt-meta',t('20 habit limit reached.','20 aadatein poori ho gayi hain.')));
+      data.habits.forEach((h,index)=>{
+        const title=el('div','row rt-hname'),grid=el('div','rt-grid');
+        const remove=button('×','risk',()=>{
+          if(!window.confirm(t('Remove this habit and its check-ins?','Yeh aadat aur iska record hata dein?')+'\n'+h.name))return;
+          data.habits.splice(index,1);redraw('rt-name');
+        },t('Remove habit','Aadat hataayein')+' · '+h.name);
+        title.append(dir(el('strong','',h.name)),el('span','rt-meta',days.filter(d=>h.days.includes(d)).length+' / 7'),remove);
+        days.forEach((d,i)=>{
+          const on=h.days.includes(d);
+          const b=button('','rt-check',()=>{mark(h,d,today);redraw(b.id);},h.name+' · '+short(d));
+          b.id='rt-check-'+index+'-'+i;
+          b.setAttribute('aria-pressed',String(on));
+          if(i===6)b.setAttribute('aria-current','date');
+          b.append(el('span','',weekday(d)),el('b','',on?'✓':Number(d.slice(-2))));
+          grid.append(b);
+        });
+        habits.append(title,grid);
+      });
+    }
+    briefing();tracker();
+    deck.replaceChildren(digest,habits);
+    if(focus&&$(focus)){
+      $(focus).focus({preventScroll:true});
+      if(caret)$(focus).setSelectionRange(...caret);
+    }
+  }
+  const api=Object.freeze({render,validate,week,mark,putNote});
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.EdwinRoutine=api;
+})();
+/* Local planner. Suggestions are drafts, never scheduled without review. */
+(function(){
+ 'use strict';
+ function rank(tasks,day,limit,gap){
+  if(!Number.isInteger(limit)||limit<1||limit>1440||!Number.isInteger(gap)||gap<0||gap>60)return [];
+  const score=t=> (t.due&&t.due<day?6:t.due===day?3:0)+({high:2,low:0}[t.priority]??1);
+  const items=tasks.filter(t=>t.kind==='task').sort((a,b)=>score(b)-score(a)||
+    (a.due||'9999-12-31').localeCompare(b.due||'9999-12-31'));
+  const picked=[];
+  for(const item of items){
+   const cost=item.minutes+(picked.length?gap:0);
+   if(cost>limit)continue;
+   picked.push({title:item.title,minutes:item.minutes});
+   limit-=cost;
+   if(picked.length===12)break;
+  }
+  return picked;
+ }
+ function parse(raw){
+  const clean=raw.trim().replace(/^(?:hey\s+)?edwin[, ]*/i,'');
+  const spec=clean.match(/\b(\d{1,4})\s*(minutes?|mins?|hours?|hrs?|ghant[ae]y?)\b/i);
+  let total=spec?Number(spec[1])*(/^(h|g)/i.test(spec[2])?60:1):null;
+  let after=spec?clean.slice(spec.index+spec[0].length):clean;
+  if(spec&&/^(h|g)/i.test(spec[2])){
+   const more=after.match(/^\s*(?:(?:and|aur)\s+)?(\d{1,2})\s*(minutes?|mins?)\b/i);
+   if(more){total+=Number(more[1]);after=after.slice(more[0].length);}
+  }
+  if(spec&&!after.replace(/[\s.!?,]/g,'')){
+   const before=clean.slice(0,spec.index).trim().replace(/\s+(?:for|in|ke liye)$/i,'');
+   if(before&&!/^(?:i have|i've got|mere paas|meray paas|available|plan)$/i.test(before))after=before;
+  }
+  const names=after.replace(/^\s*(?:(?:hain|hen|hai|available|free|to|for|please|ka|ke|liye|ki|plan|mujhe|mujhay|i need to|i want to|i have to)\b[\s:,.!–-]*)+/i,'')
+   .replace(/^[\s:,.!–-]+/,'').split(/[,;\n]+|\s+(?:and|then|aur|phir|or|&)\s+/i)
+   .map(s=>s.trim().replace(/\s+bhi$/i,'').replace(/[.!]+$/,'')).filter(Boolean);
+  return {total,names};
+ }
+ function valid(data){
+  return data&&Number.isSafeInteger(data.total)&&data.total>=1&&data.total<=1440&&
+   Array.isArray(data.names)&&data.names.length>0&&data.names.length<=12&&
+   data.names.every(x=>typeof x==='string'&&x.trim()&&x.length<=140&&!/[\r\n]/.test(x))&&
+   data.names.join('\n').length<=1800;
+ }
+ function timed(start,gap,picks){
+  if(!picks.length||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start))throw Error('schedule');
+  let cursor=Number(start.slice(0,2))*60+Number(start.slice(3)),result=[];
+  function append(name,minutes,rest){
+   result.push({name,from:cursor,to:cursor+minutes,minutes,rest});
+   cursor+=minutes;
+  }
+  picks.forEach((p,i)=>{
+   if(i&&gap)append('Break',gap,true);
+   append(p.title,p.minutes,false);
+  });
+  return result;
+ }
+ async function ai(input,base){
+  const model=globalThis.LanguageModel;
+  if(!model||!model.availability)throw Error('unsupported');
+  const opts={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
+  if(await model.availability(opts)!=='available')throw Error('unsupported');
+  const signal=AbortSignal.timeout(35000);
+  const session=await model.create({...opts,signal,initialPrompts:[{role:'system',content:
+   'Turn an English note into a practical schedule. Only return JSON with total (whole minutes available, use the provided default when absent) and names (1 to 12 short single-line action titles in useful order). Respect stated tasks and constraints. Never return HTML or links. No other keys.'}]});
+  try {
+   const schema={type:'object',properties:{total:{type:'integer'},names:{type:'array',items:{type:'string'}}},required:['total','names']};
+   const output=await session.prompt('Default minutes '+base+'. My note: '+input,{responseConstraint:schema,signal});
+   const result=JSON.parse(output);
+   if(!valid(result))throw Error('invalid');
+   return result;
+  }finally{session.destroy?.();}
+ }
+ function mount({getState,commitPlan,localDate}){
+  const $=id=>document.getElementById(id);
+  const t=(a,b)=>getState().lang==='ur'?b:a;
+  const box=$('smart'),entry=$('smart-input'),message=$('smart-status'),suggest=$('smart-go'),localAI=$('smart-ai');
+  const invalid=()=>t('Check your time, breaks and list of up to 12 short tasks.','Waqt, waqfay aur 12 tak chhotay kaam check karein.');
+  function translate(){
+   $('smart-title').textContent=t('Smart planning','Waqt ki planning');
+   $('smart-label').textContent=t('What do you have time for?','Kitna waqt hai aur kya karna hai?');
+   entry.placeholder=t('90 minutes: PPL revision, writing, lunch','90 minute: PPL ki tayari, likhai aur lunch');
+   $('smart-help').textContent=t('Include minutes and separate tasks with commas. Leave blank to fit your queue by due date, priority and duration. Uses the start and breaks below.','Minute aur kaam comma se alag likhein. Khaali chhorein to tareekh, ahmiyat aur waqt se kaam chune jayenge. Shuru ka waqt aur waqfa neeche se aayega.');
+   suggest.textContent=t('Preview plan','Plan dekhein');
+   $('smart-now').textContent=t('Start now','Ab se shuru');
+   localAI.textContent=t('Use on-device AI','Device ki AI');
+   $('smart-ai-info').textContent=localAI.hidden?t('On-device AI isn’t available here. Local planning still works.','Yahan device ki AI nahi. Aam planning chalti hai.'):t('AI uses the English note on this device when the model is installed.','Agar model install hai to AI English note ko isi device par parhti hai.');
+   message.textContent='';
+  }
+  function preview(data,picks){
+   if(!valid(data)||!$('day').checkValidity()||!$('from').checkValidity()||!$('gap').checkValidity())throw Error();
+   const gap=Number($('gap').value);
+   const blocks=picks?timed($('from').value,gap,picks):globalThis.EdwinPlan.createPlan($('from').value,data.total,gap,data.names);
+   if($('list').value.trim()&&$('list').value.trim()!==data.names.join('\n')&&!confirm(t('Replace the current planner draft? Saved tasks are unchanged.','Maujooda plan badlein? Mehfooz kaam waise rahenge.')))return;
+   const length=blocks.at(-1).to-blocks[0].from;
+   $('list').value=data.names.join('\n');
+   $('total').value=String(data.total);
+   commitPlan(blocks);
+   message.textContent=(picks?t('Queue preview. Original task lengths retained. Adding makes copies.','Fehrist ki jhalak. Asal waqt rakha hai. Jorne par naqal banegi.'):t('Draft only. Review it before adding tasks or alerts.','Pehle plan dekh lein, phir kaam ya alert jorein.'))+
+     (data.total>length?' '+(data.total-length)+t(' min free.',' minute khaali.'):'');
+   $('output').scrollIntoView({block:'center'});
+  }
+  function run(){
+   const raw=entry.value.trim(),base=Number($('total').value);
+   const data=parse(raw);
+   data.total??=base;
+   if(!data.names.length) {
+    const picks=rank(getState().tasks,$('day').value,data.total,Number($('gap').value));
+    if(!picks.length)return message.textContent=t('No queued task fits. Enter tasks above or allow more time.','Koi kaam is waqt mein nahi aa raha. Kaam likhein ya waqt barhayein.');
+    data.names=picks.map(p=>p.title.replace(/[\r\n]/g,' '));
+    preview(data,picks);
+   }else preview(data);
+  }
+  let revision=0;
+  for(const item of [entry,$('build')]) item.addEventListener('input',()=>{revision++;message.textContent='';});
+  suggest.onclick=()=>{try{run()}catch{message.textContent=invalid();}};
+  $('smart-now').onclick=()=>{
+   const date=new Date(Math.ceil(Date.now()/60000)*60000);
+   $('day').value=localDate(date);$('from').value=date.toTimeString().slice(0,5);
+   $('from').dispatchEvent(new Event('input',{bubbles:true}));
+   if(entry.value.trim()||!$('list').value.trim())suggest.click();
+   else $('build').requestSubmit();
+  };
+  localAI.hidden=!globalThis.LanguageModel?.availability;
+  localAI.onclick=async()=>{
+   const prompt=entry.value.trim();
+   if(!prompt){entry.focus();return;}
+   const rev=++revision;
+   localAI.disabled=true;
+   message.textContent=t('Preparing your draft…','Plan ban raha hai…');
+   try{
+    const proposal=await ai(prompt,Number($('total').value));
+    if(revision===rev&&box.isConnected&&!$('planning').hidden)preview(proposal);
+   }catch{
+    if(revision===rev)message.textContent=t('AI could not build a draft here. Use Preview plan for a local schedule.','AI se plan nahi bana. Plan dekhein ka button istemaal karein.');
+   }finally{localAI.disabled=false;}
+  };
+  return {translate,clear(){revision++;entry.value='';message.textContent='';}};
+ }
+ const api={rank,parse,timed,valid,ai,mount};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ else globalThis.EdwinSmart=api;
 })();
 </script>
 <script>
@@ -1487,12 +2141,12 @@ globalThis.EdwinWords = {
   resetAsk:['Reset the current timer and discard its progress?','Maujooda timer dobara shuru se lagayein?'],
   full:['There’s no more room. Back up and remove older items first.','Jagah bhar gayi hai. Backup le kar purani cheezein hatayein.'],
   data:['Backup & restore','Backup aur bahaali'],
-  private:['Use the same file and browser to come back. Local storage can be cleared or blocked. Back up before moving the file or changing browsers. The unencrypted JSON includes your tasks, notes, ideas and timer. It excludes unsaved planner drafts. Keep it private.','Wapas aane ke liye wohi file aur browser kholein. Data mit sakta hai. File ki jagah ya browser badalne se pehle backup lein. JSON mein kaam, notes, khayalat aur timer saaf likhe hain. Planner ka kachcha kaam shamil nahi. File apne paas rakhein.'],
+  private:['Use the same file and browser to come back. Local storage can be cleared or blocked. Back up before moving the file or changing browsers. The unencrypted JSON includes your tasks, notes, ideas, checklists, routines, progress and timer. It excludes unsaved planner drafts. Keep it private.','Wapas aane ke liye wohi file aur browser kholein. Data mit sakta hai. File ki jagah ya browser badalne se pehle backup lein. JSON mein kaam, notes, khayalat, fehristein, aadatein, taraqqi aur timer saaf likhe hain. Planner ka kachcha kaam shamil nahi. File apne paas rakhein.'],
   backup:['Download backup','Backup lein'],restore:['Restore from JSON','JSON se wapas laayein'],old:['Load local v0.3 data','Purana v0.3 data kholein'],
   wipe:['Clear workspace','Sab kuch hatayein'],
-  wipeAsk:['Clear all tasks, ideas, notes and timer data for this version? Back up first if you need them.','Saare kaam, khayalat, notes aur timer mita dein? Zaroorat ho to pehle backup lein.'],
+  wipeAsk:['Clear all tasks, checklists, notes, ideas, habits, daily reviews, progress and timer data? Back up first if you need them.','Saare kaam, fehristein, notes, khayalat, aadatein, rozana jaizay, taraqqi aur timer mita dein? Zaroorat ho to pehle backup lein.'],
   restoreAsk:['Replace the workspace with this backup? This also replaces the running timer.','Is backup se saara kaam aur timer badal dein?'],
-  dataBad:['Could not restore this file. Use a valid EDWIN backup under 2 MB. Your workspace is unchanged.','Yeh file khul nahi saki. 2 MB se chhota sahi backup chunein. Aap ka kaam mehfooz hai.'],
+  dataBad:['Could not restore this file. Use a valid EDWIN backup under 8 MB. Your workspace is unchanged.','Yeh file khul nahi saki. 8 MB se chhota sahi backup chunein. Aap ka kaam mehfooz hai.'],
   restored:['Backup restored.','Data wapas aa gaya.'],
   sample1:['Outline a chapter','Baab ka khaaka banayein'],step1:['Write the opening sentence before choosing a title.','Unwaan se pehle pehla jumla likhein.'],
   sample2:['Review yesterday’s draft','Kal ka musawada parhein'],step2:['Mark one passage worth keeping.','Ek pasandeeda ibarat par nishaan lagayein.'],
@@ -1519,6 +2173,7 @@ globalThis.EdwinWords = {
   const word = name => globalThis.EdwinWords[name][state.lang === 'ur' ? 1 : 0];
   const text = (id,value) => { $(id).textContent = value; };
   const path = {
+    mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6',
     bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1',
     chart:'M4 20V12M12 20V4M20 20V8',
     target:'M22 12a10 10 0 1 1-10-10m6 10a6 6 0 1 1-6-6m0 6 8-8m-4 4 1-4 4-2-1 3 3-1-3 4z',
@@ -1654,7 +2309,7 @@ globalThis.EdwinWords = {
     const now = new Date();
     const currentDay = localDate(now);
     if (currentDay!==lastDay) {
-      if (lastDay) { D.render(state,save); T.refresh(state); }
+      if (lastDay) { D.render(state,save); T.refresh(state,save); globalThis.EdwinRoutine.render(state,save); }
       lastDay = currentDay;
     }
     if (state.lang === 'ur') {
@@ -1671,6 +2326,8 @@ globalThis.EdwinWords = {
     });
     all('[data-label]').forEach(n=>label(n,word(n.dataset.label)));
     appearance();
+    smart.translate();
+    /* online:language */
     $('idea').placeholder = word('idea');
     $('note').placeholder = word('noteHint');
     $('list').placeholder = samples().map(t=>t.title).join('\n');
@@ -1700,6 +2357,7 @@ globalThis.EdwinWords = {
       state.timer = settled;
       save();
       D.render(state,save);
+      globalThis.EdwinRoutine.render(state,save);
       toast(word('ended'));
       hero();
       return;
@@ -1805,7 +2463,8 @@ globalThis.EdwinWords = {
     if ($('note').value !== state.note) $('note').value = state.note;
     hero();
     D.render(state,save);
-    T.refresh(state);
+    T.refresh(state,save);
+    globalThis.EdwinRoutine.render(state,save);
     storageStatus();
   }
   function commit() { save(); draw(); }
@@ -1885,6 +2544,7 @@ globalThis.EdwinWords = {
     const err = T.read(item);
     if (err) return text('taskError',err);
     const original = state.tasks[editAt];
+    if (original?.uid) item.uid=original.uid;
     if (original?.series && item.repeat && item.repeat===original.repeat) item.series=original.series;
     const resets = editAt===0 && state.tasks[0].minutes!==item.minutes;
     if (resets && !confirmReset()) return;
@@ -1898,6 +2558,7 @@ globalThis.EdwinWords = {
     }
     $('editor').close();
     commit();
+    /* online:linked-edit */
   };
   $('park').onsubmit = e=>{
     e.preventDefault();
@@ -1924,6 +2585,7 @@ globalThis.EdwinWords = {
     });
     dateLabel();
     if (selected===2) D.render(state,save);
+    globalThis.EdwinRoutine.render(state,save);
     window.scrollTo(0,0);
   }
   $('home').onclick = ()=>screen(0);
@@ -1941,6 +2603,7 @@ globalThis.EdwinWords = {
     return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   }
   function newPlan() {
+    smart.clear();
     const now = new Date();
     $('day').value = localDate(now);
     $('from').value = pad(now.getHours())+':'+pad(now.getMinutes());
@@ -1951,6 +2614,7 @@ globalThis.EdwinWords = {
     renderPlan();
   }
   function renderPlan(failed=false) {
+    /* online:google */
     $('usePlan').hidden = !rows;
     if (!rows) {
       empty('output',failed?'invalidPlan':'emptyPlan','plan');
@@ -1966,7 +2630,7 @@ globalThis.EdwinWords = {
       $('output').append(slot);
     }
     $('output').append(node('p','hint',P.clockLabel(rows[0].from)+' – '+
-      P.clockLabel(rows.at(-1).to)+'  ·  '+$('total').value+' min'));
+      P.clockLabel(rows.at(-1).to)+'  ·  '+(rows.at(-1).to-rows[0].from)+' min'));
   }
   $('build').oninput = ()=>{ rows=null; renderPlan(); };
   $('build').onsubmit = e=>{
@@ -2048,7 +2712,7 @@ globalThis.EdwinWords = {
     if (!file) return;
     text('dataError','');
     try {
-      if (file.size>2000000) throw new RangeError();
+      if (file.size>8000000) throw new RangeError();
       const raw = await file.text();
       if ($('vault').open) restore(raw);
     } catch { text('dataError',word('dataBad')); }
@@ -2070,6 +2734,9 @@ globalThis.EdwinWords = {
       localStorage.removeItem(probe);
     } catch { warning = 'blocked'; }
   }
+  const smart=globalThis.EdwinSmart.mount({getState:()=>state,localDate,commitPlan:list=>{rows=list;renderPlan();}});
+  /* online:features */
+  /* online:linked-init */
   translate();
   newPlan();
   draw();
