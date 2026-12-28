@@ -332,10 +332,10 @@ function hosted(input,endpoint=origin) {
     input=input.replace(token,()=>replacement);
   }
   patch("connect-src 'none'",'connect-src '+(endpoint==='self'?"'self'":endpoint));
-  patch('v0.4.0','Web');
+  patch('v0.6.0','v0.6.0 · Web');
   patch('</style>',style+'\n</style>');
   patch('</nav>',`  <button type="button" id="ef-feedback" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6"/></svg><span data-copy="feedback"></span></button>\n    </nav>`);
-  patch('<section id="desk">',banner+'\n  <section id="desk">');
+  patch('<footer>',banner+'\n  <footer>');
   patch('<button class="mini" id="data"', '<div class="ef-foot">'+privacy+'<button class="mini" id="data"');
   patch('</footer>','</div></footer>');
   patch('<button class="risk" id="wipe"',privacy+'<button class="risk" id="wipe"');
