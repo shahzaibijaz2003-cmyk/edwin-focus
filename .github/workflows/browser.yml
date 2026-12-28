@@ -1,0 +1,29 @@
+name: Offline Chromium checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    name: Chromium (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - name: Install Playwright and its Chromium build
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Test the committed HTML offline
+        run: |
+          "$RUNNER_TEMP/browser/bin/python" -B scripts/smoke.py --profile "${{ matrix.profile }}"
