@@ -70,9 +70,9 @@
     return value;
   }
 
-  function copyTask(item) {
+  function copyTask(item, done=false) {
     const fields = ['title', 'step', 'minutes', 'kind'];
-    for (const key of ['priority','due','repeat','series','checks','uid']) {
+    for (const key of ['priority','due','repeat','series','checks','uid','project','focusedSec','finishedOn']) {
       if (item != null && dataField(item,key)) fields.push(key);
     }
     record(item, fields, 'task');
@@ -88,6 +88,18 @@
     }
     if (fields.length === (task.uid ? 5 : 4)) return task;
     check(item.kind === 'task', 'task options');
+    if (fields.includes('project')) {
+      const project=text(item.project,40,'project',true);
+      check(project.trim()===project && !/[\r\n]/.test(project),'project');
+      task.project=project;
+    }
+    if (fields.includes('focusedSec')) task.focusedSec=integer(item.focusedSec,1,1e11,'focusedSec');
+    if (fields.includes('finishedOn')) {
+      const stamp=text(item.finishedOn,10,'finishedOn');
+      check(done && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(stamp) && Number.isFinite(Date.parse(stamp)) &&
+        new Date(stamp).toISOString().slice(0,10)===stamp,'finishedOn');
+      task.finishedOn=stamp;
+    }
     if (fields.includes('checks')) {
       list(item.checks,12,'task.checks');
       check(item.checks.length>0,'task.checks');
@@ -160,13 +172,17 @@
     if (hasDaily) fields.push('daily');
     const hasRoutine = state != null && dataField(state, 'routine');
     if (hasRoutine) fields.push('routine');
+    const hasInsights = state != null && dataField(state, 'insights');
+    if (hasInsights) fields.push('insights');
+    const hasAgenda = state != null && dataField(state, 'agenda');
+    if (hasAgenda) fields.push('agenda');
     record(state, fields, 'backup');
     check(state.version === 1, 'version');
     check(state.lang === 'en' || state.lang === 'ur', 'lang');
     list(state.tasks, 500, 'tasks');
     list(state.done, 500 - state.tasks.length, 'done');
     list(state.ideas, 300, 'ideas');
-    const tasks=state.tasks.map(copyTask),done=state.done.map(copyTask);
+    const tasks=state.tasks.map(item=>copyTask(item)),done=state.done.map(item=>copyTask(item,true));
     const links=[...tasks,...done].map(task=>task.uid).filter(Boolean);
     check(new Set(links).size===links.length,'duplicate task.uid');
     return {
@@ -177,6 +193,8 @@
       ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
       note: text(state.note, 10000, 'note'),
       timer: copyTimer(state.timer, state.tasks.length > 0),
+      ...(hasAgenda ? { agenda: (globalThis.EdwinAgenda || require('./agenda.js')).validate(state.agenda) } : {}),
+      ...(hasInsights ? { insights: (globalThis.EdwinInsights || require('./insights.js')).validate(state.insights) } : {}),
       ...(hasDaily ? { daily: copyDaily(state.daily) } : {}),
       ...(hasRoutine ? { routine: (globalThis.EdwinRoutine || require('./routine.js')).validate(state.routine) } : {})
     };

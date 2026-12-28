@@ -1,5 +1,12 @@
 # Changes
 
+## 0.8.0 · 28 December 2026
+
+- Preview and apply a revised task queue around shifts, travel and imported calendar busy times. Undo recent plans and export a schedule.
+- Add projects, timer-based estimates, weekly comparisons, milestone rewards and a private distraction log.
+- In the web edition, use English and Roman Urdu commands for time budgets, projects and reminders. Preview repeating schedules, cancel a series or move selected one-off alerts.
+- Keep optional device alerts separate from portable, offline planning. Earlier v1 backups remain readable.
+
 ## 0.7.0 · 28 December 2026
 
 - Preview a plan for a limited time window, navigate the week, track habits, keep a daily briefing and review, and check off subtasks in English or Roman Urdu.

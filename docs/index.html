@@ -586,6 +586,130 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 #smart-ai-info{display:block;font-size:13px;color:var(--muted);margin:8px 0}
 #rt-short{flex-wrap:wrap}
 @media(max-width:500px){#smart{padding:15px}#smart .actions button{flex:auto}}
+/* Availability settings in Planner */
+.sh-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;padding:17px 22px;overflow-wrap:anywhere;min-width:0}
+.sh-panel>summary{font-size:17px}
+.sh-actions,.sh-item,.sh-tools,.sh-picks label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh-actions{margin-top:14px}
+.sh-actions button{min-height:44px}
+.sh-stage:not(:empty){border-radius:13px;background:var(--paper);margin:14px 0;padding:16px}
+.sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sh-grid label,.sh-grid input{min-width:0}
+.sh-grid input{font-size:16px;min-height:46px}
+.sh-preview,.sh-status:not(:empty){font-size:14px;font-weight:600;margin-top:12px}
+.sh-preview{color:var(--leaf);font-variant-numeric:tabular-nums}
+.sh-list,.sh-picks{margin-top:10px;max-height:min(350px,48vh);overflow-y:auto;padding:0 6px}
+.sh-item,.sh-picks label{font-size:14px;border-top:1px solid var(--line);padding:11px 0;justify-content:space-between}
+.sh-item>div:first-child{flex:1;min-width:160px}
+.sh-item span{display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.sh-item .sh-travel{color:var(--leaf)}
+.sh-tools{margin-left:auto}
+.sh-tools button{font-size:13px;padding:8px;min-height:40px}
+.sh-panel .sh-privacy{font-size:13px}
+.sh-picks label{justify-content:flex-start;flex-wrap:nowrap;cursor:pointer;min-height:44px}
+.sh-picks input{width:19px;height:19px;flex:none;accent-color:var(--leaf)}
+@media(max-width:850px){.sh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .sh-panel{padding:15px}
+ .sh-stage:not(:empty){padding:12px}
+ .sh-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .sh-grid label:nth-child(-n+2){grid-column:1/-1}
+ .sh-grid input{padding:9px 5px}
+ .sh-grid label{display:flex;flex-direction:column;justify-content:space-between}
+ .sh-actions button{flex:1 1 auto;padding:10px 12px;font-size:13px}
+ .sh-item>div:first-child{flex-basis:100%}
+ .sh-list{padding:0 2px}
+ .sh-tools{gap:16px}
+}
+@media(max-width:355px){.sh-grid{grid-template-columns:1fr}}
+#agenda{margin-top:18px}
+#ag-panel{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:17px 22px;scroll-margin:12px}
+#ag-panel>summary{font-size:17px}
+#ag-panel h3{margin:18px 0 9px;font-size:16px;letter-spacing:-.02em}
+#ag-panel p,#ag-panel .ag-row,#ag-panel label{overflow-wrap:anywhere;white-space:normal}
+#ag-panel input{font-size:16px;min-width:0}
+.ag-grid{display:grid;grid-template-columns:1fr 1fr minmax(110px, .42fr);gap:14px;margin:17px 0 10px}
+.ag-grid label{min-width:0}
+.ag-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}
+.ag-actions button{padding:9px 14px}
+.ag-actions:has(>button:only-child[hidden]),#ag-panel p:empty,.ag-actions:not(:has(button:not([hidden]))){display:none}
+.ag-select{margin:14px 0}
+.ag-select>div{max-height:240px;overflow:auto;padding-right:6px}
+#ag-panel .ag-check{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:5px 3px}
+#ag-panel .ag-check span{margin:0;font-weight:500;min-width:0}
+#ag-panel .ag-check input{flex:none;padding:0;width:19px;height:19px;margin:0;accent-color:var(--leaf)}
+.ag-row{display:grid;grid-template-columns:128px auto 80px;gap:12px;align-items:center;padding:11px 9px;font-size:14px;border-bottom:1px solid var(--line)}
+.ag-row b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--leaf)}
+.ag-row small{text-align:right;font-size:13px}
+.ag-rest{color:var(--muted)}
+.ag-busy{background:var(--wash);border-radius:8px}
+#ag-status{color:var(--leaf);font-weight:600}
+#agendaNext{display:flex;gap:10px;justify-content:flex-start;background:var(--wash);width:100%;margin-top:14px;color:var(--leaf);font-size:13px;padding:12px 15px}
+#agendaNext span{font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#agendaNext b{flex:none}
+#agendaNext svg:last-child{margin-left:auto}
+.immersive #agendaNext{display:none}
+@media(max-width:780px){.ag-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ag-grid label:last-child{max-width:180px}}
+@media(max-width:570px){
+  #ag-panel{padding:15px}
+  .ag-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .ag-row{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:10px 4px}
+  .ag-row span{grid-row:2;grid-column:span 2}
+  .ag-actions button{flex:auto;padding:8px 10px}
+  #agendaNext{gap:6px;padding:11px 9px}
+}
+/* Private insights, task editor and quick interruption log */
+.ix-field{grid-column:1/-1}
+#taskExtras .ix-field label{margin-bottom:8px}
+#ix-use-time{margin:0 0 8px;padding:8px 11px;background:var(--wash);border-radius:11px;width:100%;justify-content:start;font-size:13px;text-align:start}
+.task-project-tag{font-weight:650;color:var(--leaf);background:var(--wash);border-radius:5px;padding:0 5px}
+#activeTools{max-width:100%;flex-wrap:wrap}
+#activeTools button{padding-inline:10px}
+#activeTools #ix-quick{color:#ffdcab}
+#ix-log h2{flex:1;font-size:21px}
+#ix-log .icon{font-size:22px}
+#ix-log .rt-meta{margin-top:12px}
+#ix-deck{margin:0 0 18px;font-variant-numeric:tabular-nums}
+.ix-options,.ix-grid,.ix-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ix-options{padding:4px;background:var(--paper);border-radius:15px;gap:4px}
+.ix-options button{color:var(--muted);font-size:14px;padding:8px 3px}
+.ix-options [aria-pressed=true],.ix-options [aria-pressed=true]:hover{color:var(--leaf);background:var(--card);box-shadow:0 1px 5px #0e493c19}
+.ix-content{padding-top:18px}
+.ix-content .row{margin-bottom:10px}
+.ix-grid{margin:14px 0}
+.ix-grid>div{color:var(--muted);font-size:13px;line-height:1.35;border-left:2px solid var(--line);padding-left:12px}
+.ix-grid strong{display:block;color:var(--ink);font-size:20px;letter-spacing:-.03em;margin-top:3px}
+.ix-advice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--wash);padding:16px;border-radius:12px;margin:15px 0 0}
+.ix-advice strong{font-size:13px;color:var(--leaf)}
+.ix-advice .mini{grid-column:2;grid-row:1/3;align-self:center;background:var(--card);padding:8px 12px}
+.ix-time{margin:4px 0;font-weight:650}
+.ix-project summary{padding:2px 0 8px}
+.ix-project summary span{color:var(--muted);font-weight:500;display:inline-block;margin-left:12px;font-size:13px}
+.ix-project .mini{padding-inline:0}
+.ix-task,.ix-logline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ix-task small,.ix-logline .risk{flex:none;padding:3px 4px;color:var(--muted);font-size:13px}
+.ix-logline .risk{color:#ac402c}
+[data-theme=dark] .ix-logline .risk{color:#ffaf98}
+.ix-list{max-height:350px;overflow:auto}
+.ix-badges{margin:15px 0}
+.ix-count{color:var(--leaf)}
+.ix-badges>div{text-align:center;background:var(--paper);border-radius:13px;color:var(--muted);font-size:13px;padding:14px 7px}
+.ix-medal{display:grid;place-items:center;line-height:1;font-size:24px;width:45px;height:45px;border-radius:50%;border:2px solid var(--line);box-shadow:inset 0 0 0 3px var(--card);margin:0 auto 10px}
+.ix-badges strong{color:var(--ink);font-size:14px;display:block;margin:4px 0}
+.ix-badges .earned{background:var(--wash);color:var(--leaf)}
+.earned .ix-medal{color:#703b0f;background:var(--sun);border-color:#efa14f;box-shadow:inset 0 0 0 2px #fff3da}
+@media(max-width:720px){
+ #ix-deck{margin-bottom:14px}
+ .ix-options,.ix-grid,.ix-badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ix-options button{font-size:13px;min-height:40px}
+ .ix-grid{gap:16px 8px}
+ .ix-grid strong{font-size:18px}
+ .ix-advice{display:block;padding:13px}
+ .ix-advice p{margin:5px 0 9px}
+ .ix-task{flex-wrap:wrap;gap:3px 12px}
+ .ix-task small{padding-left:0}
+}
+@media(max-width:360px){#activeTools button{font-size:11px;padding-inline:7px}.ix-badges strong{font-size:13px}}
 
 #ef-feedback{color:var(--leaf)}
 #ef-banner, .ef-choices, .ef-heading, .ef-stars, .ef-foot{display:flex;align-items:center}
@@ -615,6 +739,24 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 @media(max-width:760px){.bar{flex-wrap:wrap;padding:13px 0 9px;gap:8px}nav{order:3;flex:0 0 100%;gap:3px}nav button{flex:1;padding:7px 4px;min-height:40px;font-size:14px}#ef-banner{padding:13px 14px;margin-top:12px}.ef-choices{width:100%}}
 @media(max-width:420px){nav button svg{display:none}.ef-foot{gap:2px 12px}.ef-dialog{padding:17px}.ef-stars button[data-score]{width:38px}}
 
+
+#rem-repeat,#rem-until,#rem-phrase{font-size:16px;min-height:46px;appearance:auto}
+#rem-until{appearance:none}
+#rem-days>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-block:6px}
+#rem-days button{min-height:40px;padding:4px 1px;background:var(--wash);color:var(--leaf);font-size:13px;border-radius:9px}
+#rem-days button[aria-pressed=true]{color:var(--card);background:var(--leaf)}
+#rem-preview{background:var(--wash);padding:12px 14px;border:1px solid var(--line);border-radius:12px;line-height:1.55;font-size:14px}
+#rem-preview small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+#rem-preview details{margin:0;max-height:160px;overflow:auto}
+#rem-preview summary{font-size:14px}
+#rem-dialog #rem-natural{background:var(--wash);border-radius:12px;padding:0 12px;margin:0 0 16px}
+#rem-natural summary{font-size:14px;color:var(--leaf)}
+#rem-natural label{margin-bottom:5px}
+#rem-natural button{margin:2px 0 12px}
+#rem-natural p:empty{display:none}
+#rem-dialog .series-remove{display:block;padding:4px 0;font-size:13px;text-align:left}
+#rem-dialog .series-tag{font-size:12px;color:var(--muted)}
+@media(max-width:390px){#rem-single .duo{grid-template-columns:minmax(0,1fr)}#rem-days button{font-size:11px}}
 
 #rem-next{display:flex;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:13px 18px;gap:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 2px 6px #143b2c04}
 #rem-next:hover{border-color:var(--leaf)}
@@ -765,6 +907,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
         </div>
       </div>
     </section>
+    <button id="agendaNext" type="button" hidden></button>
     <button id="todayStats" type="button" class="stats">
       <span class="metric"><span data-icon="target"></span><span><span data-t="goalToday"></span><b id="todayMinutes"></b></span></span>
       <span class="metric"><span data-icon="clock"></span><span><span data-t="sessionsToday"></span><b id="todaySessions"></b></span></span>
@@ -805,6 +948,8 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   </section>
   <section id="planning" hidden>
     <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <div id="agenda"></div>
+    <div id="shiftPlanner"></div>
     <details id="smart">
       <summary id="smart-title"></summary>
       <label id="smart-label" for="smart-input"></label>
@@ -852,7 +997,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
  <div class="ef-choices"><button type="button" data-choice="no" data-copy="no"></button><button type="button" data-choice="yes" data-copy="yes"></button></div>
 </aside>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.7.0 · Web</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.8.0 · Web</span>
     <div class="ef-foot"><button class="mini" type="button" data-privacy data-copy="privacy"></button><button class="mini" id="data" data-icon="save" data-t="data"></button>
   </div></footer>
 </main>
@@ -910,6 +1055,12 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 <dialog id="rem-dialog" aria-labelledby="rem-head">
   <div class="row"><h2 id="rem-head" data-rem="heading"></h2><button id="rem-close" type="button" class="icon">×</button></div>
   <div id="rem-single">
+    <details id="rem-natural">
+      <summary data-rem="quickType"></summary>
+      <label><span data-rem="phrase"></span><input id="rem-phrase" maxlength="300" autocomplete="off" dir="auto"></label>
+      <button type="button" class="outline" id="rem-read" data-rem="read"></button>
+      <p class="hint" role="status" id="rem-parse-result"></p>
+    </details>
     <label><span data-rem="title"></span><input id="rem-title" autocomplete="off" dir="auto" maxlength="140" required></label>
     <label><span data-rem="time"></span><input type="datetime-local" step="60" id="rem-at" required></label>
     <div id="rem-quick">
@@ -918,13 +1069,28 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       <button type="button" id="rem-hour" data-rem="hour"></button>
       <button type="button" id="rem-tomorrow" data-rem="tomorrow"></button>
     </div>
+    <div class="duo">
+      <label><span data-rem="repeat"></span><select id="rem-repeat">
+        <option value="once" data-rem="once"></option>
+        <option value="daily" data-rem="daily"></option>
+        <option value="weekdays" data-rem="weekdays"></option>
+        <option value="weekly" data-rem="weekly"></option>
+        <option value="monthly" data-rem="monthly"></option>
+      </select></label>
+      <label id="rem-through" hidden><span data-rem="through"></span><input id="rem-until" type="date"></label>
+    </div>
+    <div id="rem-days" role="group" aria-labelledby="rem-repeat-label" hidden>
+      <span class="hint" id="rem-repeat-label" data-rem="chooseDays"></span>
+      <div><button type="button" aria-pressed="false" id="rem-day1" data-rem="day1"></button><button type="button" aria-pressed="false" id="rem-day2" data-rem="day2"></button><button type="button" aria-pressed="false" id="rem-day3" data-rem="day3"></button><button type="button" aria-pressed="false" id="rem-day4" data-rem="day4"></button><button type="button" aria-pressed="false" id="rem-day5" data-rem="day5"></button><button type="button" aria-pressed="false" id="rem-day6" data-rem="day6"></button><button type="button" aria-pressed="false" id="rem-day0" data-rem="day0"></button></div>
+    </div>
+    <div id="rem-preview" role="status" hidden></div>
   </div>
   <div id="rem-many" hidden><p data-rem="planHint"></p><div id="rem-agenda"></div></div>
   <p id="rem-availability" role="status"></p>
   <button type="button" id="rem-retry" data-rem="retry" hidden></button>
   <p class="hint" id="rem-linked" data-rem="linked" hidden></p>
   <p class="hint" data-rem="notice"></p>
-  <button class="dark wide" id="rem-push" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg><span data-rem="send"></span></button>
+  <button class="dark wide" id="rem-push" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg><span id="rem-send" data-rem="send"></span></button>
   <button class="outline wide" id="rem-calendar" type="button" data-rem="calendar"></button>
   <p id="rem-message" role="status" aria-live="polite"></p>
   <details><summary data-rem="help"></summary>
@@ -1018,9 +1184,9 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     return value;
   }
 
-  function copyTask(item) {
+  function copyTask(item, done=false) {
     const fields = ['title', 'step', 'minutes', 'kind'];
-    for (const key of ['priority','due','repeat','series','checks','uid']) {
+    for (const key of ['priority','due','repeat','series','checks','uid','project','focusedSec','finishedOn']) {
       if (item != null && dataField(item,key)) fields.push(key);
     }
     record(item, fields, 'task');
@@ -1036,6 +1202,18 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     }
     if (fields.length === (task.uid ? 5 : 4)) return task;
     check(item.kind === 'task', 'task options');
+    if (fields.includes('project')) {
+      const project=text(item.project,40,'project',true);
+      check(project.trim()===project && !/[\r\n]/.test(project),'project');
+      task.project=project;
+    }
+    if (fields.includes('focusedSec')) task.focusedSec=integer(item.focusedSec,1,1e11,'focusedSec');
+    if (fields.includes('finishedOn')) {
+      const stamp=text(item.finishedOn,10,'finishedOn');
+      check(done && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(stamp) && Number.isFinite(Date.parse(stamp)) &&
+        new Date(stamp).toISOString().slice(0,10)===stamp,'finishedOn');
+      task.finishedOn=stamp;
+    }
     if (fields.includes('checks')) {
       list(item.checks,12,'task.checks');
       check(item.checks.length>0,'task.checks');
@@ -1108,13 +1286,17 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     if (hasDaily) fields.push('daily');
     const hasRoutine = state != null && dataField(state, 'routine');
     if (hasRoutine) fields.push('routine');
+    const hasInsights = state != null && dataField(state, 'insights');
+    if (hasInsights) fields.push('insights');
+    const hasAgenda = state != null && dataField(state, 'agenda');
+    if (hasAgenda) fields.push('agenda');
     record(state, fields, 'backup');
     check(state.version === 1, 'version');
     check(state.lang === 'en' || state.lang === 'ur', 'lang');
     list(state.tasks, 500, 'tasks');
     list(state.done, 500 - state.tasks.length, 'done');
     list(state.ideas, 300, 'ideas');
-    const tasks=state.tasks.map(copyTask),done=state.done.map(copyTask);
+    const tasks=state.tasks.map(item=>copyTask(item)),done=state.done.map(item=>copyTask(item,true));
     const links=[...tasks,...done].map(task=>task.uid).filter(Boolean);
     check(new Set(links).size===links.length,'duplicate task.uid');
     return {
@@ -1125,6 +1307,8 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
       note: text(state.note, 10000, 'note'),
       timer: copyTimer(state.timer, state.tasks.length > 0),
+      ...(hasAgenda ? { agenda: (globalThis.EdwinAgenda || require('./agenda.js')).validate(state.agenda) } : {}),
+      ...(hasInsights ? { insights: (globalThis.EdwinInsights || require('./insights.js')).validate(state.insights) } : {}),
       ...(hasDaily ? { daily: copyDaily(state.daily) } : {}),
       ...(hasRoutine ? { routine: (globalThis.EdwinRoutine || require('./routine.js')).validate(state.routine) } : {})
     };
@@ -1233,6 +1417,9 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       row.sessions++;
     }
     if (seconds) row.partialSec=partialSec;
+    // The per-task balance travels with that task, including when Done is undone.
+    const task=state.tasks[0];
+    task.focusedSec=Math.min(1e11,(task.focusedSec||0)+minutes*60+seconds);
     return true;
   }
   function setGoal(state,minutes) {
@@ -1339,6 +1526,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       if (!setGoal(state,field.valueAsNumber)) return;
       save();
       render(state,save);
+      globalThis.EdwinInsights?.render(state,save);
       root.querySelector('.dy-notice').textContent=t('Goal updated','Hadaf badal gaya');
       root.querySelector('.dy-form button').focus({preventScroll:true});
     };
@@ -1469,22 +1657,25 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       }
       const next={...task,due};
       delete next.uid;
+      delete next.focusedSec;
       if (task.checks) next.checks=task.checks.map(({label})=>({label,done:false}));
       state.tasks.push(next);
     }
     Daily.partial(state,now);
+    if(task.kind==='task')task.finishedOn=today;
     state.done.push(state.tasks.shift());
     return true;
   }
   function undo(state,index) {
     const [item] = state.done.splice(index,1);
+    delete item.finishedOn;
     if (item.series) {
       // An untouched next occurrence can be rolled back in place, keeping
       // any in-progress timer. A later edit owns its own recurrence.
       const hasNewer = state.done.slice(index).some(t=>t.series===item.series);
       const slot = state.tasks.findIndex(t=>t.series===item.series &&
         t.title===item.title && t.step===item.step && t.minutes===item.minutes &&
-        t.priority===item.priority && t.repeat===item.repeat &&
+        t.project===item.project && !t.focusedSec && t.priority===item.priority && t.repeat===item.repeat &&
         (t.checks?.length||0)===(item.checks?.length||0) &&
         (!t.checks || t.checks.every((step,i)=>!step.done && step.label===item.checks[i].label)));
       if (!hasNewer && slot>=0) {
@@ -1497,7 +1688,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     state.tasks.push(item);
   }
   function matches(task,query,filter,today) {
-    if (query && ![task.title,task.step,...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
+    if (query && ![task.title,task.step,task.project||'',...(task.checks||[]).map(c=>c.label)].join(' ').toLowerCase().includes(query.trim().toLowerCase())) return false;
     switch(filter) {
       case 'important': return task.priority==='high';
       case 'today': return task.due===today;
@@ -1569,7 +1760,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     };
     return box;
   }
-  function open(task,lang) {
+  function open(task,lang,state) {
     const t = words(lang), root = $('taskExtras');
     function field(name,keys,value) {
       const label = el('label','task-'+name), control = el(keys?'select':'input','');
@@ -1584,6 +1775,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
       return control;
     }
     root.replaceChildren();
+    globalThis.EdwinInsights?.projectField(root,task,state);
     field('priority',['normal','high','low'],task?.priority||'normal');
     const repeat=field('repeat',['once','daily','weekdays','weekly'],task?.repeat||'once');
     const due=field('due',null,task?.due||'');
@@ -1613,6 +1805,8 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     if(item.kind!=='task') return;
     const priority=$('task-priority').value, due=$('task-due').value, repeat=$('task-repeat').value;
     if (!$('task-due').checkValidity()) return words(document.documentElement.lang==='ur-Latn'?'ur':'en')('invalid');
+    const project=$('task-project')?.value.trim();
+    if(project)item.project=project;
     if(priority!=='normal') item.priority=priority;
     if(due) item.due=due;
     if(repeat!=='once') item.repeat=repeat;
@@ -1624,9 +1818,10 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     const title=row.querySelector('.title');
     if (!title) return;
     title.querySelector('.task-meta')?.remove();
-    if (!task.priority && !task.due && !task.repeat) return;
+    if (!task.priority && !task.due && !task.repeat && !task.project) return;
     const box=el('span','task-meta');
     box.dir='ltr';
+    if (task.project) box.append(el('span','task-project-tag',task.project));
     if (task.priority) box.append(el('span','task-'+task.priority,t(task.priority)));
     if (task.due) {
       const d=new Date(task.due);
@@ -1695,7 +1890,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     reset.textContent=t('clear');
     function apply() {
       const filtering=!!search.value.trim()||filter.value!=='all';
-      root.hidden=!filtering && state.tasks.length<4 && !state.tasks.some(x=>x.priority||x.due||x.repeat);
+      root.hidden=!filtering && state.tasks.length<4 && !state.tasks.some(x=>x.priority||x.due||x.repeat||x.project);
       let shown=0;
       state.tasks.forEach((task,i)=>{
         if (!rows[i]) return;
@@ -1881,6 +2076,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     const deck=$('rt-deck')||el('div','rt-deck');
     if(!deck.id){deck.id='rt-deck';$('daily').after(deck);}
     deck.hidden=$('daily').hidden;
+    globalThis.EdwinInsights?.render(state,save);
     if(deck.hidden){
       if(changed)deck.replaceChildren();
       return;
@@ -2137,6 +2333,1092 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else globalThis.EdwinSmart=api;
 })();
+/* Local availability. All saved boundaries are instants, with real minutes for travel.
+   Calendar import only keeps the occupied interval. No calendar credentials or URLs. */
+(function(){
+  'use strict';
+  const MINUTE=60000, DAY=1440*MINUTE, LIMIT=300, MAX_FILE=1048576;
+  const minDate=Date.UTC(1900,0,1), maxDate=Date.UTC(2201,0,1);
+  function check(condition,reason='invalid'){if(!condition)throw new RangeError(reason);}
+  function own(object,key){
+    const desc=Object.getOwnPropertyDescriptor(object,key);
+    check(desc?.enumerable&&Object.hasOwn(desc,'value'));
+    return desc.value;
+  }
+  function validate(raw){
+    check(Array.isArray(raw)&&raw.length<=LIMIT&&Object.getPrototypeOf(raw)===Array.prototype&&
+      Reflect.ownKeys(raw).length===raw.length+1);
+    const rows=[];
+    for(let i=0;i<raw.length;i++){
+      const row=own(raw,i);
+      check(row&&typeof row==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(row))&&
+        Reflect.ownKeys(row).length===5);
+      const [kind,title,start,end,travel]=['kind','title','start','end','travel'].map(key=>own(row,key));
+      check(kind==='shift'||kind==='calendar');
+      check(typeof title==='string'&&title.length<=80&&!/[\x00-\x1f\x7f]/.test(title));
+      check(Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&start>=minDate&&end<maxDate&&end>start);
+      check(Number.isInteger(travel)&&travel>=0&&travel<=360);
+      if(kind==='shift')check(title.trim()&&end-start<=26*60*MINUTE&&start%MINUTE===0&&end%MINUTE===0);
+      else check(title===''&&travel===0&&start%1000===0&&end%1000===0);
+      rows.push({kind,title,start,end,travel});
+    }
+    return rows;
+  }
+  const span=s=>({start:s.start-s.travel*MINUTE,end:s.end+s.travel*MINUTE,title:s.title||'Busy'});
+  const byTime=(a,b)=>a.start-b.start||a.end-b.end;
+  const key=s=>{const b=span(s);return b.start+'-'+b.end;};
+  function busy(shifts,startMs,endMs){
+    if(!(startMs<endMs))return [];
+    return shifts.map(span).filter(b=>b.start<endMs&&b.end>startMs).sort(byTime);
+  }
+
+  // Construct each week on the local calendar, avoiding one-hour drift across DST.
+  const pad=n=>String(n).padStart(2,'0');
+  const clock=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+  const isoDay=ms=>new Date(ms).toISOString().slice(0,10);
+  function makeShifts({title,date,from,to,travel,weeks=1}){
+    check(typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date));
+    const day=Date.parse(date+'T00:00:00Z');
+    check(day>=minDate&&day<maxDate&&isoDay(day)===date);
+    for(const time of [from,to])check(typeof time==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time));
+    check(from!==to,'equal');
+    check(Number.isInteger(weeks)&&weeks>=1&&weeks<=12);
+    function at(offset,time){
+      const iso=isoDay(day+offset*DAY)+'T'+time;
+      return localTime(Date.parse(iso+':00Z'));
+    }
+    return validate(Array.from({length:weeks},(_,i)=>({
+      kind:'shift',title:title.trim(),start:at(i*7,from),end:at(i*7+Number(to<from),to),travel
+    })));
+  }
+
+  // Convert a calendar's wall clock into an instant. Reject ambiguous and skipped
+  // wall times instead of silently shifting them. Explicit UTC is always exact.
+  function localWall(ms){
+    const d=new Date(ms);
+    return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds());
+  }
+  function localTime(wall,read=localWall){
+    const offsets=new Set([wall-DAY,wall,wall+DAY].map(t=>read(t)-t));
+    const candidates=[...offsets].map(offset=>wall-offset).filter(t=>read(t)===wall);
+    check(candidates.length===1,'timezone');
+    return candidates[0];
+  }
+  function stamp(property,zones){
+    const {value,params}=property;
+    const match=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)(Z)?)?$/.exec(value);
+    check(match);
+    const [,year,month,day,hour='00',minute='00',second='00',utc]=match;
+    const dateOnly=!match[4],tz=params.get('TZID');
+    const iso=year+'-'+month+'-'+day+'T'+hour+':'+minute+':'+second;
+    const wall=Date.parse(iso+'Z');
+    check(wall>=minDate&&wall<maxDate&&new Date(wall).toISOString().slice(0,19)===iso);
+    if(params.has('VALUE'))check(params.get('VALUE')===(dateOnly?'DATE':'DATE-TIME'));
+    check(!params.has('TZID')||(!dateOnly&&!utc&&tz&&tz.length<100),'timezone');
+    let read=localWall;
+    if(tz){
+      if(!zones.has(tz)){
+        check(zones.size<48,'timezone');
+        let format;
+        try{
+          format=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',
+            day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+        }catch{throw new RangeError('timezone');}
+        zones.set(tz,ms=>{
+          const p=Object.fromEntries(format.formatToParts(ms).map(x=>[x.type,x.value]));
+          return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+        });
+      }
+      read=zones.get(tz);
+    }
+    return {ms:utc?wall:localTime(wall,read),wall,dateOnly};
+  }
+  function readCalendar(raw){
+    check(typeof raw==='string'&&raw.length<=MAX_FILE&&!raw.includes('\0'),'file');
+    const lines=raw.replace(/^\uFEFF/,'').replace(/\r?\n[ \t]/g,'').trim().split(/\r?\n/);
+    const stack=[],zones=new Map(),events=[],seen=new Set();
+    const skipped={repeat:0,timezone:0,invalid:0,free:0,duplicate:0};
+    let fields,amount=0;
+    function finish(){
+      if(fields.get('STATUS')?.value==='CANCELLED'||fields.get('TRANSP')?.value==='TRANSPARENT'){
+        skipped.free++;return;
+      }
+      if(['RRULE','RDATE','EXRULE','EXDATE','RECURRENCE-ID'].some(k=>fields.has(k))){skipped.repeat++;return;}
+      try{
+        check(!fields.has('invalid')&&fields.has('DTSTART')&&!fields.has('DURATION'));
+        const start=stamp(fields.get('DTSTART'),zones);
+        let end;
+        if(fields.has('DTEND')){
+          const last=stamp(fields.get('DTEND'),zones);
+          check(start.dateOnly===last.dateOnly);
+          end=last.ms;
+        }else{
+          check(start.dateOnly);
+          end=localTime(start.wall+DAY);
+        }
+        const [row]=validate([{kind:'calendar',title:'',start:start.ms,end,travel:0}]);
+        const tag=key(row);
+        if(seen.has(tag))skipped.duplicate++;
+        else {seen.add(tag);events.push(row);}
+      }catch(e){skipped[e.message==='timezone'?'timezone':'invalid']++;}
+    }
+    for(const line of lines){
+      if(!line)continue;
+      const colon=line.indexOf(':');
+      check(colon>0,'file');
+      const [name,...args]=line.slice(0,colon).split(';');
+      const prop=name.toUpperCase(),value=line.slice(colon+1);
+      const part=stack.at(-1);
+      if(prop==='BEGIN'){
+        check(stack.length<10&&(part?value!=='VCALENDAR':value==='VCALENDAR'),'file');
+        if(value==='VEVENT'){
+          check(part==='VCALENDAR'&&++amount<=2000,'file');
+          fields=new Map();
+        }
+        stack.push(value);
+      }else if(prop==='END'){
+        check(stack.pop()===value,'file');
+        if(value==='VEVENT')finish();
+      }else if(part==='VCALENDAR'&&prop==='METHOD'){
+        check(value.toUpperCase()!=='CANCEL','file');
+      }else if(part==='VEVENT'&&['DTSTART','DTEND','STATUS','TRANSP','DURATION','RRULE','RDATE','EXRULE','EXDATE','RECURRENCE-ID'].includes(prop)){
+        if(fields.has(prop))fields.set('invalid',true);
+        const params=new Map();
+        for(const item of args){
+          const equals=item.indexOf('='),tag=item.slice(0,equals).toUpperCase();
+          if(equals<1||params.has(tag))fields.set('invalid',true);
+          params.set(tag,item.slice(equals+1).replace(/^"([^"]+)"$/,'$1'));
+        }
+        fields.set(prop,{params,value});
+      }else check(part,'file');
+    }
+    check(!stack.length&&amount>0,'file');
+    return {events:events.sort(byTime),skipped};
+  }
+
+  function toCalendar(shifts,now=Date.now()){
+    const data=validate(shifts).filter(s=>s.kind==='shift').sort(byTime);
+    check(data.length);
+    const utc=ms=>new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EDWIN Focus//Availability//EN'];
+    for(const row of data){
+      const block=span(row);
+      lines.push('BEGIN:VEVENT','UID:'+key(row)+'@shifts.edwin.local','DTSTAMP:'+utc(now),
+        'DTSTART:'+utc(block.start),'DTEND:'+utc(block.end),
+        'SUMMARY:'+row.title.replace(/[\\,;]/g,'\\$&').replace(/[\u0085\u2028\u2029]/g,' '),
+        'DESCRIPTION:Travel included ('+row.travel+' min each way)','TRANSP:OPAQUE','END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    const utf8=new TextEncoder();
+    return lines.map(line=>{
+      let n=0,s='';
+      for(const ch of line){
+        const size=utf8.encode(ch).length;
+        if(n+size>75){s+='\r\n ';n=1;}
+        n+=size;s+=ch;
+      }
+      return s;
+    }).join('\r\n')+'\r\n';
+  }
+
+  function mount({getState,save,changed,localDate}){
+    const host=document.getElementById('shiftPlanner');
+    const t=(en,ur)=>getState().lang==='ur'?ur:en;
+    function node(tag,cls='',line=''){
+      const el=document.createElement(tag);
+      if(cls)el.className=cls;
+      if(line)el.textContent=line;
+      return el;
+    }
+    function button(label,cls,action){
+      const el=node('button',cls,label);
+      el.type='button';el.onclick=action;return el;
+    }
+    const rows=()=>getState().agenda?.shifts||[];
+    const panel=node('details','sh-panel'),heading=node('summary'),status=node('p','sh-status');
+    panel.id='shift-details';status.setAttribute('role','status');
+    const content=node('div','sh-content');
+    panel.append(heading,content,status);host.replaceChildren(panel);
+    let shown,source,language,generation=0;
+    const dayLabel=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const when=ms=>dayLabel.format(ms)+' · '+clock(new Date(ms));
+    const range=(start,end)=>when(start)+' – '+(localDate(new Date(start))===localDate(new Date(end))?
+      clock(new Date(end)):when(end));
+    function setStatus(s,error=false){
+      status.classList.toggle('error',error);
+      status.textContent=s;
+    }
+    function update(next,notice){
+      getState().agenda.shifts=validate(next);
+      save();render();changed();setStatus(notice);
+    }
+    function edit(entry){
+      const form=node('form','sh-form');
+      const grid=node('div','sh-grid');
+      function field(id,title,type,value,limits={}){
+        const label=node('label'),input=node('input');
+        input.type=type;input.id='shift-'+id;input.required=true;
+        Object.assign(input,limits);
+        input.value=value;
+        label.append(node('span','',title),input);grid.append(label);
+        return input;
+      }
+      const title=field('title',t('Shift name','Shift ka naam'),'text',entry?.title??t('Work','Kaam'),{maxLength:80,dir:'auto'});
+      const date=field('date',t('First date','Tareekh'),'date',entry?localDate(new Date(entry.start)):localDate(),
+        {min:'1900-01-01',max:'2200-12-30'});
+      const from=field('start',t('Starts','Shuru'),'time',entry?clock(new Date(entry.start)):'09:00');
+      const to=field('end',t('Ends','Khatam'),'time',entry?clock(new Date(entry.end)):'17:00');
+      const travel=field('travel',t('Travel each way (min)','Har taraf ka safar (min)'),'number',entry?.travel??0,{min:0,max:360});
+      const weeks=entry?null:field('weeks',t('Weeks including this one','Is haftay samait haftay'),'number',1,{min:1,max:12});
+      const preview=node('p','sh-preview'),info=node('p','hint',entry?
+        t('Only this shift will change.','Sirf yeh shift badlegi.'):
+        t('Choose 1 for a single shift or 2–12 for weekly shifts. An earlier end time means the following day.',
+        'Ek shift ke liye 1, har haftay ke liye 2 se 12 likhein. Pehle ka waqt dene par shift aglay din khatam hogi.'));
+      const actions=node('div','sh-actions');
+      const apply=node('button','dark',entry?t('Save changes','Tabdeeli rakhein'):t('Save shifts','Shifts rakhein'));
+      apply.id='shift-save';apply.type='submit';
+      actions.append(apply,button(t('Cancel','Rehne dein'),'outline',()=>{form.remove();}));
+      form.append(grid,info,preview,actions);
+      function build(){
+        if(!form.checkValidity())return null;
+        return makeShifts({title:title.value,date:date.value,from:from.value,to:to.value,
+          travel:Number(travel.value),weeks:weeks?Number(weeks.value):1});
+      }
+      function describe(){
+        preview.textContent='';
+        try{
+          const shifts=build();
+          if(!shifts)return;
+          const first=span(shifts[0]);
+          preview.textContent=t('Reserved with travel','Safar samait masroof')+' · '+range(first.start,first.end)+
+            (shifts.length>1?' · '+shifts.length+t(' shifts through ',' shifts, aakhri ')+dayLabel.format(shifts.at(-1).start):'');
+        }catch(e){
+          preview.textContent=e.message==='timezone'?
+            t('The clock changes then. Choose an unambiguous time.','Us waqt ghari badalti hai. Doosra waqt chunein.'):
+            t('Check the name, date and times. Start and end must differ.','Naam, tareekh aur waqt dekhein. Shuru aur khatam ka waqt alag rakhein.');
+        }
+      }
+      form.oninput=describe;
+      form.onsubmit=e=>{
+        e.preventDefault();
+        describe();
+        let additions;
+        try{additions=build();}catch{return;}
+        if(!additions)return;
+        const old=rows().filter(r=>r!==entry);
+        if(old.length+additions.length>LIMIT)return setStatus(t('Remove some entries first. Limit is 300.','Kuch entries hata dein. Hadd 300 hai.'),true);
+        const keys=new Set(old.map(key));
+        if(additions.some(r=>keys.has(key(r))))return setStatus(t('This time is already saved. Check the dates.','Yeh waqt pehle hi save hai. Tareekhein dekhein.'),true);
+        if(additions.some(r=>busy(old,span(r).start,span(r).end).length)&&
+          !confirm(t('Another busy time overlaps. Save anyway?','Yeh kisi aur masroof waqt se milti hai. Phir bhi rakhein?')))return;
+        update([...old,...additions],t('Busy time updated. Preview a new plan to use it.','Waqt save hua. Naya plan dekh lein.'));
+      };
+      describe();return form;
+    }
+
+    function previewFile(result,slot){
+      const {events,skipped}=result;
+      const keys=new Set(rows().map(key)),now=Date.now();
+      let past=0;
+      const picks=[];
+      const list=node('div','sh-picks');
+      for(const row of events){
+        if(row.end<=now){past++;continue;}
+        if(keys.has(key(row))){skipped.duplicate++;continue;}
+        const item=node('label'),input=node('input');
+        input.type='checkbox';input.checked=false;
+        item.append(input,range(row.start,row.end));list.append(item);picks.push({row,input});
+      }
+      const counts=[
+        [skipped.repeat,t('repeating series or exceptions','dohraye gaye events')],
+        [skipped.timezone,t('unresolved time zones or clock changes','ghair wazeh time zones ya ghari ki tabdeeli')],
+        [skipped.invalid,t('invalid dates or unsupported format','ghalat tareekh ya format')],
+        [skipped.free,t('free or cancelled','khaali ya mansookh')],
+        [skipped.duplicate,t('already included','pehle se maujood')],
+        [past,t('past','guzray huay')]
+      ].filter(([n])=>n).map(([n,s])=>n+' '+s);
+      slot.append(node('strong','',t('Local busy times','Masroof waqt')+' · '+picks.length));
+      if(counts.length)slot.append(node('p','hint',t('Skipped ','Chhore gaye ')+counts.join(' · ')));
+      const bar=node('div','sh-actions');
+      const dismiss=button(t('Close','Band karein'),'outline',()=>slot.replaceChildren());
+      if(picks.length){
+        const remaining=LIMIT-rows().length;
+        const selected=()=>picks.filter(x=>x.input.checked);
+        const apply=button('','dark',()=>{
+          const items=selected();
+          if(!items.length||items.length>remaining)return;
+          update([...rows(),...items.map(x=>x.row)],t('Busy times added.','Masroof waqt shamil hua.'));
+        });
+        function recount(){
+          const n=selected().length;
+          apply.textContent=t('Add selected','Shamil karein')+' ('+n+')';
+          apply.disabled=!n||n>remaining;
+        }
+        list.onchange=recount;
+        const toggle=button(t('Select all','Sab chunein'),'mini',()=>{
+          const all=selected().length!==picks.length;
+          for(const {input} of picks)input.checked=all;
+          recount();
+        });
+        slot.append(node('p','hint',t('Only selected times are saved. Free spaces left','Sirf chuna hua waqt save hoga. Baqi jagah')+' · '+remaining),toggle,list);
+        bar.append(apply);recount();
+      }
+      bar.append(dismiss);slot.append(bar);
+    }
+
+    function render(){
+      const state=getState(),items=state.agenda?.shifts;
+      if(state===shown&&items===source&&language===state.lang)return;
+      shown=state;source=items;language=state.lang;
+      generation++;setStatus('');
+      const sorted=[...rows()].sort((a,b)=>byTime(span(a),span(b)));
+      heading.textContent=t('Shift planner & calendar','Shifts aur calendar')+(sorted.length?'  ·  '+sorted.length:'');
+      const info=node('p','hint',t('Reserve shifts, travel and appointments for Replan my day. All times use this device’s clock.',
+        'Shifts, safar aur mulaqat ka waqt rakhein. Naya plan banate hue yeh waqt khaali nahi samjha jayega. Waqt is device ke mutabiq hai.'));
+      const actions=node('div','sh-actions'),stage=node('div','sh-stage');
+      const file=node('input');file.type='file';file.hidden=true;file.accept='.ics,text/calendar';file.id='shift-file';
+      function showEditor(entry){
+        generation++;setStatus('');
+        stage.replaceChildren(edit(entry));stage.querySelector('input').focus();
+      }
+      const add=button(t('+ Add shift','+ Shift jorein'),'dark',()=>showEditor(null));
+      add.id='shift-add';
+      const pick=button(t('Import busy times (.ics)','Masroof waqt lein (.ics)'),'outline',()=>file.click());
+      file.onchange=async()=>{
+        const f=file.files[0];file.value='';if(!f)return;
+        const revision=++generation;
+        setStatus('');stage.replaceChildren();
+        try{
+          check(f.size<=MAX_FILE);
+          const data=await f.text();
+          if(revision!==generation)return;
+          previewFile(readCalendar(data),stage);
+        }catch{
+          if(revision===generation)setStatus(t('Choose a valid .ics file up to 1 MB with 1–2,000 events.',
+            'Durust .ics file chunein. Hadd 1 MB aur 1 se 2,000 events hai.'),true);
+        }
+      };
+      actions.append(add,pick,file);
+      const hasShifts=sorted.some(r=>r.kind==='shift');
+      if(hasShifts)actions.append(button(t('Export shifts (.ics)','Shifts lein (.ics)'),'outline',()=>{
+        const a=node('a');
+        const url=URL.createObjectURL(new Blob([toCalendar(sorted)],{type:'text/calendar;charset=utf-8'}));
+        a.download='EDWIN-shifts.ics';a.href=url;host.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),30000);
+      }));
+      const privacy=node('p','hint sh-privacy',t('Import reads one file on this device. Event names stay out. Recurring calendar events are skipped. No automatic sync.',
+        'Import isi device par hota hai. Event ka naam aur dohraye gaye events shamil nahi hote. Khud se sync nahi hota.')+
+        (hasShifts?t(' Exports include shift names and travel. Import them only once.',' Export mein shift ka naam aur safar bhi hai. Sirf ek dafa import karein.'):''));
+      content.replaceChildren(info,actions,privacy,stage);
+      if(!sorted.length)return;
+      const list=node('div','sh-list');
+      const history=node('details','sh-history'),past=node('div','sh-list');
+      const now=Date.now();
+      for(const row of sorted){
+        const interval=span(row),old=interval.end<=now;
+        const item=node('div','sh-item'),copy=node('div');
+        const title=node('strong','',row.title||t('Calendar · Busy','Calendar · Masroof'));title.dir='auto';
+        const label=range(row.start,row.end);
+        copy.append(title,node('span','',label));
+        if(row.travel)copy.append(node('span','sh-travel',t('With travel','Safar samait')+' · '+range(interval.start,interval.end)));
+        const tools=node('div','sh-tools');
+        if(row.kind==='shift'){
+          const change=button(t('Edit','Badlein'),'mini',()=>showEditor(row));
+          change.setAttribute('aria-label',change.textContent+' '+title.textContent+' '+label);
+          tools.append(change);
+        }
+        const remove=button(t('Remove','Hataein'),'risk',()=>{
+          if(confirm(t('Remove from EDWIN only?','Sirf EDWIN se hataein?')+'\n'+label))
+            update(rows().filter(r=>r!==row),t('Removed from EDWIN.','EDWIN se hata diya.'));
+        });
+        remove.setAttribute('aria-label',remove.textContent+' '+title.textContent+' '+label);
+        tools.append(remove);item.append(copy,tools);(old?past:list).append(item);
+      }
+      if(list.childElementCount)content.append(list);
+      if(past.childElementCount){
+        history.append(node('summary','',t('Past entries','Guzray huay waqt')+' ('+past.childElementCount+')'),past);
+        history.append(button(t('Remove past entries','Guzri entries hataein'),'risk',()=>{
+          if(confirm(t('Remove all past entries from EDWIN?','EDWIN se tamam guzri entries hataein?')))
+            update(rows().filter(r=>span(r).end>now),t('Removed past entries.','Guzri entries hata dein.'));
+        }));
+        content.append(history);
+      }
+    }
+    return {render};
+  }
+  const api={validate,busy,makeShifts,readCalendar,toCalendar,mount};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.EdwinShifts=api;
+})();
+/* Replan a single, bounded day. Queue entries keep their identity.
+   All scheduling uses epoch minutes, including across daylight saving changes. */
+(function(){
+  'use strict';
+  const M=60000, uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+  const need=ok=>{if(!ok)throw new TypeError('Invalid day plan');};
+  function shape(obj,keys){
+    need(obj&&Object.getPrototypeOf(obj)===Object.prototype&&Reflect.ownKeys(obj).length===keys.length&&
+      keys.every(k=>Object.getOwnPropertyDescriptor(obj,k)?.enumerable&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value')));
+  }
+  function validate(raw){
+    shape(raw,['slots','shifts']);
+    need(Array.isArray(raw.slots)&&raw.slots.length<=99&&Reflect.ownKeys(raw.slots).length===raw.slots.length+1);
+    need(Object.getPrototypeOf(raw.slots)===Array.prototype);
+    for(let i=0;i<raw.slots.length;i++){
+      const d=Object.getOwnPropertyDescriptor(raw.slots,i);
+      need(d?.enumerable&&Object.hasOwn(d,'value'));
+    }
+    const used=new Set();
+    let last=0;
+    const slots=raw.slots.map(slot=>{
+      shape(slot,['uid','start','end']);
+      const {uid,start,end}=slot;
+      need(Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&start>=last&&end>start&&
+        start%M===0&&end%M===0&&end<=253402300799999&&end-start<=1440*M);
+      need(uid===null||(typeof uid==='string'&&uuid.test(uid)&&!used.has(uid)));
+      if(uid)used.add(uid);
+      last=end;
+      return {uid,start,end};
+    });
+    const shifts=(globalThis.EdwinShifts||require('./shifts.js')).validate(raw.shifts);
+    return {slots,shifts};
+  }
+  // Clip and merge before filling the free intervals. A real gap (including
+  // a shift) can satisfy the break requirement between focus blocks.
+  function free(start,end,busy){
+    const windows=[];
+    let cursor=start;
+    for(const block of [...busy].sort((a,b)=>a.start-b.start)){
+      const until=Math.min(end,Math.floor(block.start/M)*M);
+      if(until>cursor)windows.push({start:cursor,end:until});
+      cursor=Math.max(cursor,Math.ceil(block.end/M)*M);
+      if(cursor>=end)break;
+    }
+    if(cursor<end)windows.push({start:cursor,end});
+    return windows;
+  }
+  function propose({tasks,day,start,end,gap,busy=[],skip=[],pin=0}){
+    need(Number.isSafeInteger(start)&&start%M===0&&Number.isSafeInteger(end)&&end%M===0&&end>start&&
+      end-start<=1440*M&&Number.isInteger(gap)&&gap>=0&&gap<=60&&Number.isInteger(pin)&&pin>=0);
+    const score=t=>(t.due&&t.due<day?6:t.due===day?3:0)+({high:2,low:0}[t.priority]??1);
+    const candidates=tasks.map((task,i)=>({i,task,n:!i&&pin?pin:task.minutes}))
+      .filter(x=>(x.task.kind==='task'||(!x.i&&pin))&&!skip.includes(x.i))
+      .sort((a,b)=>(pin&&(!a.i||!b.i)?a.i-b.i:0)||score(b.task)-score(a.task)||
+        (a.task.due||'9999').localeCompare(b.task.due||'9999')||a.i-b.i);
+    const slots=[],windows=free(start,end,busy);
+    let last=null,count=0;
+    for(const w of windows){
+      let cursor=w.start;
+      while(candidates.length&&count<50){
+        const from=last===null?cursor:Math.max(cursor,last+gap*M);
+        const j=candidates.findIndex(x=>from+x.n*M<=w.end);
+        if(j===-1||(!count&&pin&&candidates[j].i!==0))break;
+        const x=candidates.splice(j,1)[0];
+        if(last===cursor&&from>cursor)slots.push({i:null,start:cursor,end:from});
+        last=from+x.n*M;
+        slots.push({i:x.i,start:from,end:last});
+        count++;cursor=last;
+      }
+    }
+    return {slots,deferred:candidates.map(x=>x.i),windows};
+  }
+  function moves(slots,tasks,alerts){
+    const result=[];
+    for(const slot of slots){
+      if(slot.i===null)continue;
+      const task=tasks[slot.i];
+      if(!task.uid)continue;
+      const matches=alerts.filter(r=>r.taskUid===task.uid&&!r.seriesId);
+      if(matches.length===1&&matches[0].at!==slot.start)
+        result.push({id:matches[0].id,from:matches[0].at,at:slot.start,title:matches[0].title});
+    }
+    return result;
+  }
+  function use(state,slots,id){
+    const chosen=new Set();
+    const placed=slots.map(({i,start,end})=>{
+      if(i===null)return {uid:null,start,end};
+      need(state.tasks[i]&&!chosen.has(i));
+      chosen.add(i);
+      const task=state.tasks[i];
+      task.uid??=id();
+      return {uid:task.uid,start,end};
+    });
+    need(chosen.size);
+    const head=[...chosen].map(i=>state.tasks[i]);
+    state.tasks=head.concat(state.tasks.filter((_,i)=>!chosen.has(i)));
+    state.agenda.slots=placed;
+  }
+  function newId(){
+    if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
+    const bytes=crypto.getRandomValues(new Uint8Array(16));
+    bytes[6]=bytes[6]&15|64;bytes[8]=bytes[8]&63|128;
+    const hex=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+    return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+  }
+  function mount({getState,save,commit,localDate,freshTimer,screen,edit,icon,download,canWrite,alerts}){
+    const $=id=>document.getElementById(id);
+    const t=(a,b)=>getState().lang==='ur'?b:a;
+    const S=globalThis.EdwinShifts;
+    const init=()=>getState().agenda??={shifts:[],slots:[]};
+    const make=(tag,cls='',str='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=str;return el;};
+    const put=(el,id)=>{el.id='ag-'+id;return el;};
+    const button=(id,cls='outline')=>{const b=put(make('button',cls),id);b.type='button';return b;};
+    const field=(id,type,area)=>{
+      const label=make('label'),caption=make('span'),box=put(make('input'),id);
+      box.type=type;box.required=true;label.append(caption,box);area.append(label);return box;
+    };
+    const hh=ms=>new Date(ms).toTimeString().slice(0,5);
+    const dateTime=ms=>localDate(new Date(ms))+'T'+hh(ms);
+    const stamp=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+hh(ms);
+    const now=()=>Math.ceil(Date.now()/M)*M;
+    const btnNext=$('agendaNext'),host=$('agenda');
+    const box=put(make('details'),'panel'),summary=make('summary'),intro=make('p','hint');
+    const grid=make('div','ag-grid'),from=field('from','datetime-local',grid),to=field('to','datetime-local',grid),gap=field('gap','number',grid);
+    from.min=to.min='2000-01-01T00:00';from.max=to.max='9999-12-29T23:59';gap.min=0;gap.max=60;gap.value=5;
+    const quick=make('div','ag-actions'),startNow=button('now','add');
+    quick.append(startNow);
+    for(const n of [15,30,45,60]){
+      const b=button('plus'+n);b.textContent=n+' min';
+      b.onclick=()=>{from.value=dateTime(now());to.value=dateTime(now()+n*M);invalidate();};quick.append(b);
+    }
+    const pick=make('details','ag-select'),choose=make('summary'),choices=make('div'),form=make('form');
+    const preview=button('preview','dark'),add=button('add','mini'),bar=make('div','ag-actions');
+    const output=put(make('div'),'preview-list'),status=put(make('p','hint'),'status'),apply=button('apply','dark'),undo=button('undo'),exportBtn=button('export'),clear=button('clear','mini');
+    const saved=put(make('div'),'saved'),bottom=make('div','ag-actions');
+    status.setAttribute('role','status');preview.type='submit';apply.hidden=true;
+    bar.append(preview,add);pick.append(choose,choices);form.append(grid,quick,pick,bar);
+    bottom.append(apply,undo,exportBtn,clear);
+    box.append(summary,intro,form,output,status,bottom,saved);host.append(box);
+    let draft=null,previous=null,pending=false,priorLang,priorChoices='',current,stamp0='',lastShift='';
+    const fingerprint=()=>{const s=getState();return JSON.stringify([s.tasks,s.timer,s.agenda]);};
+    const announce=msg=>{status.textContent=msg;};
+    function invalidate(){
+      draft=null;apply.hidden=true;output.replaceChildren();announce('');
+    }
+    function reset(){
+      init();previous=null;priorChoices='';lastShift='';stamp0='';current=null;
+      from.value=dateTime(now());to.value=dateTime(now()+60*M);gap.value=5;
+      box.open=pick.open=false;invalidate();
+    }
+    reset();
+    const shifts=S.mount({getState,save,localDate,changed:()=>{
+      previous=null;invalidate();render();
+    }});
+    const message=t=>{announce(t);status.scrollIntoView({block:'nearest'});};
+    const timerPinned=s=>!!(s.tasks.length&&(s.timer.end||s.timer.left!==s.timer.duration));
+    const tasks=()=>getState().tasks;
+    const title=(i)=>i===null?t('Break','Waqfa'):tasks()[i].title;
+    function options(){
+      const pinned=timerPinned(getState());
+      const key=JSON.stringify([getState().lang,tasks(),pinned]);
+      if(key===priorChoices)return;
+      priorChoices=key;
+      choices.replaceChildren();
+      tasks().forEach((item,i)=>{
+        if(item.kind!=='task'&&!(i===0&&pinned))return;
+        const line=make('label','ag-check'),check=make('input');
+        check.type='checkbox';check.checked=true;check.value=i;check.disabled=(!i&&pinned);
+        const name=make('span','',item.title+' · '+item.minutes+' min');name.dir='auto';
+        line.append(check,name);choices.append(line);
+      });
+      pick.hidden=!choices.children.length;
+      choose.textContent=t('Choose tasks','Kaam chunein')+' ('+choices.children.length+')';
+      preview.disabled=pick.hidden;
+    }
+    function live(){
+      const map=new Map(tasks().map((q,i)=>[q.uid,i]));
+      const slots=init().slots.flatMap(s=>s.uid===null?[{...s,i:null}]:map.has(s.uid)?[{...s,i:map.get(s.uid)}]:[]);
+      return slots.filter((s,i)=>s.i!==null||(slots[i-1]?.end===s.start&&slots[i+1]?.start===s.end));
+    }
+    function next(){
+      const item=live().find(s=>s.end>Date.now()&&s.i!==null);
+      btnNext.hidden=!item;
+      if(item){
+        const name=make('span','',title(item.i));name.dir='auto';
+        btnNext.replaceChildren(icon('plan'),make('b','',stamp(item.start)),name,icon('right'));
+      }
+    }
+    btnNext.onclick=()=>{screen(1);box.open=true;saved.scrollIntoView({block:'center'});};
+    function line(parent,row,label,cls=''){
+      const block=make('div','ag-row '+cls);
+      block.append(make('b','',hh(row.start)+' – '+hh(row.end)+(localDate(new Date(row.start))!==localDate(new Date(row.end))?' +1':'')),
+        make('span','',label),make('small','',Math.round((row.end-row.start)/M)+' min'));
+      parent.append(block);
+    }
+    function showSaved(){
+      const slots=live();
+      saved.replaceChildren();exportBtn.hidden=!slots.length;clear.hidden=!init().slots.length;
+      if(!slots.length)return;
+      saved.append(make('h3','',t('Saved schedule','Mehfooz auqaat')+' · '+stamp(slots[0].start)));
+      const busy=S.busy(init().shifts,slots[0].start,slots.at(-1).end);
+      if(slots.some(s=>busy.some(w=>w.start<s.end&&w.end>s.start)))saved.append(make('p','error',t('A busy period now overlaps this plan. Preview again.','Naya masroof waqt plan mein aa gaya hai. Dobara dekhein.')));
+      for(const row of slots)line(saved,row,title(row.i),row.i===null?'ag-rest':'');
+      saved.append(make('p','hint',t('Start each timer yourself. Breaks here are time reserved between tasks.','Har timer khud shuru karein. Darmiyan mein waqfa rakha gaya hai.')));
+    }
+    function render(){
+      const s=getState();init();
+      if(current!==s){reset();current=s;}
+      if(priorLang!==s.lang||stamp0!==fingerprint())invalidate();
+      stamp0=fingerprint();
+      if(previous&&previous.after!==stamp0)previous=null;
+      undo.hidden=!previous;
+      summary.textContent=t('Replan my day','Din ka plan badlein');
+      intro.textContent=t('Fit existing tasks around your shifts and calendar. Urgent work goes first. Anything that won’t fit stays in your queue.',
+        'Shift aur calendar ke darmiyan zaroori kaam pehle rakhein. Jo waqt mein na aa sake woh fehrist mein rahega.');
+      from.previousSibling.textContent=t('Start','Shuru');to.previousSibling.textContent=t('Finish by','Kab tak');gap.previousSibling.textContent=t('Break (min)','Waqfa (minute)');
+      startNow.textContent=t('Start now','Ab se');preview.textContent=t('Preview changes','Tabdeeliyan dekhein');add.textContent=t('+ Add task','+ Kaam jorein');
+      apply.textContent=t('Apply plan','Plan lagayein');undo.textContent=t('Undo replan','Pehla plan wapas');clear.textContent=t('Clear schedule','Auqaat hatayein');
+      exportBtn.textContent=t('Save calendar (.ics)','Calendar save karein (.ics)');
+      options();showSaved();next();
+      const ss=JSON.stringify(init().shifts);
+      if(priorLang!==s.lang||lastShift!==ss){lastShift=ss;shifts.render();}
+      priorLang=s.lang;
+    }
+    startNow.onclick=()=>{from.value=dateTime(now());if(+new Date(to.value)<=now())to.value=dateTime(now()+60*M);invalidate();};
+    add.onclick=()=>edit();
+    form.oninput=invalidate;
+    box.ontoggle=()=>{if(box.open){options();if(+new Date(from.value)<now()-M)startNow.click();}};
+    function checkSlot(id){
+      const epoch=+new Date(id.value);
+      need(Number.isSafeInteger(epoch)&&id.value===dateTime(epoch));return epoch;
+    }
+    function previewPlan(){
+      invalidate();if(pending)return;
+      const state=getState(),start=checkSlot(from),end=checkSlot(to);
+      const pause=Number(gap.value);
+      if(start<now()-M||end<=start||end-start>1440*M)throw Error();
+      const pin=timerPinned(state);
+      if(pin&&(state.timer.end||!state.timer.left))return message(t('Pause the running timer or finish the elapsed task first.','Pehle timer rokein ya waqt poora hone par kaam mukammal karein.'));
+      const busy=S.busy(state.agenda.shifts,start,end);
+      const skip=Array.from(choices.querySelectorAll('input:not(:checked)'),b=>Number(b.value));
+      const {slots,deferred,windows}=propose({tasks:tasks(),day:localDate(new Date(start)),start,end,gap:pause,busy,skip,pin:pin?Math.ceil(state.timer.left/M):0});
+      const available=windows.reduce((n,w)=>n+(w.end-w.start)/M,0);
+      output.append(make('h3','',stamp(start)+' · '+available+t(' min free',' minute khaali')));
+      if(pin)output.append(make('p','hint',t('Your paused timer stays first, with its remaining time.','Ruka hua timer apne baaqi waqt ke saath pehle rahega.')));
+      const merged=busy.map(r=>({...r,start:Math.max(start,r.start),end:Math.min(end,r.end),busy:true})).concat(slots).sort((a,b)=>a.start-b.start);
+      for(const row of merged){
+        line(output,row,row.busy?(row.title==='Busy'?t('Calendar busy','Calendar mein masroof'):t('Busy · ','Masroof · ')+row.title):title(row.i),row.busy?'ag-busy':row.i===null?'ag-rest':'');
+      }
+      const left=deferred.concat(skip);
+      if(left.length)output.append(make('p','hint',t('Still in queue · ','Fehrist mein baaqi · ')+left.slice(0,5).map(title).join(', ')+(left.length>5?' +'+(left.length-5):'')));
+      if(!slots.length)return message(t('No task fits. Try a longer window or add a shorter task.','Koi kaam nahi aa raha. Waqt barhayein ya chhota kaam jorein.'));
+      const links=moves(slots,tasks(),alerts?.snapshot?.()||[]);
+      const checks=[];
+      if(alerts){
+        output.append(make('p','hint',t('Only selected, single alerts linked to these tasks will move. All other alerts and calendar events keep their original times.',
+          'Sirf chuni hui, kaam se judi aik martaba ki yaad dehani badlegi. Baqi alerts aur calendar ke auqaat wahi rahenge.')));
+        for(const m of links){
+          const check=make('input'),label=make('label','ag-check');
+          check.type='checkbox';check.disabled=m.at<Date.now()+M||m.at>Date.now()+30*1440*M;
+          label.append(check,make('span','',m.title+' · '+stamp(m.from)+' → '+stamp(m.at)+(check.disabled?t(' (outside alert window)',' (alert ki muddat se bahar)'):'')));
+          checks.push(check);output.append(label);
+        }
+      }
+      output.append(make('p','hint',t('This replaces the saved schedule and moves these tasks to the front. Other tasks keep their order.','Naye auqaat save honge aur ye kaam pehle aa jayenge. Baqi kaam apni tarteeb mein rahenge.')));
+      draft={slots,checks,links,before:fingerprint()};apply.hidden=false;
+      output.scrollIntoView({block:'nearest'});
+    }
+    form.onsubmit=e=>{e.preventDefault();try{previewPlan();}catch{message(t('Choose a start from now and finish within 24 hours. Check the local times.','Ab se agle 24 ghanton ka sahi waqt chunein.'));}};
+
+    function setPending(value){
+      pending=value;
+      for(const field of [apply,undo,clear,preview])field.disabled=value;
+      if(!value)preview.disabled=pick.hidden;
+    }
+    const changedMsg=()=>t('Your tasks or time changed. Preview again.','Kaam ya waqt badal gaya. Dobara dekhein.');
+    const failedMove=()=>t('Alert changes unconfirmed. Check Reminders before relying on them.','Alerts badalne ki tasdeeq nahi hui. Yaad dehani zaroor check karein.');
+    const reverse=batch=>batch.map(({id,from,at})=>({id,from:at,at:from}));
+    const savedMsg=()=>t('Plan saved. Your timers start manually.','Plan save ho gaya. Timer khud shuru karein.');
+    apply.onclick=async()=>{
+      if(!draft||pending)return;
+      if(draft.before!==fingerprint()||draft.slots[0].start<now()-M){
+        invalidate();return message(changedMsg());
+      }
+      const state=getState(),{slots,links,checks}=draft;
+      const batch=links.filter((_,i)=>checks[i].checked).map(({id,from,at})=>({id,from,at}));
+      if(!canWrite())return message(t('Saving is blocked. Back up this tab first.','Pehle is tab ka backup lein. Save nahi ho raha.'));
+      // Keep undo in memory, scoped to this task order and clock.
+      const copy=JSON.parse(JSON.stringify({tasks:tasks(),slots:state.agenda.slots,timer:state.timer}));
+      const old=state.tasks[0];
+      use(state,slots,newId);
+      if(old!==state.tasks[0])freshTimer();
+      const checkpoint=previous={copy,after:fingerprint(),batch:[]};
+      invalidate();commit();
+      if(!canWrite())return message(t('Plan changed in this tab only. Back up before leaving.','Sirf is tab mein plan badla hai. Backup lein.'));
+      if(!batch.length)return message(savedMsg());
+      setPending(true);announce(t('Updating selected alerts…','Alerts badal rahe hain…'));
+      try{
+        await alerts.move(batch);
+        checkpoint.batch=batch;
+        if(current===state)message(t('Plan and selected alerts updated.','Plan aur chune huay alerts badal gaye.'));
+      }catch{if(current===state)message(savedMsg()+' '+failedMove());}
+      finally{setPending(false);}
+    };
+    undo.onclick=async()=>{
+      if(pending||!previous)return;
+      if(previous.after!==fingerprint()||!canWrite())return message(changedMsg());
+      const state=getState(),{copy,batch}=previous;
+      previous=null;
+      state.tasks=copy.tasks;state.agenda.slots=copy.slots;state.timer=copy.timer;
+      invalidate();commit();
+      const restored=t('Previous schedule restored.','Pehla plan wapas aa gaya.');
+      if(!batch.length)return message(restored);
+      setPending(true);
+      try{
+        await alerts.move(reverse(batch));
+        if(current===state)message(restored);
+      }catch{if(current===state)message(restored+' '+failedMove());}
+      finally{setPending(false);}
+    };
+    clear.onclick=()=>{
+      if(!confirm(t('Remove the saved schedule? Tasks and reminders will stay.','Auqaat hatayein? Kaam aur yaad dehaniyan rahengi.')))return;
+      previous=null;init().slots=[];save();render();
+    };
+    exportBtn.onclick=()=>{
+      const rows=live();
+      if(!rows.length)return;
+      const first=new Date(rows[0].start).toISOString().slice(0,10);
+      const n=ms=>(ms-Date.parse(first))/M;
+      const events=rows.map(r=>({name:title(r.i).replace(/[\r\n]/g,' '),from:n(r.start),to:n(r.end)}));
+      try{
+        const data=globalThis.EdwinPlan.toIcs(events,first).replace(/^(DTSTART|DTEND):(\d{8}T\d{6})\r$/gm,'$1:$2Z\r');
+        download('EDWIN-plan-'+first+'.ics','text/calendar;charset=utf-8',data);
+      }catch{message(t('Check the task names and time range.','Kaam ke naam aur auqaat check karein.'));}
+    };
+    return {render,reset,next};
+  }
+  const api={validate,free,propose,moves,use,mount};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.EdwinAgenda=api;
+})();
+/* Private planning feedback. Times come from the same clock as Daily.
+   Summary values are derived, never imported from a backup. */
+(function(){
+  'use strict';
+  const daily=()=>globalThis.EdwinDaily||require('./daily.js');
+  const reasons={
+    phone:['Phone','Phone','Put your phone out of reach for one session.','Ek daur ke liye phone apni pohanch se door rakhein.'],
+    people:['Interruption','Kisi ne bulaya','Reserve ten quiet minutes and let others know when you’ll return.','Das minute alag rakhein aur bata dein ke kab wapas aayenge.'],
+    noise:['Noise','Shor','Try a quieter time or place for your next session.','Agla kaam kisi pur-sukoon waqt ya jagah par karein.'],
+    tired:['Low energy','Thakan','Take a break, then try a short session.','Waqfa lein aur phir chhote daur se shuru karein.'],
+    mind:['Wandering thoughts','Khayalat','Write the thought in Ideas before returning to work.','Khayaal ko Ideas mein likh kar kaam par lautein.'],
+    other:['Other','Kuch aur','Pick one small step before starting the timer.','Timer se pehle ek chhota qadam chunein.']
+  };
+  const maxJournal=200;
+  function validate(input){
+    function check(ok){if(!ok)throw new TypeError('Invalid insights');}
+    function field(o,k){
+      const desc=Object.getOwnPropertyDescriptor(o,k);
+      check(desc?.enumerable&&Object.hasOwn(desc,'value'));
+      return desc.value;
+    }
+    function object(o,size){
+      check(o&&typeof o==='object'&&!Array.isArray(o)&&[null,Object.prototype].includes(Object.getPrototypeOf(o))&&Reflect.ownKeys(o).length===size);
+    }
+    object(input,1);
+    const raw=field(input,'journal');
+    check(Array.isArray(raw)&&Object.getPrototypeOf(raw)===Array.prototype&&raw.length<=maxJournal&&Reflect.ownKeys(raw).length===raw.length+1);
+    const journal=[];
+    for(let i=0;i<raw.length;i++){
+      const row=field(raw,i);object(row,3);
+      const at=field(row,'at'),reason=field(row,'reason'),note=field(row,'note');
+      check(Number.isSafeInteger(at)&&at>=0&&at<=253402214399999);
+      check(typeof reason==='string'&&Object.hasOwn(reasons,reason));
+      check(typeof note==='string'&&note.length<=180);
+      journal.push({at,reason,note});
+    }
+    return {journal};
+  }
+  function log(state,reason,note='',at=Date.now()){
+    const journal=[...(state.insights?.journal||[]),{at,reason,note}].slice(-maxJournal);
+    state.insights=validate({journal});
+  }
+  const key=name=>(name||'').trim().toLowerCase();
+  // Use the last 9 completed, timed tasks in the same project. An untimed
+  // completion is unknown, not zero. Median limits the impact of an outlier.
+  function typical(entries){
+    const sample=entries.filter(task=>task.focusedSec).slice(-9).map(task=>task.focusedSec).sort((a,b)=>a-b);
+    if(!sample.length)return null;
+    const i=Math.floor(sample.length/2);
+    const seconds=sample.length%2?sample[i]:(sample[i-1]+sample[i])/2;
+    return {minutes:Math.max(1,Math.min(1440,Math.ceil(seconds/60))),samples:sample.length};
+  }
+  function projects(state){
+    const byName=new Map();
+    function add(item,done){
+      if(item.kind!=='task')return;
+      const id=key(item.project);
+      const row=byName.get(id)||{name:item.project||'',pending:[],done:[],planned:0,tracked:0};
+      row[done?'done':'pending'].push(item);
+      row.planned+=item.minutes;
+      row.tracked+=item.focusedSec||0;
+      byName.set(id,row);
+    }
+    state.tasks.forEach(t=>add(t,false));
+    state.done.forEach(t=>add(t,true));
+    return [...byName.values()].sort((a,b)=>Number(!a.name)-Number(!b.name)||b.tracked-a.tracked);
+  }
+  function suggest(state,name,title){
+    const project=key(name),target=key(title);
+    const pool=state.done.filter(task=>task.kind==='task'&&key(task.project)===project);
+    const same=target&&typical(pool.filter(task=>key(task.title)===target));
+    if(same)return {...same,same:true};
+    return project?typical(pool):null;
+  }
+  function review(state,now=new Date()){
+    const data=daily().summary(state,now),prev=daily().summary(state,now,1);
+    const exact=r=>r.minutes*60+(r.partialSec||0)%60;
+    const [start,end]=[data.week[0].date,data.week[6].date];
+    const active=data.week.filter(row=>exact(row)>0).length;
+    const met=data.week.filter(row=>exact(row)>=data.goal*60).length;
+    const best=data.week.reduce((a,b)=>exact(a)>exact(b)?a:b);
+    const count=new Map();
+    const first=+new Date(start+'T00:00:00');
+    let interruptions=0;
+    for(const entry of state.insights?.journal||[]){
+      if(entry.at<first||entry.at>+now)continue;
+      interruptions++;
+      count.set(entry.reason,(count.get(entry.reason)||0)+1);
+    }
+    const [reason,frequency]=[...count].sort((a,b)=>b[1]-a[1])[0]||[];
+    const done=state.done.filter(task=>task.finishedOn>=start&&task.finishedOn<=end&&task.kind==='task').length;
+    return {start,end,done,active,met,seconds:exact(data),previous:exact(prev),goal:data.goal,best:exact(best)?best.date:null,interruptions,reason,frequency};
+  }
+  function milestones(state){
+    const days=state.daily?.days||[];
+    const seconds=days.reduce((x,row)=>x+row.minutes*60+(row.partialSec||0),0);
+    const sessions=days.reduce((n,row)=>n+row.sessions,0);
+    let streak=0,previous=0,best=0;
+    for(const row of days){
+      if(!row.sessions)continue;
+      const at=Date.parse(row.date);
+      streak=at-previous===86400000?streak+1:1;
+      previous=at;best=Math.max(streak,best);
+    }
+    return [
+      {name:['First session','Pehla daur'],value:sessions,goal:1,unit:['session','daur']},
+      {name:['One hour','Ek ghanta'],value:Math.floor(seconds/60),goal:60,unit:['min','min']},
+      {name:['Three in a row','Lagataar teen din'],value:best,goal:3,unit:['days','din']},
+      {name:['Deep practice','Musalsal mashq'],value:sessions,goal:25,unit:['sessions','daur']}
+    ];
+  }
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls='',copy='')=>{
+    const e=document.createElement(tag);e.className=cls;e.textContent=copy;return e;
+  };
+  const btn=(copy,cls,fn,id)=>{
+    const b=el('button',cls,copy);b.type='button';b.onclick=fn;if(id)b.id=id;return b;
+  };
+  const time=seconds=>[seconds>=60?Math.floor(seconds/60)+' min':'',seconds%60?(seconds%60)+' sec':''].filter(Boolean).join(' ')||'0 min';
+  const short=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const localized=state=>(en,ur)=>state.lang==='ur'?ur:en;
+  function projectField(root,task,state){
+    if(!state)return;
+    const t=localized(state),line=el('div','ix-field'),label=el('label'),input=el('input');
+    const list=el('datalist'),suggestion=btn('','mini',null,'ix-use-time');
+    input.type='text';input.id='task-project';input.dir='auto';input.maxLength=40;
+    input.autocomplete='off';input.value=task?.project||'';
+    input.placeholder=t('e.g. Study, writing, work','Maslan parhai, likhai, naukri');
+    list.id='ix-names';input.setAttribute('list',list.id);
+    for(const {name} of projects(state))if(name)list.append(new Option(name,name));
+    label.append(el('span','',t('Project (optional)','Project (marzi se)')),input);
+    line.append(label,list,suggestion);root.append(line);
+    function update(){
+      const result=suggest(state,input.value,$('title').value);
+      suggestion.hidden=!result;
+      if(!result)return;
+      const source=result.same?t('Same task','Yahi kaam'):t('This project','Yeh project');
+      suggestion.textContent=source+' · '+result.samples+t(' timed',' ka waqt')+' · '+t('Use ','Waqt rakhein ')+result.minutes+' min';
+      suggestion.onclick=()=>{
+        $('minutes').value=result.minutes;
+        $('minutes').dispatchEvent(new Event('input',{bubbles:true}));
+        $('minutes').focus();
+      };
+    }
+    input.oninput=update;
+    $('title').addEventListener('input',update);
+    $('editor').addEventListener('close',()=>$('title').removeEventListener('input',update),{once:true});
+    update();
+  }
+  let previous,tab='week';
+  function render(state,save){
+    const t=localized(state),changed=previous!==state;
+    if(changed){
+      previous=state;tab='week';$('ix-log')?.remove();
+    }
+    const index=state.lang==='ur'?1:0;
+    const focusQuick=$('ix-quick')||btn('','',null,'ix-quick');
+    if(!focusQuick.isConnected)$('activeTools').append(focusQuick);
+    focusQuick.textContent=t('Distracted?','Dhyaan bata?');
+    focusQuick.setAttribute('aria-label',t('Log a distraction','Dhyaan batne ki wajah likhein'));
+    focusQuick.hidden=state.tasks[0]?.kind!=='task';
+    focusQuick.onclick=showJournal;
+    const root=$('ix-deck')||el('section','rt-card');
+    if(!root.id){root.id='ix-deck';$('rt-deck').before(root);}
+    root.hidden=$('daily').hidden;
+    if(root.hidden){
+      if(changed)root.replaceChildren();
+      return;
+    }
+    const active=root.contains(document.activeElement)?document.activeElement.id:'';
+    const group=el('div','ix-options'),body=el('div','ix-content');
+    body.id='ix-content';group.setAttribute('role','group');group.setAttribute('aria-label',t('Progress tools','Taraqqi ka jaiza'));
+    const panes=[
+      ['week',t('Weekly review','Haftay ka jaiza'),weekly],
+      ['projects',t('Projects','Projects'),tracking],
+      ['rewards',t('Rewards','Inaamaat'),rewards],
+      ['journal',t('Distractions','Tawajjoh'),journal]
+    ];
+    function select(id,focus){
+      tab=id;
+      panes.forEach(([key],i)=>group.children[i].setAttribute('aria-pressed',String(key===tab)));
+      body.replaceChildren();
+      panes.find(([key])=>key===tab)[2]();
+      if(focus)$('ix-'+id).focus({preventScroll:true});
+    }
+    for(const [key,name] of panes){
+      const b=btn(name,'',()=>select(key,true),'ix-'+key);b.setAttribute('aria-controls',body.id);group.append(b);
+    }
+    function heading(title,secondary){
+      const row=el('div','row');row.append(el('h2','',title));
+      if(secondary)row.append(secondary);
+      body.append(row);
+    }
+    function metrics(items){
+      const grid=el('div','ix-grid');
+      for(const [title,value] of items){
+        const box=el('div');box.append(el('span','',title),el('strong','',value));grid.append(box);
+      }
+      body.append(grid);
+    }
+    function newTask(project='',title='',minutes){
+      $('add').click();
+      if(!$('editor').open)return;
+      $('title').value=title;
+      $('task-project').value=project;
+      $('task-project').dispatchEvent(new Event('input'));
+      if(minutes)$('minutes').value=minutes;
+      $('title').focus();
+    }
+    function weekly(){
+      const data=review(state),diff=data.seconds-data.previous;
+      heading(t('Weekly review','Haftay ka jaiza'),el('span','rt-meta',short(data.start)+' – '+short(data.end)));
+      metrics([[t('Focus','Focus'),time(data.seconds)],[t('Active days','Kaam ke din'),data.active+' / 7'],
+        [t('Tasks done','Kaam poore'),String(data.done)],[t('Distractions','Tawajjoh bati'),String(data.interruptions)]]);
+      const change=(diff>0?'+':diff<0?'−':'')+time(Math.abs(diff));
+      body.append(el('p','rt-meta',change+t(' vs previous 7 days',' pichhle 7 din ke muqable mein')+
+        (data.best?' · '+t('Best day ','Behtareen din ')+short(data.best):'')+
+        ' · '+data.met+t(' days at your current goal',' din maujooda hadaf poora hua')));
+      const advice=el('div','ix-advice');
+      let tip=data.reason?reasons[data.reason][index+2]:!data.active?t('Try a five-minute start. Pick a task small enough to finish in one sitting.','Paanch minute se shuru karein. Aisa kaam chunein jo ek baar mein ho jaaye.'):
+        t('Reserve a quiet block at the start of your next workday.','Agla din kisi pur-sukoon kaam se shuru karein.');
+      if(data.reason)tip=reasons[data.reason][index]+' × '+data.frequency+' · '+tip;
+      const minutes=data.reason==='tired'||!data.active?5:Math.max(5,Math.min(data.goal,25,Math.round(data.seconds/60/data.active)));
+      advice.append(el('strong','',t('Try next','Agla qadam')),el('p','',tip),
+        btn(t('+ Plan ','+ Waqt rakhein ')+minutes+' min','mini',()=>newTask('','',minutes),'ix-plan'));
+      body.append(advice);
+    }
+    function tracking(){
+      heading(t('Project tracking','Project ka jaiza'),btn(t('+ Add task','+ Kaam jorein'),'mini',()=>newTask(),'ix-add'));
+      const groups=projects(state);
+      body.append(el('p','rt-meta',t('Set Project on any task. Times include full timers and early finishes. Clearing completed tasks removes their project records.','Kaam mein project ka naam likhein. Poore timer aur jaldi khatam hue kaam ka waqt gina jaata hai. Poore kaam hataane se un ka project record bhi hat jaayega.')));
+      for(const project of groups){
+        const section=el('details','ix-project'),title=el('summary'),name=el('b','',project.name||t('No project','Bina project'));
+        name.dir='auto';
+        const all=project.done.length+project.pending.length;
+        title.append(name,el('span','',project.done.length+' / '+all+t(' done',' poore')));
+        const info=el('p','ix-time',project.planned+t(' min planned',' min ka plan')+' · '+time(project.tracked)+t(' tracked',' darj'));
+        section.append(title,info);
+        const estimate=typical(project.done);
+        if(estimate&&project.name){
+          section.append(el('p','rt-meta',t('Typical time ','Aam waqt ')+estimate.minutes+' min · '+t('Median of last ','Pichhle ')+estimate.samples+
+            t(' timed completions, rounded up to a minute.',' kaam ka darmiyani waqt, agle minute tak.')));
+        }
+        const list=el('div','ix-list');
+        for(const [tasks,done] of [[project.pending,false],[project.done.slice().reverse(),true]]){
+          for(const task of tasks){
+            const row=el('div','ix-task');
+            const title=el('span','',(done?'✓ ':'')+task.title);
+            title.dir='auto';
+            const value=task.focusedSec?time(task.focusedSec):'—';
+            row.append(title,el('small','',task.minutes+' min → '+value));list.append(row);
+          }
+        }
+        section.append(list,btn(t('+ Add task here','+ Yahan kaam jorein'),'mini',()=>newTask(project.name)));
+        if(groups.length===1)section.open=true;
+        body.append(section);
+      }
+    }
+    function rewards(){
+      const list=milestones(state);
+      const count=list.filter(item=>item.value>=item.goal).length;
+      heading(t('Focus rewards','Focus ke inaamaat'),el('strong','ix-count',count+' / '+list.length));
+      const grid=el('div','ix-badges');
+      list.forEach(item=>{
+        const earned=item.value>=item.goal;
+        const badge=el('div',earned?'earned':'');
+        const medallion=el('span','ix-medal',earned?'★':'☆');
+        medallion.setAttribute('aria-hidden','true');
+        badge.append(medallion,el('strong','',item.name[index]),
+          el('span','',earned?t('Earned','Mil gaya'):item.value+' / '+item.goal+' '+item.unit[index]));
+        grid.append(badge);
+      });
+      body.append(grid,el('p','rt-meta',t('Based on the last 366 active days. Finish a timer to earn a session. Early finishes count towards the hour.','Pichhle 366 kaam ke din ka record. Sirf poora timer ek daur hai. Jaldi khatam kiya kaam bhi ghante mein gina jaata hai.')));
+    }
+    function showJournal(){
+      if($('ix-log')?.open)return;
+      const box=el('dialog'),form=el('form'),top=el('div','row'),heading=el('h2','',t('What distracted you?','Dhyaan kyun bata?'));
+      heading.id='ix-question';box.id='ix-log';box.setAttribute('aria-labelledby',heading.id);
+      const close=btn('×','icon',()=>box.close());close.setAttribute('aria-label',t('Close','Band karein'));
+      top.append(heading,close);
+      const field=el('label'),select=el('select');select.id='ix-reason';select.required=true;
+      for(const [code,words] of Object.entries(reasons))select.append(new Option(words[index],code));
+      field.append(el('span','',t('Reason','Wajah')),select);
+      const label=el('label'),note=el('input');note.type='text';note.maxLength=180;note.id='ix-note';note.dir='auto';
+      label.append(el('span','',t('Note (optional)','Tafseel (marzi se)')),note);
+      const submit=el('button','dark wide',t('Log distraction','Wajah likhein'));submit.id='ix-save';submit.type='submit';
+      form.append(top,field,label,submit,el('p','rt-meta',t('Keeps the last 200 entries in your workspace, including backups. Your timer keeps its current state.','Aakhri 200 wajahain workspace aur backup mein rehti hain. Timer apni haalat mein rehta hai.')));
+      form.onsubmit=e=>{
+        e.preventDefault();
+        log(state,select.value,note.value.trim());save();box.close();
+        if(!$('daily').hidden){
+          render(state,save);$('ix-start-log')?.focus({preventScroll:true});
+        }else{
+          focusQuick.textContent=t('Logged ✓','Darj hua ✓');
+          setTimeout(()=>{if(previous===state)focusQuick.textContent=t('Distracted?','Dhyaan bata?');},2000);
+        }
+      };
+      box.append(form);document.body.append(box);box.onclose=()=>box.remove();box.showModal();
+    }
+    function journal(){
+      heading(t('Distraction journal','Tawajjoh ka record'),btn(t('+ Log distraction','+ Wajah likhein'),'add',showJournal,'ix-start-log'));
+      const rows=state.insights?.journal||[];
+      body.append(el('p','rt-meta',t('Log an interruption here or under your focus timer. Your weekly review will suggest a change.','Yahan ya timer ke neeche wajah likhein. Haftay ke jaizay mein mashwara milega.')));
+      const list=el('div','ix-list');
+      rows.slice().reverse().forEach((entry,i)=>{
+        const title=reasons[entry.reason][index],when=new Date(entry.at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        const line=el('div','ix-logline'),value=el('div');
+        value.append(el('strong','',title),el('span','rt-meta',' · '+when));
+        if(entry.note){const note=el('p','',entry.note);note.dir='auto';value.append(note);}
+        const remove=btn(t('Delete','Hataayein'),'risk',()=>{
+          if(!confirm(t('Delete this entry?','Yeh wajah hata dein?')))return;
+          rows.splice(rows.indexOf(entry),1);save();select('journal',false);
+          ($('ix-delete-'+Math.min(i,rows.length-1))||$('ix-start-log')).focus({preventScroll:true});
+        },'ix-delete-'+i);
+        remove.setAttribute('aria-label',remove.textContent+' · '+title+' · '+when);
+        line.append(value,remove);list.append(line);
+      });
+      body.append(list);
+    }
+    root.replaceChildren(group,body);
+    select(tab,false);
+    if(active)$(active)?.focus({preventScroll:true});
+  }
+  const api=Object.freeze({validate,log,projects,typical,suggest,review,milestones,render,projectField});
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.EdwinInsights=api;
+})();
 </script>
 <script>
 // Standalone planner for the browser and the Node test suite.
@@ -2311,7 +3593,7 @@ globalThis.EdwinWords = {
   emptyIdeas:['Keep a thought here without interrupting your timer.','Timer chalta rahega. Jo zehan mein aaye yahan likh lein.'],
   noteHint:['What will help you pick this up again?','Agli baar kahan se shuru karein ge?'],auto:['Saved as you type','Saath saath save hota hai'],
   block:['Plan a session','Waqt taqseem karein'],
-  blockInfo:['Share your time evenly across tasks, with a break between each one.','Kaamon mein waqt barabar baantein aur darmiyan mein waqfa rakhein.'],
+  blockInfo:['Fit your queue around shifts and appointments, or build a new session.','Shift aur mulaqaton ke mutabiq kaam rakhein ya naya plan banayein.'],
   date:['Date','Tareekh'],time:['Start time','Shuru ka waqt'],total:['Total minutes','Kul minute'],gap:['Break in minutes','Waqfa (minute)'],
   each:['Tasks, one per line (up to 12)','Har line par ek kaam (zyada se zyada 12)'],
   fromTasks:['Copy task names','List se naam lein'],build:['Build schedule','Waqt baantein'],
@@ -2330,7 +3612,7 @@ globalThis.EdwinWords = {
   resetAsk:['Reset the current timer and discard its progress?','Maujooda timer dobara shuru se lagayein?'],
   full:['There’s no more room. Back up and remove older items first.','Jagah bhar gayi hai. Backup le kar purani cheezein hatayein.'],
   data:['Backup & restore','Backup aur bahaali'],
-  private:['Use the same file and browser to come back. Local storage can be cleared or blocked. Back up before moving the file or changing browsers. The unencrypted JSON includes your tasks, notes, ideas, checklists, routines, progress and timer. It excludes unsaved planner drafts. Keep it private.','Wapas aane ke liye wohi file aur browser kholein. Data mit sakta hai. File ki jagah ya browser badalne se pehle backup lein. JSON mein kaam, notes, khayalat, fehristein, aadatein, taraqqi aur timer saaf likhe hain. Planner ka kachcha kaam shamil nahi. File apne paas rakhein.'],
+  private:['Use the same file and browser to come back. Local storage can be cleared or blocked. Back up before moving the file or changing browsers. The unencrypted JSON includes your tasks, notes, ideas, checklists, routines, progress, timer, shifts, calendar blocks, projects and distraction log. It excludes unsaved planner drafts. Keep it private.','Wapas aane ke liye wohi file aur browser kholein. Data mit sakta hai. File ki jagah ya browser badalne se pehle backup lein. JSON mein kaam, notes, khayalat, fehristein, aadatein, taraqqi, timer, shift, calendar ke auqaat, projects aur tawajjoh hatne ki tafseel saaf likhe hain. Planner ka kachcha kaam shamil nahi. File apne paas rakhein.'],
   backup:['Download backup','Backup lein'],restore:['Restore from JSON','JSON se wapas laayein'],old:['Load local v0.3 data','Purana v0.3 data kholein'],
   wipe:['Clear workspace','Sab kuch hatayein'],
   wipeAsk:['Clear all tasks, checklists, notes, ideas, habits, daily reviews, progress and timer data? Back up first if you need them.','Saare kaam, fehristein, notes, khayalat, aadatein, rozana jaizay, taraqqi aur timer mita dein? Zaroorat ho to pehle backup lein.'],
@@ -2557,7 +3839,7 @@ globalThis.EdwinSharing=(function mount(endpoint,translations,sharing) {
 });
 </script>
 <script>
-globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,compute=nextReminder){
+globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,compute=nextReminder,rules=repeatRules()){
  const el=id=>document.getElementById('rem-'+id), dialog=el('dialog');
  const lang=()=>document.documentElement.lang.startsWith('ur')?'ur':'en';
  const t=k=>copy[k][lang()==='ur'?1:0];
@@ -2608,6 +3890,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
  }
  function translate(){
   document.querySelectorAll('[data-rem]').forEach(n=>n.textContent=t(n.dataset.rem));
+  el('phrase').placeholder=t('sample');
   el('close').setAttribute('aria-label',t('close'));
   paint();
  }
@@ -2622,6 +3905,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   box.replaceChildren();
   if(cancel){el('all').hidden=!items.length;showHistory()}
   if(!items.length){addText(box,'p',t(cancel?'empty':'noPlan')).className='hint';return}
+  const displayed=new Set();
   for(const item of items.slice().sort((a,b)=>a.at-b.at)){
    const row=addText(box,'div','');row.className='rem-item';
    const col=addText(row,'div','');
@@ -2629,8 +3913,20 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
    const d=new Date(item.at);
    addText(col,'time',d.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})).dateTime=d.toISOString();
    if(cancel){
-    const button=addText(row,'button',t('cancel'));
-    button.setAttribute('aria-label',t('cancel')+' · '+item.title);
+    const grouped=!!item.seriesId;
+    if(grouped){
+     addText(col,'span',t(item.repeat)).className='series-tag';
+     if(!displayed.has(item.seriesId)){
+      displayed.add(item.seriesId);
+      const n=items.filter(v=>v.seriesId===item.seriesId).length;
+      const remove=addText(col,'button',t('seriesCancel')+' ('+n+')');
+      remove.className='series-remove';
+      remove.type='button';
+      remove.onclick=()=>{if(confirm(t('confirmSeries')))return change({seriesId:item.seriesId})};
+     }
+    }
+    const button=addText(row,'button',t(grouped?'singleCancel':'cancel'));
+    button.setAttribute('aria-label',t(grouped?'singleCancel':'cancel')+' · '+item.title+' · '+fmtAt(item.at));
     button.onclick=()=>change(item.id);
     snoozeButtons(row,item,false)
    }
@@ -2704,11 +4000,14 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   }catch{toast(t('syncFail'));refresh()}
  }
  function update(){
-  el('push').disabled=!ready||busy||submitted;
+  let invalid=false;
+  if(repeat()!=='once')try{invalid=!series().device.length}catch{invalid=true}
+  el('push').disabled=!ready||busy||submitted||invalid||pendingPhrase;
+  el('calendar').disabled=busy||pendingPhrase;
   el('all').disabled=busy;
   el('retry').disabled=busy;
   el('clear-history').disabled=busy;
-  dialog.querySelectorAll('.rem-item button,input,#rem-quick button').forEach(n=>n.disabled=busy||(!ready&&n.dataset.schedule==='yes'))
+  dialog.querySelectorAll('.rem-item button,input,select,#rem-read,#rem-days button,#rem-quick button').forEach(n=>n.disabled=busy||(!ready&&n.dataset.schedule==='yes'))
  }
  function availability(state){
   ready=state==='ready';
@@ -2725,7 +4024,95 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   })
  }
  el('retry').onclick=()=>{if(!busy){say('');retry()}};
+ const days=[0,1,2,3,4,5,6];
+ let selectedDays=[],customUntil=false,pendingPhrase=false;
+ const repeat=()=>plan?'once':el('repeat').value||'once';
+ const fmtAt=at=>new Date(at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ function series(){
+  return rules.expand({value:el('at').value,repeat:repeat(),days:selectedDays,
+   until:el('until').value,title:el('title').value.trim(),lang:lang()});
+ }
+ function preview(){
+  const mode=repeat(),box=el('preview');
+  box.hidden=mode==='once';box.replaceChildren();
+  el('through').hidden=mode==='once';
+  el('days').hidden=mode!=='weekly';
+  el('linked').hidden=!linkedTask||mode!=='once';
+  el('send').textContent=t('send');
+  el('calendar').textContent=t('calendar');
+  if(mode==='once')return;
+  for(const d of days)el('day'+d).setAttribute('aria-pressed',String(selectedDays.includes(d)));
+  try{
+   const {all,device}=series();
+   const count=group=>group.length?' · '+group.length:' · 0';
+   addText(box,'b',t('deviceCount')+count(device));
+   if(device.length){
+    addText(box,'div',fmtAt(device[0].at));
+    if(device.length>1)addText(box,'div','→ '+fmtAt(device.at(-1).at));
+   }
+   if(all.length!==device.length)addText(box,'small',t('finite'));
+   if(mode==='monthly')addText(box,'small',t('skipMonth'));
+   if(linkedTask)addText(box,'small',t('independentRepeat'));
+   const details=addText(box,'details','');
+   addText(details,'summary',t('viewDates')+count(all));
+   details.ontoggle=()=>{
+    if(!details.open||details.childElementCount>1)return;
+    for(const row of all)addText(details,'div',fmtAt(row.at));
+   };
+   el('send').textContent=t('send')+count(device);
+   el('calendar').textContent=t('calendar')+count(all);
+  }catch(e){addText(box,'span',t(['weekDay','endDate','gap','past'].includes(e.message)?e.message:'invalid'))}
+ }
+ function defaults(weekday=true){
+  const value=el('at').value;
+  if(value&&Number.isFinite(+new Date(value))){
+   if(weekday)selectedDays=[new Date(value).getDay()];
+   const start=value.slice(0,10),today=wallTime(new Date(Date.now())).slice(0,10);
+   el('until').min=start;
+   el('until').max=rules.nextDay(start,365);
+   if(!customUntil)el('until').value=repeat()==='monthly'?rules.nextDay(start,364):
+    start>rules.nextDay(today,29)?rules.nextDay(start,29):rules.nextDay(today,29);
+  }
+  preview();
+ }
+ function readPhrase(){
+  if(plan||busy)return;
+  try{
+   const parsed=rules.parse(el('phrase').value);
+   el('title').value=parsed.title;el('at').value=parsed.value;
+   el('repeat').value=parsed.repeat;selectedDays=parsed.days;
+   customUntil=false;pendingPhrase=false;submitted=false;
+   selectShortcut(null);defaults(false);update();say('');
+   el('parse-result').textContent=t('parsed');
+  }catch(e){
+   pendingPhrase=true;update();
+   el('parse-result').textContent=t(['ambiguous','past','gap'].includes(e.message)?e.message:'parseHelp');
+  }
+ }
+ el('read').onclick=readPhrase;
+ el('phrase').onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();readPhrase()}};
+ el('phrase').oninput=()=>{
+  pendingPhrase=!!el('phrase').value.trim();el('parse-result').textContent='';update()
+ };
+ el('natural').ontoggle=()=>{
+  if(!el('natural').open&&pendingPhrase){
+   pendingPhrase=false;el('phrase').value='';el('parse-result').textContent='';update();
+  }
+ };
+ el('repeat').onchange=()=>{
+  customUntil=false;defaults();submitted=false;update();say('')
+ };
+ el('until').onchange=()=>{customUntil=true;preview();submitted=false;update();say('')};
+ for(const d of days)el('day'+d).onclick=()=>{
+  selectedDays=selectedDays.includes(d)?selectedDays.filter(x=>x!==d):selectedDays.concat(d);
+  submitted=false;preview();update();say('')
+ };
+
  function selection(){
+  if(repeat()!=='once'){
+   const {device,all}=series();
+   return {date:el('at').value.slice(0,10),alerts:device,all};
+  }
   let date,rows;
   if(plan)({date,rows}=plan);
   else{
@@ -2741,7 +4128,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
  }
  function fail(error){
   const key=error?.message;
-  say(['denied','inactive','offline','unsupported','invalid','gap','full','past','noPlan'].includes(key)?key:'failed',true)
+  say(['denied','inactive','offline','unsupported','invalid','gap','full','past','noPlan','overlap','endDate','weekDay'].includes(key)?key:'failed',true)
  }
  async function change(id){
   if(busy||!client)return;
@@ -2749,14 +4136,19 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
    busy=true;update();say('saving');
    // add runs synchronously up to its own permission request in the click task.
    const opts={keep:true};
-   if(linkedTask){
+   if(repeat()!=='once')opts.repeat=repeat();
+   else if(linkedTask){
     opts.taskUid=linkedTask.uid;
     opts.linkedDay=linkedTask.due||'';
     opts.followTitle=linkedTask.title===el('title').value.trim();
    }
-   const next=await (id===undefined?client.add(selection().alerts,opts):client.remove(id));
+   const alerts=id===undefined?selection().alerts:null;
+   const next=await (alerts?client.add(alerts,opts):client.remove(id));
    remember(next);list(el('existing'),next,true);submitted=id===undefined;
-   say(submitted?'saved':'removed')
+   say(submitted?'saved':'removed');
+   if(submitted&&opts.repeat){
+    el('message').textContent+=' '+t('deviceCount')+' · '+alerts.length+' → '+fmtAt(alerts.at(-1).at);
+   }
   }catch(error){
    if(['inactive','offline','denied'].includes(error?.message))availability(error.message);
    fail(error)
@@ -2767,8 +4159,8 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
  el('all').onclick=()=>{if(confirm(t('confirm')))change('all')};
  el('calendar').onclick=()=>{
   try{
-   const {date,tasks}=selection();
-   const body=calendarAlerts(P.toIcs(tasks,date));
+   const {date,tasks,all}=selection();
+   const body=calendarAlerts(all?rules.toCalendar(all,P):P.toIcs(tasks,date));
    const a=document.createElement('a');
    const url=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
    a.href=url;a.download='EDWIN-alerts-'+date+'.ics';document.body.append(a);a.click();a.remove();
@@ -2783,7 +4175,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)
  }
  function changeTime(selected){
-  selectShortcut(selected);
+  selectShortcut(selected);defaults(selected!==null||selectedDays.length<=1);
   submitted=false;update();say('')
  }
  for(const [name,minutes] of Object.entries(shortcuts))el(name).onclick=()=>{
@@ -2794,13 +4186,17 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   changeTime(name)
  };
  el('single').oninput=event=>{
+  if(el('natural').contains?.(event?.target))return;
   if(event?.target===el('at'))changeTime(null);
+  else if(event?.target===el('title')){preview();submitted=false;update();say('')}
   else {submitted=false;update();say('')}
  };
  el('close').onclick=()=>dialog.close();
  function open(task,schedule,showList=false){
   translate();plan=schedule||null;ready=false;submitted=false;say('');
   linkedTask=!plan&&task?.kind==='task'&&task.uid?task:null;
+  el('natural').open=false;el('phrase').value='';el('parse-result').textContent='';
+  customUntil=false;pendingPhrase=false;el('repeat').value='once';
   el('linked').hidden=!linkedTask;
   el('past').hidden=true;
   el('many').hidden=!plan;el('single').hidden=!!plan;
@@ -2811,7 +4207,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
    el('title').value=task?.kind==='task'?task.title:t('example');
    const now=Date.now(),today=wallTime(new Date(now)).slice(0,10);
    el('at').value=task?.kind==='task'&&task.due>today?task.due+'T09:00':wallTime(new Date(now+10*60000));
-   selectShortcut(null)
+   selectShortcut(null);defaults()
   }
   el('existing').replaceChildren();el('all').hidden=true;
   retry();dialog.showModal();dialog.scrollTop=0;
@@ -2835,7 +4231,36 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
  refresh();
  // Expire old titles on the next visit, even if the reminder panel stays closed.
  if(client?.history)client.history().catch(()=>{});
- return {open,translate,edited}
+ // Public planner hooks never expose push addresses, token or subscription.
+ function snapshot(){
+  return saved.filter(r=>r.at>Date.now()).map(({id,at,title,taskUid,seriesId})=>({id,at,title,taskUid,seriesId}));
+ }
+ async function current(){
+  if(!client)return [];
+  const version=++refreshId;
+  const rows=await client.list();
+  if(version===refreshId&&!busy)remember(rows);
+  return snapshot();
+ }
+ async function move(batch){
+  if(!client?.move||busy)throw Error('offline');
+  busy=true;
+  try{
+   const rows=await client.move(batch);remember(rows);
+   if(dialog.open)list(el('existing'),rows,true);
+   return snapshot();
+  }finally{busy=false;update()}
+ }
+ function draft(task,at){
+  open(task);
+  if(Number.isFinite(at)){
+   el('at').value=wallTime(new Date(at));defaults()
+  }
+ }
+ function natural(text){
+  open();el('natural').open=true;el('phrase').value=String(text);readPhrase();
+ }
+ return {open,translate,edited,snapshot,list:current,move,draft,natural,parse:rules.parse}
 })("https://edwin-focus-intake.gloriousotter3.chatgpt.site",function reminderClient(endpoint) {
   const api=(endpoint==='self'?location.origin:endpoint)+'/v1/reminders';
   const identity='edwin-reminders-device-v1';
@@ -2915,10 +4340,15 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     if(permission!=='granted')fail('denied');
     return exclusive(async()=>{
       const rows=await list(),fresh=[];
+      // Group identifiers are local only. Do not silently include unrelated
+      // pre-existing one-off alarms in a group that can later be cancelled.
+      const seriesId=options.repeat?crypto.randomUUID():null;
       for(const row of items){
-        if(![...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at&&r.taskUid===options.taskUid))
-          fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang,
+        const duplicate=[...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at&&r.taskUid===options.taskUid);
+        if(duplicate&&seriesId)fail('overlap');
+        if(!duplicate)fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang,
             ...(options.keep?{keep:true}:{}),
+            ...(seriesId?{seriesId,repeat:options.repeat}:{}),
             ...(options.taskUid?{taskUid:options.taskUid,followTitle:!!options.followTitle,linkedDay:options.linkedDay}:{})});
       }
       if(rows.length+fresh.length>50)fail('full');
@@ -2941,9 +4371,11 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     return exclusive(async()=>{
       const device=JSON.parse(localStorage.getItem(identity)||'null');
       if(!device?.token||!device.endpoint)fail('offline');
-      const active=await list(),remain=active.filter(r=>id!=='all'&&r.id!==id);
+      const active=await list();
+      const cancel=r=>id==='all'||r.id===id||(!!id?.seriesId&&r.seriesId===id.seriesId);
+      const remain=active.filter(r=>!cancel(r));
       await sync(device,remain);
-      await alarms('readwrite',s=>{for(const row of active)if(id==='all'||id===row.id)s.delete(row.id)});
+      await alarms('readwrite',s=>{for(const row of active)if(cancel(row))s.delete(row.id)});
       if(!remain.length) {
         try {
           const reg=registration||await navigator.serviceWorker?.getRegistration('./');
@@ -3029,6 +4461,26 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
       if(changes.length)return replace(rows,changes);
     });
   }
+  // The planner asks for one reviewed batch. Guard against stale tabs and
+  // avoid moving a series (or a reminder that changed since the preview).
+  async function move(batch){
+    if(!Array.isArray(batch)||!batch.length||batch.length>50)fail('invalid');
+    return exclusive(async()=>{
+      const rows=await list(),now=Date.now(),ids=new Set();
+      const changes=batch.map(({id,from,at})=>{
+        const row=rows.find(r=>r.id===id);
+        if(!row||row.seriesId||ids.has(id)||row.at!==from||row.at<=now||
+           !Number.isSafeInteger(at)||at<=now||at>now+30*day)fail('invalid');
+        ids.add(id);
+        return {...row,at};
+      });
+      for(const row of changes){
+        if([...rows.filter(r=>!ids.has(r.id)),...changes].some(r=>r.id!==row.id&&
+           r.title===row.title&&r.taskUid===row.taskUid&&r.at===row.at))fail('overlap');
+      }
+      return replace(rows,changes);
+    });
+  }
   async function snooze(item,minutes){
     if(![5,10,15].includes(minutes))fail('invalid');
     const now=Date.now();
@@ -3045,7 +4497,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
       return replace(rows,[{...row,at}]);
     });
   }
-  return {status,list,add,remove,history,acknowledge,clearHistory,revise,snooze};
+  return {status,list,add,remove,history,acknowledge,clearHistory,revise,snooze,move};
 },function calendarAlerts(ics) {
   function invalid() { throw new TypeError('Expected an EDWIN calendar export.'); }
   if (typeof ics !== 'string') invalid();
@@ -3126,7 +4578,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     alerts.push({at:+local,title:row.name,lang});
   }
   return {date,tasks,alerts};
-},{"recent":["Recent reminders","Guzri hui yaad dehaniyan"],"recentInfo":["Last 7 days, up to 50. These are scheduled times. Delivery is unconfirmed.","Pichlay 7 din ke 50 tak muqarrar auqaat. Alert milne ki tasdeeq nahi hui."],"seen":["Seen","Dekh liya"],"mark":["Mark seen","Dekh liya"],"snooze":["Snooze","Dobara"],"delay":["Delay","Aagay karein"],"postponed":["Reminder rescheduled.","Yaad dehani ka waqt badal gaya."],"erase":["Clear history","Record saaf karein"],"eraseAsk":["Clear past reminders on this device? Upcoming alerts stay scheduled.","Is device par guzri yaad dehaniyan hata dein? Aanay walay alerts barqarar rahenge."],"updated":["Linked reminders updated.","Juri yaad dehaniyan badal di gayi hain."],"syncFail":["Task saved. Check linked alerts in Reminders. The update failed.","Kaam save ho gaya. Yaad dehani nahi badli. Alerts check karein."],"linked":["This alert follows the task name and due date. A custom alert name stays as written.","Yeh alert kaam ke naam aur tareekh ke saath badlay ga. Agar alag naam likhen to woh barqarar rahay ga."],"sound":["For sound, turn off Silent Mode and check Settings → Notifications → EDWIN Focus → Sounds. Focus modes can silence alerts.","Awaaz ke liye Silent Mode band karein aur Settings → Notifications → EDWIN Focus → Sounds check karein. Focus mode se bhi awaaz band ho sakti hai."],"next":["Next reminder","Agli yaad dehani"],"today":["Today","Aaj"],"tomorrowLabel":["Tomorrow","Kal"],"heading":["Reminders","Yaad dehani"],"plan":["Remind me of tasks","Kaam yaad dilayein"],"planHint":["Upcoming tasks only, in local time. Breaks and past start times are skipped.","Sirf aanay walay kaam, aap ke maqami waqt par. Waqfay aur guzray huay auqaat shaamil nahi."],"title":["Reminder title","Yaad dehani ka naam"],"example":["Focus time","Kaam ka waqt"],"time":["Local date and time","Maqami tareekh aur waqt"],"five":["+5 min","+5 min"],"fifteen":["+15 min","+15 min"],"hour":["+1 hour","+1 ghanta"],"tomorrow":["Tomorrow 9 am","Kal subah 9 bajay"],"retry":["Retry availability","Dobara check karein"],"close":["Close reminders","Band karein"],"send":["Set device reminders","Device par yaad dehani lagayein"],"calendar":["Download calendar alerts (.ics)","Calendar alerts lein (.ics)"],"notice":["Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay here, appear in 7-day history and may show on the lock screen. Alerts can arrive late.","Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par 7 din ke record mein rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai."],"help":["iPhone and calendar setup","iPhone aur calendar ki madad"],"apple":["On iPhone, open EDWIN in Safari, tap Share, choose Add to Home Screen and open the new icon. Set a device reminder there and allow notifications.","iPhone par Safari mein EDWIN kholein. Share mein Add to Home Screen dabayein. Naye icon se EDWIN khol kar yaad dehani lagayein aur notifications ki ijazat dein."],"guide":["Import the .ics file once in your calendar. Check local times and turn on alerts. Calendar files include titles and may sync to your calendar account. Skip duplicate imports.","Calendar mein .ics file aik baar import karein. Maqami waqt check karein aur alerts on karein. File mein naam bhi hote hain jo calendar account par sync ho sakte hain."],"upcoming":["Device reminders","Device ki yaad dehaniyan"],"independent":["New reminders set from a task bell follow changes to its name and due date. Cancel alerts separately here and in your calendar.","Kaam ki ghanti se lagaye naye alerts naam aur tareekh ke saath badalte hain. Alerts yahan aur calendar mein alag se hatayein."],"cancel":["Cancel","Hatayein"],"clear":["Cancel all device alerts","Saari yaad dehaniyan hatayein"],"confirm":["Cancel all EDWIN reminders on this browser?","Is browser par EDWIN ki saari yaad dehaniyan hata dein?"],"checking":["Checking device alerts…","Device check ho raha hai…"],"ready":["Set up to 50 reminders in the next 30 days. Allow notifications when prompted.","Aglay 30 din mein 50 tak yaad dehaniyan laga sakte hain. Poochne par notifications ki ijazat dein."],"inactive":["Device reminders are temporarily unavailable. Try again in a minute or use calendar alerts.","Device alerts filhaal dastiyab nahi. Aik minute baad dobara check karein ya Calendar alerts lein."],"unsupported":["This browser does not support device alerts. Use calendar alerts.","Is browser par device alerts mumkin nahi. Calendar alerts lein."],"offline":["Device alerts need a connection. Reopen when online, or download calendar alerts.","Device alerts ke liye internet chahiye. Dobara online kholein ya calendar alerts lein."],"denied":["Notifications are blocked. Allow them in device or browser settings, then reopen. Calendar alerts are available too.","Notifications band hain. Device ya browser ki settings se ijazat de kar dobara kholein. Calendar alerts bhi le sakte hain."],"invalid":["Check the title and time. Device alerts must be within 30 days.","Naam aur waqt check karein. Device alerts aglay 30 din ke andar hone chahiye."],"gap":["This local time does not exist when the clock changes. Choose another time.","Ghadi badalne ki wajah se yeh waqt mumkin nahi. Doosra waqt chunein."],"full":["Only 50 device reminders can be active. Cancel some or use calendar alerts.","Sirf 50 device alerts lag sakte hain. Kuch hatayein ya calendar alerts lein."],"past":["Choose a future time.","Aanay wala waqt chunein."],"noPlan":["No future starts. Change your plan and build it again.","Koi aisa kaam nahi jo baad mein shuru ho. Waqt badal kar mansooba dobara banayein."],"empty":["No upcoming device alerts.","Koi yaad dehani baqi nahi."],"listFail":["Could not check existing device alerts.","Pehle se lagay alerts check nahi ho sakay."],"saving":["Saving…","Save ho raha hai…"],"saved":["Device reminders set.","Yaad dehani laga di gayi."],"removed":["Device alert cancelled.","Yaad dehani hata di gayi."],"failed":["Could not confirm the change. Check your connection and reopen reminders.","Tabdeeli ki tasdeeq nahi hui. Internet check kar ke dobara kholein."]},function nextReminder(items,now,lang){
+},{"quickType":["Write a reminder in one line","Ek jumlay mein yaad dehani likhein"],"phrase":["English or Roman Urdu","English ya Roman Urdu"],"sample":["Call Mum every Friday at 9 pm","Har Jumma raat 9 baje Ammi ko call"],"read":["Preview details","Pehle dekh lein"],"parsed":["Check the title, local time and dates below. Nothing saved yet.","Neeche naam, waqt aur tareekhein check karein. Abhi save nahi hua."],"parseHelp":["Include a task and one clear time, e.g. “Call Mum every Friday at 9 pm”.","Kaam aur aik waqt likhein, jaisay “Har Jumma raat 9 baje Ammi ko call”."],"ambiguous":["Add am, pm or a 24-hour time like 21:00.","Subah, shaam ya raat bhi likhein, ya 21:00 jaisa waqt dein."],"repeat":["Repeat","Dohraayein"],"once":["Once","Aik baar"],"daily":["Daily","Rozana"],"weekdays":["Mon to Fri","Peer se Jumma"],"weekly":["Weekly","Har haftay"],"monthly":["Monthly","Har mahinay"],"through":["Through date","Aakhri tareekh"],"chooseDays":["Repeat on","Din chunein"],"day1":["Mon","Peer"],"day2":["Tue","Man"],"day3":["Wed","Budh"],"day4":["Thu","Jumr"],"day5":["Fri","Jum"],"day6":["Sat","Haf"],"day0":["Sun","Itw"],"weekDay":["Choose at least one weekday within these dates.","In tareekhon mein kam az kam aik din chunein."],"endDate":["Choose an end date within 365 days of the start.","Pehli tareekh se 365 din ke andar aakhri tareekh chunein."],"deviceCount":["Device alerts","Device alerts"],"viewDates":["Preview all dates","Saari tareekhein dekhein"],"finite":["Device alerts cover only the next 30 days and stop at the date shown. Download the calendar for the full series.","Device alerts sirf aglay 30 din tak lagtay hain aur dikhai gayi tareekh par ruk jate hain. Puri series ke liye calendar file lein."],"skipMonth":["Months without this date are skipped.","Jis mahinay mein yeh tareekh nahi hogi, us mein alert nahi aayega."],"singleCancel":["Cancel one","Aik hatayein"],"seriesCancel":["Cancel series","Puri series hatayein"],"confirmSeries":["Cancel the remaining device alerts in this series? Imported calendar events stay in your calendar.","Is series ke baqi device alerts hata dein? Calendar mein import kiye alerts alag rahenge."],"overlap":["An alert with this name and time already exists. Review the list or change your dates.","Is waqt aur naam ka alert pehle se hai. Fehrist dekhein ya tareekhein badlein."],"independentRepeat":["Repeating reminders keep their own dates, even if a task changes.","Agar kaam ki tareekh badlay to bhi series ki tareekhein nahi badlein gi."],"recent":["Recent reminders","Guzri hui yaad dehaniyan"],"recentInfo":["Last 7 days, up to 50. These are scheduled times. Delivery is unconfirmed.","Pichlay 7 din ke 50 tak muqarrar auqaat. Alert milne ki tasdeeq nahi hui."],"seen":["Seen","Dekh liya"],"mark":["Mark seen","Dekh liya"],"snooze":["Snooze","Dobara"],"delay":["Delay","Aagay karein"],"postponed":["Reminder rescheduled.","Yaad dehani ka waqt badal gaya."],"erase":["Clear history","Record saaf karein"],"eraseAsk":["Clear past reminders on this device? Upcoming alerts stay scheduled.","Is device par guzri yaad dehaniyan hata dein? Aanay walay alerts barqarar rahenge."],"updated":["Linked reminders updated.","Juri yaad dehaniyan badal di gayi hain."],"syncFail":["Task saved. Check linked alerts in Reminders. The update failed.","Kaam save ho gaya. Yaad dehani nahi badli. Alerts check karein."],"linked":["This alert follows the task name and due date. A custom alert name stays as written.","Yeh alert kaam ke naam aur tareekh ke saath badlay ga. Agar alag naam likhen to woh barqarar rahay ga."],"sound":["For sound, turn off Silent Mode and check Settings → Notifications → EDWIN Focus → Sounds. Focus modes can silence alerts.","Awaaz ke liye Silent Mode band karein aur Settings → Notifications → EDWIN Focus → Sounds check karein. Focus mode se bhi awaaz band ho sakti hai."],"next":["Next reminder","Agli yaad dehani"],"today":["Today","Aaj"],"tomorrowLabel":["Tomorrow","Kal"],"heading":["Reminders","Yaad dehani"],"plan":["Remind me of tasks","Kaam yaad dilayein"],"planHint":["Upcoming tasks only, in local time. Breaks and past start times are skipped.","Sirf aanay walay kaam, aap ke maqami waqt par. Waqfay aur guzray huay auqaat shaamil nahi."],"title":["Reminder title","Yaad dehani ka naam"],"example":["Focus time","Kaam ka waqt"],"time":["Local date and time","Maqami tareekh aur waqt"],"five":["+5 min","+5 min"],"fifteen":["+15 min","+15 min"],"hour":["+1 hour","+1 ghanta"],"tomorrow":["Tomorrow 9 am","Kal subah 9 bajay"],"retry":["Retry availability","Dobara check karein"],"close":["Close reminders","Band karein"],"send":["Set device reminders","Device par yaad dehani lagayein"],"calendar":["Download calendar alerts (.ics)","Calendar alerts lein (.ics)"],"notice":["Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay here, appear in 7-day history and may show on the lock screen. Alerts can arrive late.","Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par 7 din ke record mein rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai."],"help":["iPhone and calendar setup","iPhone aur calendar ki madad"],"apple":["On iPhone, open EDWIN in Safari, tap Share, choose Add to Home Screen and open the new icon. Set a device reminder there and allow notifications.","iPhone par Safari mein EDWIN kholein. Share mein Add to Home Screen dabayein. Naye icon se EDWIN khol kar yaad dehani lagayein aur notifications ki ijazat dein."],"guide":["Import the .ics file once in your calendar. Check local times and turn on alerts. Calendar files include titles and may sync to your calendar account. Skip duplicate imports.","Calendar mein .ics file aik baar import karein. Maqami waqt check karein aur alerts on karein. File mein naam bhi hote hain jo calendar account par sync ho sakte hain."],"upcoming":["Device reminders","Device ki yaad dehaniyan"],"independent":["One-off task reminders follow changes to the task name and due date. Cancel alerts separately here and in your calendar.","Kaam ki ghanti se aik baar ke alerts naam aur tareekh ke saath badalte hain. Alerts yahan aur calendar mein alag se hatayein."],"cancel":["Cancel","Hatayein"],"clear":["Cancel all device alerts","Saari yaad dehaniyan hatayein"],"confirm":["Cancel all EDWIN reminders on this browser?","Is browser par EDWIN ki saari yaad dehaniyan hata dein?"],"checking":["Checking device alerts…","Device check ho raha hai…"],"ready":["Set up to 50 reminders in the next 30 days. Allow notifications when prompted.","Aglay 30 din mein 50 tak yaad dehaniyan laga sakte hain. Poochne par notifications ki ijazat dein."],"inactive":["Device reminders are temporarily unavailable. Try again in a minute or use calendar alerts.","Device alerts filhaal dastiyab nahi. Aik minute baad dobara check karein ya Calendar alerts lein."],"unsupported":["This browser does not support device alerts. Use calendar alerts.","Is browser par device alerts mumkin nahi. Calendar alerts lein."],"offline":["Device alerts need a connection. Reopen when online, or download calendar alerts.","Device alerts ke liye internet chahiye. Dobara online kholein ya calendar alerts lein."],"denied":["Notifications are blocked. Allow them in device or browser settings, then reopen. Calendar alerts are available too.","Notifications band hain. Device ya browser ki settings se ijazat de kar dobara kholein. Calendar alerts bhi le sakte hain."],"invalid":["Check the title and time. Device alerts must be within 30 days.","Naam aur waqt check karein. Device alerts aglay 30 din ke andar hone chahiye."],"gap":["This local time does not exist when the clock changes. Choose another time.","Ghadi badalne ki wajah se yeh waqt mumkin nahi. Doosra waqt chunein."],"full":["Only 50 device reminders can be active. Cancel some or use calendar alerts.","Sirf 50 device alerts lag sakte hain. Kuch hatayein ya calendar alerts lein."],"past":["Choose a future time.","Aanay wala waqt chunein."],"noPlan":["No future starts. Change your plan and build it again.","Koi aisa kaam nahi jo baad mein shuru ho. Waqt badal kar mansooba dobara banayein."],"empty":["No upcoming device alerts.","Koi yaad dehani baqi nahi."],"listFail":["Could not check existing device alerts.","Pehle se lagay alerts check nahi ho sakay."],"saving":["Saving…","Save ho raha hai…"],"saved":["Device reminders set.","Yaad dehani laga di gayi."],"removed":["Device alert cancelled.","Yaad dehani hata di gayi."],"failed":["Could not confirm the change. Check your connection and reopen reminders.","Tabdeeli ki tasdeeq nahi hui. Internet check kar ke dobara kholein."]},function nextReminder(items,now,lang){
  const pending=items.filter(row=>Number.isSafeInteger(row?.at)&&row.at>now&&row.at<=8640000000000000);
  if(!pending.length)return null;
  const item=pending.reduce((a,b)=>a.at<=b.at?a:b);
@@ -3141,7 +4593,128 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
  }
  const value=parts.join(' ');
  return {item,count:pending.length,label:ur?value+' baad':'In '+value};
-});
+},(function repeatRules(){
+ const day=86400000;
+ const fmt=date=>new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ const local=value=>{
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(value))throw Error('invalid');
+  const d=new Date(value);
+  if(!Number.isFinite(+d))throw Error('invalid');
+  if(fmt(d)!==value)throw Error('gap');
+  return d;
+ };
+ const nextDay=(date,n)=>new Date(Date.parse(date+'T00:00Z')+day*n).toISOString().slice(0,10);
+ // An unavailable date (the 31st in April, for example) is skipped, never
+ // silently shifted to another day. Dates can be exported beyond push's limit.
+ function expand({value,repeat='once',days=[],until,title,lang},now=Date.now()){
+  const first=local(value),start=value.slice(0,10),time=value.slice(10);
+  if(!title||title.length>140||!['once','daily','weekdays','weekly','monthly'].includes(repeat))throw Error('invalid');
+  if(+first<=now)throw Error('past');
+  if(repeat==='once')until=start;
+  if(!/^\d{4}-\d\d-\d\d$/.test(until)||until<start||until>nextDay(start,365)||nextDay(until,0)!==until)throw Error('endDate');
+  if(repeat==='weekly'&&(!days.length||days.some(d=>!Number.isInteger(d)||d<0||d>6)))throw Error('weekDay');
+  const all=[];
+  for(let n=0;n<=365;n++){
+   const date=nextDay(start,n);
+   if(date>until)break;
+   const weekday=new Date(date+'T00:00Z').getUTCDay();
+   if(repeat==='weekdays'&&(weekday===6||weekday===0))continue;
+   if(repeat==='weekly'&&!days.includes(weekday))continue;
+   if(repeat==='monthly'&&date.slice(-2)!==start.slice(-2))continue;
+   const at=+local(date+time);
+   all.push({at,title,lang});
+  }
+  if(!all.length)throw Error('weekDay');
+  return {all,device:all.filter(item=>item.at<=now+30*day)};
+ }
+ function parse(raw,now=Date.now()){
+  let line=String(raw).replace(/\s+/g,' ').trim().replace(/^(?:hey\s+)?edwin[, ]+/i,'')
+   .replace(/\b(?:monday to friday|mon to fri)\b/i,'weekdays');
+  const tidy=()=>{
+   const title=line.trim().replace(/^(?:please\s+)?(?:remind me(?:\s+to)?|yaad dila(?:na|o)|mujh(?:e|ay) yaad dila(?:na|o))\b[\s,:-]*/i,'')
+    .replace(/^[\s,.:!-]+|[\s,.:!-]+$/g,'').replace(/\s+/g,' ');
+   if(!title||title.length>140)throw Error('parseHelp');
+   return title;
+  };
+  if(line.length>300)throw Error('parseHelp');
+  const relative=line.match(/\bin\s+(\d{1,4})\s*(min(?:ute)?s?|hours?|hrs?)\b|\b(\d{1,4})\s*(min(?:ute)?s?|ghant[ae]y?)\s+baad\b/i);
+  if(relative){
+   line=line.replace(relative[0],' ');
+   const minutes=Number(relative[1]||relative[3])*(/^[hg]/i.test(relative[2]||relative[4])?60:1);
+   if(!minutes||/\b(?:har|roz|every|daily|weekly|monthly|today|tomorrow|kal|aaj)\b/i.test(line))throw Error('parseHelp');
+   return {title:tidy(),value:fmt(new Date(Math.ceil(now/60000)*60000+minutes*60000)),repeat:'once',days:[]};
+  }
+  let ordinal=0,repeat='once',offset=0,explicit=false,days=[];
+  const monthly=line.match(/\b(?:on\s+)?(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+of\s+every\s+month\b|\b(?:every month(?: on)?(?: the)?|har mahin(?:a|e|ay)(?: ki)?)\s+(\d{1,2})(?:st|nd|rd|th|\s+tar(?:ee|i)kh)?(?:\s+ko)?\b/i);
+  if(monthly){
+   ordinal=Number(monthly[1]||monthly[2]);
+   if(ordinal<1||ordinal>31)throw Error('parseHelp');
+   repeat='monthly';line=line.replace(monthly[0],' ');
+  }
+  const times=[...line.matchAll(/\b(?:at\s+)?(?:(subah|shaam|sham|raat|rat|dopahar|dopehar)\s+)?(\d{1,2})(?::(\d\d))?\s*(am|pm|baj(?:ay|e))?\b/gi)]
+   .filter(m=>m[1]||m[3]||m[4]||/^at /i.test(m[0]));
+  if(times.length!==1)throw Error('parseHelp');
+  const [time]=times;
+  const period=time[1]?.toLowerCase(),suffix=time[4]?.toLowerCase();
+  let hour=Number(time[2]),minute=Number(time[3]||0);
+  const am=period==='subah'||suffix==='am',pm=period&&period!=='subah'||suffix==='pm';
+  if(minute>59||hour>23||((am||pm)&&(hour<1||hour>12))||(am&&pm))throw Error('parseHelp');
+  if(!am&&!pm&&hour>=1&&hour<=12&&(!time[3]||(/^baj/.test(suffix||'')&&time[2][0]!=='0')))throw Error('ambiguous');
+  if(pm||am)hour=hour%12+(pm?12:0);
+  if(period&&/^(raat|rat)$/.test(period)&&(+time[2]===12||+time[2]<5)&&!/^[ap]m$/.test(suffix||''))hour%=12;
+  line=line.replace(time[0],' ');
+  const weekdayNames=['sun|sunday|itwar|aitwar','mon|monday|peer|pir','tue|tuesday|mangal','wed|wednesday|budh','thu|thursday|jumeraat|jumerat','fri|friday|jumma|juma|jummah','sat|saturday|hafta'];
+  const dayPattern=new RegExp('\\b(?:(every|har|each|on)\\s+)?('+weekdayNames.join('|')+')(?:\\s+ko)?\\b','i');
+  const named=line.match(dayPattern);
+  if(named){
+   if(monthly)throw Error('parseHelp');
+   days=[weekdayNames.findIndex(names=>names.split('|').includes(named[2].toLowerCase()))];
+   if(named[1]&&!/^on$/i.test(named[1]))repeat='weekly';
+   line=line.replace(named[0],' ');
+  }
+  for(const [key,re] of [
+   ['weekdays',/\b(?:every weekday|weekdays|monday to friday|har weekday)\b/i],
+   ['daily',/\b(?:daily|every day|each day|roz(?:ana)?|har (?:roz|din))\b/i],
+   ['weekly',/\b(?:weekly|every week|har haft(?:a|e|ay))\b/i],
+   ['monthly',/\b(?:monthly|every month|har mahin(?:a|e|ay))\b/i]
+  ]){
+   if(!re.test(line))continue;
+   if(repeat!=='once'||(days.length&&key!=='weekly'))throw Error('parseHelp');
+   line=line.replace(re,' ');repeat=key;
+  }
+  const when=line.match(/\b(today|tomorrow|aaj|kal)\b/i);
+  if(when){
+   if(days.length||ordinal)throw Error('parseHelp');
+   offset=/tomorrow|kal/i.test(when[0])?1:0;explicit=true;
+   line=line.replace(when[0],' ');
+  }
+  if(/\b(?:daily|weekly|monthly|weekdays|every|har|today|tomorrow|kal|aaj|baj(?:ay|e))\b|\d+:\d\d/i.test(line)||dayPattern.test(line))throw Error('parseHelp');
+  const today=fmt(new Date(now)).slice(0,10);
+  for(;offset<=75;offset++){
+   const date=nextDay(today,offset),weekday=new Date(date+'T00:00Z').getUTCDay();
+   if((days.length&&!days.includes(weekday))||(repeat==='weekdays'&&(weekday===6||weekday===0))||(ordinal&&Number(date.slice(-2))!==ordinal))continue;
+   const value=date+'T'+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
+   if(+local(value)<=now){
+    if(explicit)throw Error('past');
+    continue;
+   }
+   if(repeat==='weekly'&&!days.length)days=[weekday];
+   return {title:tidy(),value,repeat,days};
+  }
+  throw Error('parseHelp');
+ }
+ // Reuse the planner's UTF-8 folding and escaping for every occurrence.
+ function toCalendar(alerts,planner){
+  if(!alerts?.length)throw Error('invalid');
+  const pieces=alerts.map(({at,title})=>{
+   const value=fmt(new Date(at));
+   const one=planner.toIcs(planner.createPlan(value.slice(11),1,0,[title]),value.slice(0,10));
+   return one.slice(one.indexOf('BEGIN:VEVENT'),one.indexOf('END:VCALENDAR'));
+  });
+  return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//EDWIN//Focus//EN\r\nCALSCALE:GREGORIAN\r\n'+pieces.join('')+'END:VCALENDAR\r\n';
+ }
+ return {expand,parse,toCalendar,nextDay};
+})());
 </script>
 <script>
 /* EDWIN Focus. Keep user strings in textContent or native form controls. */
@@ -3468,6 +5041,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     D.render(state,save);
     T.refresh(state,save);
     globalThis.EdwinRoutine.render(state,save);
+    agenda.render();
     storageStatus();
   }
   function commit() { save(); draw(); }
@@ -3528,7 +5102,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     $('minutes').value = task?.minutes ?? picked;
     $('kind').value = task?.kind ?? 'task';
     $('delete').hidden = !task;
-    T.open(task,state.lang);
+    T.open(task,state.lang,state);
     $('editor').showModal();
     $('title').focus();
   }
@@ -3550,6 +5124,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     if (err) return text('taskError',err);
     const original = state.tasks[editAt];
     if (original?.uid) item.uid=original.uid;
+    if (item.kind==='task' && original?.focusedSec) item.focusedSec=original.focusedSec;
     if (original?.series && item.repeat && item.repeat===original.repeat) item.series=original.series;
     const resets = editAt===0 && state.tasks[0].minutes!==item.minutes;
     if (resets && !confirmReset()) return;
@@ -3591,6 +5166,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
     dateLabel();
     if (selected===2) D.render(state,save);
     globalThis.EdwinRoutine.render(state,save);
+    if (selected===1) agenda.render();
     window.scrollTo(0,0);
   }
   $('home').onclick = ()=>screen(0);
@@ -3695,6 +5271,7 @@ globalThis.EdwinReminders=(function controls(endpoint,reminderClient,calendarAle
   $('restore').onclick = ()=>$('file').click();
   function replace(next) {
     state = next;
+    agenda.reset();
     $('vault').close();
     $('idea').value = '';
     $('history').open = false;
@@ -3829,14 +5406,27 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
     if(/^(?:(?:open|show)(?: my)? )?(?:progress|taraqqi|ترقی|پروگریس)(?: dikhao| kholo| دکھاؤ| دکھاو)?$/i.test(s))return {kind:'progress'};
     if(/^(?:(?:open|show)(?: my)? )?(?:habits|aadatein|عادتیں)(?: dikhao| دکھاؤ)?$/i.test(s))return {kind:'habits'};
     if(/^(?:(?:open|show)(?: my)? )?(?:reminders?|yaad dehani|ریمائنڈر)(?: dikhao| kholo| دکھاؤ)?$/i.test(s))return {kind:'reminders'};
+    if(/^(?:open |show )?(?:shift planner|shifts|meri shift|meri shifts)(?: dikhao| kholo)?$/i.test(s))return {kind:'shifts'};
+    const revise=digits(s).match(/^(?:replan(?: my day)?|plan badlo|din ka plan badlo|mere paas|meray paas|i have|i['’]ve got)(?: (?:for )?(\d{1,4}) (?:minutes?|mins?|منٹ)(?: (?:left|hain|hain baqi|bachay hain|bache hain))?)?$/i);
+    if(revise){
+      if(!revise[1]&&!/^(replan|plan badlo|din ka plan badlo)/i.test(s))return null;
+      const minutes=revise[1]?Number(revise[1]):null;
+      if(minutes!==null&&(!minutes||minutes>1440))return null;
+      return {kind:'replan',minutes,text:s};
+    }
     const plan=s.match(/^(?:plan banao|plan|mansooba banao|پلان بناؤ|منصوبہ بناؤ) (.+)$/i);
     if(plan)return {kind:'plan',text:digits(plan[1]).replace(/^(\d+) منٹ /,'$1 minutes ').replace(/ اور /g,', ')};
     const task=s.match(/^(?:add (?:a )?task|new task|kaam (?:banao|likho|joro)|کام (?:بناؤ|لکھو))[,،:]? (.+)$/i);
     if(task){
-      const parts=task[1].match(/^(.+?)(?: for)? ([^ ]+|twenty[ -]five) (?:mins?|minutes?|منٹ)$/i);
-      const text=parts?parts[1]:task[1], minutes=parts?amount(parts[2]):null;
-      if(text.length>140 || (parts && (!Number.isInteger(minutes)||minutes<1||minutes>1440)))return null;
-      return {kind:'task',text,minutes};
+      let title=task[1],extra={};
+      const project=title.match(/\s+#([^#\n]{1,40})$/);
+      if(project){extra.project=project[1].trim();title=title.slice(0,project.index);}
+      const day=title.match(/^(today|tomorrow|aaj|kal)\s+|\s+(?:due )?(today|tomorrow|aaj|kal)$/i);
+      if(day){extra.offset=/tomorrow|kal/i.test(day[0])?1:0;title=title.replace(day[0],'');}
+      const parts=title.match(/^(.+?)(?: for)? ([^ ]+|twenty[ -]five) (?:mins?|minutes?|منٹ)$/i);
+      const text=parts?parts[1]:title, minutes=parts?amount(parts[2]):null;
+      if(!text.trim()||text.length>140 || (parts && (!Number.isInteger(minutes)||minutes<1||minutes>1440)))return null;
+      return {kind:'task',text,minutes,...extra};
     }
     const rem=s.match(/^(?:remind me in|yaad dilao|یاد دلاؤ) (.+?) (?:mins?|minutes?|منٹ)(?: to| baad| بعد)?[,،:]? (.+)$/i);
     if(rem){
@@ -3844,6 +5434,11 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
       if(Number.isInteger(minutes)&&minutes>0&&minutes<=43200&&rem[2].length<=140)
         return {kind:'reminder',minutes,text:rem[2]};
     }
+    // Send only plausible reminder notes to the date parser. Ambiguous dates
+    // are clarified in the editable reminder dialog before any permission prompt.
+    if(!rem && s.length<=300 && /\b(?:tomorrow|today|kal|aaj|roz|rozana|har|every|daily|weekly|monthly|weekdays|remind me|yaad dilao|yaad dilana)\b/i.test(s) &&
+      /(?:\d+\s*(?:am|pm|baje|bajay|ghantay|hours?|hrs?|minutes?|mins?)\b|\d{1,2}:\d\d)/i.test(digits(s)))
+      return {kind:'phrase',text:digits(s)};
     return null;
   }
   if(typeof document==='undefined')return {parse};
@@ -3897,6 +5492,7 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
       planner:t('Open Planner','Mansooba kholein'),progress:t('Show progress','Taraqqi dekhein'),
       habits:t('Show habits','Aadatein dekhein'),reminders:t('Show reminders','Yaad dehaniyan dekhein'),
       task:t('Review task','Kaam dekhein'),reminder:t('Review reminder','Yaad dehani dekhein'),
+      replan:t('Replan my day','Din ka plan badlein'),shifts:t('Open shifts','Shifts kholein'),phrase:t('Review reminder','Yaad dehani dekhein'),
       plan:t('Review plan','Mansooba dekhein')
     };
     apply.hidden=!a;
@@ -3931,6 +5527,9 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
     const commands=[
       t('Add task Read for 25 minutes','Kaam banao Parhai 25 minute'),
       t('Remind me in 5 minutes to call home','Yaad dilao 5 minute baad ghar phone karna'),
+      t('Every Friday at 9 pm call home','Har Jumma raat 9 baje Ammi ko call'),
+      t('Replan my day for 40 minutes','Mere paas 40 minute hain'),
+      t('Open shifts','Meri shifts dikhao'),
       t('Show progress','Taraqqi dikhao'),t('Show habits','Aadatein dikhao'),
       t('Open planner','Mansooba kholo'),t('Show reminders','Yaad dehani dikhao'),
       t('Plan 45 minutes for revision and writing','Mansooba banao 45 minute parhai aur likhai')
@@ -3994,6 +5593,20 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
     }
     panel.close();
     if(a.kind==='planner')return screen(1);
+    if(a.kind==='phrase')return globalThis.EdwinReminders.natural(a.text);
+    if(a.kind==='replan'||a.kind==='shifts'){
+      screen(1);
+      const section=$(a.kind==='replan'?'ag-panel':'shift-details');
+      section.open=true;
+      if(a.minutes){
+        const d=Math.ceil(Date.now()/60000)*60000;
+        const wall=ms=>new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16);
+        $('ag-from').value=wall(d);$('ag-to').value=wall(d+a.minutes*60000);
+        $('ag-from').dispatchEvent(new Event('input',{bubbles:true}));
+        if(!$('ag-preview').disabled)$('ag-preview').click();
+      }
+      section.scrollIntoView({block:'start'});return;
+    }
     if(a.kind==='progress'||a.kind==='habits'){
       screen(2);
       if(a.kind==='habits')$('rt-habits')?.scrollIntoView({block:'start'});
@@ -4012,6 +5625,11 @@ globalThis.EdwinVoice=(function voice({edit,screen,toast,icon}={}) {
       edit();
       if(!$('editor').open)return;
       $('title').value=a.text;
+      if(a.offset!==undefined){
+        const d=new Date();d.setDate(d.getDate()+a.offset);
+        $('task-due').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      }
+      if(a.project){$('task-project').value=a.project;$('task-project').dispatchEvent(new Event('input'));}
       if(a.minutes)$('minutes').value=a.minutes;
       return;
     }
@@ -4199,6 +5817,10 @@ globalThis.EdwinSync=(function deviceSync(){
  }
  return {seal,unseal,mount};
 })().mount({origin:"https://edwin-focus-intake.gloriousotter3.chatgpt.site",getState:()=>state,replace,canWrite:()=>!warning});
+  const agenda=globalThis.EdwinAgenda.mount({
+    getState:()=>state,save,commit,localDate,freshTimer,screen,edit,icon,download,canWrite:()=>!warning,
+    alerts:globalThis.EdwinReminders,
+  });
   function linkForReminder(task){
     if (!task.uid && !warning && globalThis.crypto?.randomUUID) {
       task.uid=crypto.randomUUID();
@@ -4211,6 +5833,7 @@ globalThis.EdwinSync=(function deviceSync(){
   draw();
   setInterval(tick,500);
   setInterval(dateLabel,60000);
+  setInterval(agenda.next,30000);
 })();
 </script>
 </body>

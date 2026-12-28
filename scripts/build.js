@@ -11,8 +11,8 @@ const offline = read('index.html').replace(/<!-- bundle:([\w.-]+) -->/g, (_, fil
     return '<!--\n' + notice + '\n-->';
   }
   const groups = {
-    'style.css':['assets.css','style.css','daily.css','tasks.css','routine.css','smart.css'],
-    'core.js':['core.js','daily.js','tasks.js','routine.js','smart.js']
+    'style.css':['assets.css','style.css','daily.css','tasks.css','routine.css','smart.css','shifts.css','agenda.css','insights.css'],
+    'core.js':['core.js','daily.js','tasks.js','routine.js','smart.js','shifts.js','agenda.js','insights.js']
   };
   const data = (groups[file] || [file]).map(read).join('\n');
   if (file.endsWith('.js') && !/<\/script/i.test(data)) return '<script>\n' + data + '\n</script>';

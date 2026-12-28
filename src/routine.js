@@ -166,6 +166,7 @@
     const deck=$('rt-deck')||el('div','rt-deck');
     if(!deck.id){deck.id='rt-deck';$('daily').after(deck);}
     deck.hidden=$('daily').hidden;
+    globalThis.EdwinInsights?.render(state,save);
     if(deck.hidden){
       if(changed)deck.replaceChildren();
       return;

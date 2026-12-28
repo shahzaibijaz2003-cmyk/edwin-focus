@@ -4,7 +4,7 @@ A small focus planner for getting back to a task after an interruption. Name the
 
 Use the English or Roman Urdu interface without an account. [Open the web planner](https://shahzaibijaz2003-cmyk.github.io/edwin-focus/) to use its optional feedback and usage sharing features, or download the **offline edition** to work without a connection. Both keep your workspace in your browser.
 
-[What’s new in v0.7.0](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
+[What’s new in v0.8.0](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
 
 ## Try it in a minute
 
@@ -40,6 +40,22 @@ Minutes count on the local date the timer ends, even if you reopen the planner l
 - On **Progress**, open **Morning briefing** to see deadlines and write down a priority. Use **Evening review** to reflect and review your morning note. Keep the latest 30 daily entries. **Habits** lets you track up to 20 routines and adjust the latest seven days. Each habit remembers up to 366 check-ins.
 - On the web, choose **Commands** below the timer. Type or say “Add task Read for 25 minutes”, “Remind me in 5 minutes to call home” or “Plan 45 minutes for revision and writing”. Review the transcript and draft before saving. Your browser may use a remote speech service when you explicitly start listening. EDWIN does not store audio. If speech is unsupported or blocked, type the command.
 
+## When the day changes
+
+1. Set a project on each task. For a test, add **Study** (20 minutes, high), **Write** (15 minutes) and **Email** (20 minutes, low).
+2. In **Planner → Shift planner & calendar**, enter a future 16:00 shift and 60 minutes of travel each way. A shift may cross midnight. Save up to 12 weekly occurrences and edit individual dates. The planner reserves time before and after each shift.
+3. In **Replan my day**, choose 14:20 to 15:20 on that day and a 5-minute break. **Preview changes** leaves 40 usable minutes. Study and writing fit before the 15:00 departure. Email stays queued.
+4. Choose which individual linked device alerts to move, if any. Then apply. The plan replaces the previous schedule, reorders existing tasks and keeps a paused timer first. Start timers manually. Breaks are reserved time. Undo is available in this tab until the queue, timer or schedule changes. Check Reminders if a change was not confirmed. Repeating series, multiple alerts for one task and external calendar entries keep their own times.
+
+The planner schedules up to 50 tasks in a 24-hour window. Adjust a selection or duration if no task fits. To keep appointments free, import an .ics file and confirm the busy times. The import keeps times without event titles. Review any skipped events, including recurrence rules. Export shifts or a saved plan to your calendar. These snapshots do not refresh automatically. Keep files private and avoid importing duplicates.
+
+## Commands and weekly habits
+
+- On the web, type “Replan my day for 40 minutes”, “Mere paas 40 minute hain”, “Kaam banao kal likhai 20 minute #Novel” or “Har Jumma raat 9 baje Ammi ko call”. Check the editable draft. Supported phrases use local rules. Use the date and time controls when a phrase is ambiguous.
+- Under **Progress → Projects**, compare planned minutes with time recorded by the timer. When creating a similar task, choose whether to use the suggested duration based on recent timed work. Removing completed tasks also removes those project records.
+- Choose **Distracted?** during focus or **Progress → Distractions** to log a reason and optional note. The latest 200 entries stay with your workspace, including backups and optional device transfers.
+- **Weekly review** compares seven days with the previous seven and suggests a next step. **Rewards** tracks a first full session, an hour of focus, a three-day streak and 25 full sessions.
+
 ## Plan a fixed window
 
 If you have one hour before a shift, enter 60 minutes and one task per line. With three tasks and two five-minute breaks, the work blocks get 17, 17 and 16 minutes. The breaks are included in the hour.
@@ -61,7 +77,7 @@ The web schedule also has a **Google Calendar** menu. Pick one event and open it
 
 The app uses browser local storage. Keep the same path, browser and profile. Some browsers isolate or disable storage for local files. Moving or renaming the file, clearing site data or using private browsing can make saved work unavailable. Use one editing tab at a time. If a second tab changes the data, the stale tab stops saving and displays a warning.
 
-Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas, language choice, daily goal, checklists, habits, daily notes and progress. **Restore from JSON** validates the backup and asks before replacing your workspace. Earlier v1 backups still work. Backups do not transfer device alerts. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
+Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas, language choice, daily goal, checklists, habits, daily notes, progress, shifts, busy times, saved schedule, project names, tracked time and distraction journal. **Restore from JSON** validates the backup and asks before replacing your workspace. Earlier v1 backups still work. Backups do not transfer device alerts. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
 
 A compatible v0.3 workspace can be loaded explicitly if the browser exposes it in the same storage location. Its original copy stays in place. The application cannot discover data in another browser profile or at an isolated file address.
 
@@ -74,6 +90,9 @@ In the web edition, use **Settings → Device sync**, sign in with ChatGPT in th
 One encrypted copy is retained per account until overwritten or deleted. Delete it from Device sync separately from clearing the local workspace. The service keeps an account pseudonym, version, save time and encrypted payload, separate from analytics and the feedback inbox. It cannot reset a forgotten passphrase. Browser encryption uses Web Crypto with PBKDF2-SHA256, 600,000 iterations, a fresh 16-byte salt, and AES-256-GCM with a new 12-byte IV for each update. The current compact JSON limit for sync is 1,124,900 bytes. Use local JSON backup for larger workspaces.
 
 ## Phone reminders on the web
+
+Preview daily, weekday, weekly on chosen days or monthly alerts before setting them. Dates use the current device time zone. Missing monthly dates are skipped. The phone schedule covers up to 30 days and 50 alerts including existing reminders. Schedule a new batch when a series ends, or export up to 365 days to a calendar. Cancel a single occurrence or the rest of the series in Reminders. Changes in EDWIN do not cancel imported calendar events.
+
 
 Your next device reminder appears above the timer on **Focus**. Tap it to jump to the full device list. The countdown uses the local clock, switches to seconds in the last minute and moves on at the scheduled time. It cannot confirm delivery. Notifications may arrive later. Calendar imports are separate.
 
