@@ -4,7 +4,7 @@ A small focus planner for getting back to a task after an interruption. Name the
 
 Use the English or Roman Urdu interface without an account. [Open the web planner](https://shahzaibijaz2003-cmyk.github.io/edwin-focus/) to use its optional feedback and usage sharing features, or download the **offline edition** to work without a connection. Both keep your workspace in your browser.
 
-[What’s new in v0.6.0](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
+[What’s new in v0.6.1](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
 
 ## Try it in a minute
 
@@ -53,6 +53,8 @@ A compatible v0.3 workspace can be loaded explicitly if the browser exposes it i
 The timer uses the device clock to calculate elapsed time when reopened. Changing that clock can affect the result. The countdown does not schedule a background alert. Workspaces do not sync across devices.
 
 ## Phone reminders on the web
+
+Your next device reminder appears above the timer on **Focus**. Tap it to jump to the full device list. The countdown uses the local clock, switches to seconds in the last minute and moves on at the scheduled time. It cannot confirm delivery. Notifications may arrive later. Calendar imports are separate.
 
 Open **Reminders** on the Focus screen or tap the bell beside a task. Choose **+5 min**, **+15 min**, **+1 hour**, **Tomorrow 9 am** or enter a local date and time. Confirm with **Set device reminders** or download a calendar alert. If device alerts are temporarily unavailable, wait a minute and choose **Retry availability**.
 
