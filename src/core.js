@@ -71,12 +71,37 @@
   }
 
   function copyTask(item) {
-    record(item, ['title', 'step', 'minutes', 'kind'], 'task');
+    const fields = ['title', 'step', 'minutes', 'kind'];
+    for (const key of ['priority','due','repeat','series']) {
+      if (item != null && dataField(item,key)) fields.push(key);
+    }
+    record(item, fields, 'task');
     const title = text(item.title, 140, 'title', true);
     const step = text(item.step, 300, 'step');
     const minutes = integer(item.minutes, 1, 1440, 'minutes');
     check(item.kind === 'task' || item.kind === 'break', 'kind');
-    return { title, step, minutes, kind: item.kind };
+    const task = { title, step, minutes, kind: item.kind };
+    if (fields.length === 4) return task;
+    check(item.kind === 'task', 'task options');
+    if (fields.includes('priority')) {
+      check(item.priority === 'high' || item.priority === 'low', 'priority');
+      task.priority = item.priority;
+    }
+    if (fields.includes('due')) {
+      const due = text(item.due, 10, 'due', true);
+      check(/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(due) && Number.isFinite(Date.parse(due)) &&
+        new Date(due).toISOString().slice(0,10) === due, 'due');
+      task.due = due;
+    }
+    if (fields.includes('repeat')) {
+      check(['daily','weekdays','weekly'].includes(item.repeat), 'repeat');
+      task.repeat = item.repeat;
+    }
+    if (fields.includes('series')) {
+      check(fields.includes('repeat'), 'series');
+      task.series = integer(item.series, 1, 500, 'series');
+    }
+    return task;
   }
 
   function copyTimer(value, hasTask) {
@@ -88,8 +113,33 @@
     return { duration, left, end };
   }
 
+  // Only aggregated counts are kept. Earlier v1 backups have no daily field.
+  function copyDaily(value) {
+    record(value, ['goal', 'lastEnd', 'days'], 'daily');
+    const goal = integer(value.goal, 1, 1440, 'daily.goal');
+    const lastEnd = integer(value.lastEnd, 0, MAX_DATE, 'daily.lastEnd');
+    list(value.days, 366, 'daily.days');
+    let previous = '';
+    const days = value.days.map(row => {
+      record(row, ['date', 'minutes', 'sessions'], 'daily entry');
+      const date = text(row.date, 10, 'daily.date');
+      check(/^\d{4}-\d{2}-\d{2}$/.test(date) && date > previous, 'daily.date');
+      const parsed = new Date(date + 'T00:00:00Z');
+      check(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date, 'daily.date');
+      previous = date;
+      const minutes = integer(row.minutes, 1, 1000000, 'daily.minutes');
+      const sessions = integer(row.sessions, 1, minutes, 'daily.sessions');
+      check(minutes <= sessions * 1440, 'daily.minutes');
+      return { date, minutes, sessions };
+    });
+    return { goal, lastEnd, days };
+  }
+
   function validate(state) {
-    record(state, ['version', 'lang', 'tasks', 'done', 'ideas', 'note', 'timer'], 'backup');
+    const fields = ['version', 'lang', 'tasks', 'done', 'ideas', 'note', 'timer'];
+    const hasDaily = state != null && dataField(state, 'daily');
+    if (hasDaily) fields.push('daily');
+    record(state, fields, 'backup');
     check(state.version === 1, 'version');
     check(state.lang === 'en' || state.lang === 'ur', 'lang');
     list(state.tasks, 500, 'tasks');
@@ -102,7 +152,8 @@
       done: state.done.map(copyTask),
       ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
       note: text(state.note, 10000, 'note'),
-      timer: copyTimer(state.timer, state.tasks.length > 0)
+      timer: copyTimer(state.timer, state.tasks.length > 0),
+      ...(hasDaily ? { daily: copyDaily(state.daily) } : {})
     };
   }
 
