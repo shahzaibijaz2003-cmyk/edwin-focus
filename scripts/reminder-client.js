@@ -37,7 +37,7 @@ function reminderClient(endpoint) {
   }
   async function list(){
     const items=await alarms('readonly',s=>s.getAll());
-    return items.filter(row=>row.at>Date.now()).sort((a,b)=>a.at-b.at);
+    return items.filter(row=>!row.claimed&&row.at>Date.now()).sort((a,b)=>a.at-b.at);
   }
   async function status(){
     const ios=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -69,7 +69,7 @@ function reminderClient(endpoint) {
   const exclusive=work=>navigator.locks?.request?navigator.locks.request('edwin-schedule',work):work();
   const sync=(device,rows)=>send({token:device.token,endpoint:device.endpoint,
     times:[...new Set(rows.map(r=>r.at).filter(t=>t>Date.now()))].sort((a,b)=>a-b)});
-  async function add(items){
+  async function add(items,options={}){
     const now=Date.now();
     if(!registration||!key)fail('inactive');
     if(!Array.isArray(items)||!items.length||items.some(r=>!Number.isSafeInteger(r.at)||r.at<=now||
@@ -81,8 +81,10 @@ function reminderClient(endpoint) {
     return exclusive(async()=>{
       const rows=await list(),fresh=[];
       for(const row of items){
-        if(![...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at))
-          fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang});
+        if(![...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at&&r.taskUid===options.taskUid))
+          fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang,
+            ...(options.keep?{keep:true}:{}),
+            ...(options.taskUid?{taskUid:options.taskUid,followTitle:!!options.followTitle,linkedDay:options.linkedDay}:{})});
       }
       if(rows.length+fresh.length>50)fail('full');
       const manager=registration.pushManager;
@@ -104,9 +106,9 @@ function reminderClient(endpoint) {
     return exclusive(async()=>{
       const device=JSON.parse(localStorage.getItem(identity)||'null');
       if(!device?.token||!device.endpoint)fail('offline');
-      const remain=(await list()).filter(r=>id!=='all'&&r.id!==id);
+      const active=await list(),remain=active.filter(r=>id!=='all'&&r.id!==id);
       await sync(device,remain);
-      await alarms('readwrite',s=>id==='all'?s.clear():s.delete(id));
+      await alarms('readwrite',s=>{for(const row of active)if(id==='all'||id===row.id)s.delete(row.id)});
       if(!remain.length) {
         try {
           const reg=registration||await navigator.serviceWorker?.getRegistration('./');
@@ -118,6 +120,96 @@ function reminderClient(endpoint) {
       return list();
     });
   }
-  return {status,list,add,remove};
+  // Only the schedule goes over the wire. The local archive records deadlines,
+  // not proof of receipt. The worker claims a row in place before displaying it.
+  const day=86400000;
+  async function history(){
+    return exclusive(async()=>{
+      const now=Date.now();
+      const elapsed=(await alarms('readonly',s=>s.getAll()))
+        .filter(row=>row.at<=now).sort((a,b)=>b.at-a.at);
+      const visible=elapsed.filter(row=>row.keep&&row.at>=now-7*day).slice(0,50);
+      const expired=elapsed.filter(row=>row.at<now-7*day ||
+        (row.keep&&row.at<now-30*60000&&!visible.includes(row)));
+      if(expired.length)await alarms('readwrite',s=>{for(const r of expired)s.delete(r.id)});
+      return visible;
+    });
+  }
+  async function acknowledge(id){
+    return exclusive(async()=>{
+      await alarms('readwrite',s=>{
+        const req=s.get(id);
+        req.onsuccess=()=>{
+          const row=req.result;
+          if(row?.keep&&row.at<=Date.now())s.put({...row,seen:true});
+        };
+      });
+    });
+  }
+  async function clearHistory(){
+    return exclusive(async()=>{
+      const past=(await alarms('readonly',s=>s.getAll())).filter(r=>r.at<=Date.now());
+      await alarms('readwrite',s=>{for(const r of past)s.delete(r.id)});
+    });
+  }
+  // Serialize schedule changes with ordinary adds and cancellations. A failed
+  // reschedule rolls back locally. A rename is local even when offline.
+  async function replace(rows,changes){
+    if(!changes.length)return rows;
+    const revised=rows.map(r=>changes.find(v=>v.id===r.id)||r);
+    const original=rows.filter(r=>changes.some(v=>v.id===r.id));
+    const timed=changes.some(r=>rows.find(v=>v.id===r.id).at!==r.at);
+    const device=timed&&JSON.parse(localStorage.getItem(identity)||'null');
+    if(timed&&(!device?.token||!device.endpoint))fail('offline');
+    const write=items=>alarms('readwrite',s=>{for(const r of items)s.put(r)});
+    await write(changes);
+    if(timed)try{await sync(device,revised)}
+    catch(e){await write(original);throw e}
+    return list();
+  }
+  function follow(previous,item,row) {
+    const result={...row};
+    if(row.followTitle)result.title=item.title;
+    const anchor=row.linkedDay??previous.due;
+    if(item.due && anchor!==item.due){
+      const d=new Date(row.at),h=d.getHours(),m=d.getMinutes();
+      // Keep the relative day (e.g. the evening before) and local wall time.
+      if(anchor)d.setDate(d.getDate()+(Date.parse(item.due)-Date.parse(anchor))/day);
+      else {
+        const [year,month,date]=item.due.split('-').map(Number);
+        d.setFullYear(year,month-1,date);
+      }
+      if(!Number.isSafeInteger(+d)||d.getHours()!==h||d.getMinutes()!==m||
+         +d<=Date.now()||+d>Date.now()+30*day)fail('invalid');
+      result.at=+d;
+    }
+    result.linkedDay=item.due||'';
+    return result;
+  }
+  async function revise(previous,item){
+    if(!previous.uid||previous.uid!==item.uid||item.kind!=='task')return;
+    return exclusive(async()=>{
+      const rows=await list();
+      const changes=rows.filter(r=>r.taskUid===previous.uid).map(r=>follow(previous,item,r));
+      if(changes.length)return replace(rows,changes);
+    });
+  }
+  async function snooze(item,minutes){
+    if(![5,10,15].includes(minutes))fail('invalid');
+    const now=Date.now();
+    const at=Math.max(item.at,now)+minutes*60000;
+    if(at>now+30*day)fail('invalid');
+    if(item.at<=now){
+      const next=await add([{title:item.title,at,lang:item.lang}],{keep:true,taskUid:item.taskUid,followTitle:item.followTitle,linkedDay:item.linkedDay});
+      await acknowledge(item.id);
+      return next;
+    }
+    return exclusive(async()=>{
+      const rows=await list(),row=rows.find(r=>r.id===item.id);
+      if(!row||row.at!==item.at)fail('invalid');
+      return replace(rows,[{...row,at}]);
+    });
+  }
+  return {status,list,add,remove,history,acknowledge,clearHistory,revise,snooze};
 }
 module.exports={reminderClient};

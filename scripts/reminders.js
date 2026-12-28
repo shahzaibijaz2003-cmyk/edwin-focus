@@ -107,6 +107,17 @@ const style=`
  #rem-quick button{padding:6px;min-height:40px}
 }
 @media(max-width:455px){.rem-meta{flex-basis:100%;justify-content:space-between}#desk>.meta{gap:9px}}
+#rem-dialog>.row{position:sticky;top:-24px;z-index:2;background:var(--card);padding-block:12px}
+#rem-list-head{scroll-margin:78px}
+#rem-dialog .rem-item{flex-wrap:wrap;row-gap:6px;padding:12px 0}
+#rem-dialog .rem-item .rem-snooze{display:flex;flex:0 0 100%;gap:6px;align-items:center;flex-wrap:wrap}
+#rem-dialog .rem-snooze span{font-size:13px;color:var(--muted);margin-right:auto}
+#rem-dialog .rem-snooze button,#rem-dialog .rem-ack{color:var(--leaf);background:var(--wash);padding:7px 10px;border-radius:10px;font-size:13px;min-height:40px}
+#rem-dialog .rem-snooze button:hover,#rem-dialog .rem-ack:hover{box-shadow:inset 0 0 0 1px var(--leaf)}
+#rem-dialog .rem-seen{font-size:13px;color:var(--muted)}
+#rem-clear-history{margin-top:12px}
+@media(max-width:600px){#rem-dialog>.row{top:-17px}}
+@media(max-width:390px){#rem-dialog .rem-snooze button{padding:7px;font-size:12px}}
 `;
 const dashboard=`
     <button id="rem-next" type="button" aria-haspopup="dialog" hidden>
@@ -131,12 +142,14 @@ const dialog=`
   <div id="rem-many" hidden><p data-rem="planHint"></p><div id="rem-agenda"></div></div>
   <p id="rem-availability" role="status"></p>
   <button type="button" id="rem-retry" data-rem="retry" hidden></button>
+  <p class="hint" id="rem-linked" data-rem="linked" hidden></p>
   <p class="hint" data-rem="notice"></p>
   <button class="dark wide" id="rem-push" type="button" disabled>${bell}<span data-rem="send"></span></button>
   <button class="outline wide" id="rem-calendar" type="button" data-rem="calendar"></button>
   <p id="rem-message" role="status" aria-live="polite"></p>
   <details><summary data-rem="help"></summary>
     <p class="hint" data-rem="apple"></p>
+    <p class="hint" data-rem="sound"></p>
     <p class="hint" data-rem="guide"></p>
   </details>
   <div class="rem-group"><h3 id="rem-list-head" tabindex="-1" data-rem="upcoming"></h3>
@@ -144,9 +157,27 @@ const dialog=`
     <div id="rem-existing"></div>
     <button class="risk outline" id="rem-all" type="button" data-rem="clear" hidden></button>
   </div>
+  <div id="rem-past" class="rem-group" hidden>
+    <h3 data-rem="recent"></h3>
+    <p class="hint" data-rem="recentInfo"></p>
+    <div id="rem-past-list"></div>
+    <button class="outline" type="button" id="rem-clear-history" data-rem="erase"></button>
+  </div>
 </dialog>`;
 
 const copy={
+ recent:['Recent reminders','Guzri hui yaad dehaniyan'],
+ recentInfo:['Last 7 days, up to 50. These are scheduled times. Delivery is unconfirmed.','Pichlay 7 din ke 50 tak muqarrar auqaat. Alert milne ki tasdeeq nahi hui.'],
+ seen:['Seen','Dekh liya'],mark:['Mark seen','Dekh liya'],
+ snooze:['Snooze','Dobara'],delay:['Delay','Aagay karein'],
+ postponed:['Reminder rescheduled.','Yaad dehani ka waqt badal gaya.'],
+ erase:['Clear history','Record saaf karein'],
+ eraseAsk:['Clear past reminders on this device? Upcoming alerts stay scheduled.','Is device par guzri yaad dehaniyan hata dein? Aanay walay alerts barqarar rahenge.'],
+ updated:['Linked reminders updated.','Juri yaad dehaniyan badal di gayi hain.'],
+ syncFail:['Task saved. Check linked alerts in Reminders. The update failed.','Kaam save ho gaya. Yaad dehani nahi badli. Alerts check karein.'],
+ linked:['This alert follows the task name and due date. A custom alert name stays as written.','Yeh alert kaam ke naam aur tareekh ke saath badlay ga. Agar alag naam likhen to woh barqarar rahay ga.'],
+ sound:['For sound, turn off Silent Mode and check Settings → Notifications → EDWIN Focus → Sounds. Focus modes can silence alerts.','Awaaz ke liye Silent Mode band karein aur Settings → Notifications → EDWIN Focus → Sounds check karein. Focus mode se bhi awaaz band ho sakti hai.'],
+
  next:['Next reminder','Agli yaad dehani'],today:['Today','Aaj'],tomorrowLabel:['Tomorrow','Kal'],
  heading:['Reminders','Yaad dehani'],
  plan:['Remind me of tasks','Kaam yaad dilayein'],
@@ -160,16 +191,16 @@ const copy={
  close:['Close reminders','Band karein'],
  send:['Set device reminders','Device par yaad dehani lagayein'],
  calendar:['Download calendar alerts (.ics)','Calendar alerts lein (.ics)'],
- notice:['Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay on this device and may appear on the lock screen. Alerts can arrive late.',
-   'Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai.'],
+ notice:['Device alerts share your browser’s push address and due times with EDWIN for up to 30 days. Titles stay here, appear in 7-day history and may show on the lock screen. Alerts can arrive late.',
+   'Device alerts ke liye browser ka push pata aur waqt 30 din tak EDWIN ke paas rehte hain. Naam isi device par 7 din ke record mein rehte hain aur lock screen par nazar aa sakte hain. Alert der se aa sakta hai.'],
  help:['iPhone and calendar setup','iPhone aur calendar ki madad'],
  apple:['On iPhone, open EDWIN in Safari, tap Share, choose Add to Home Screen and open the new icon. Set a device reminder there and allow notifications.',
    'iPhone par Safari mein EDWIN kholein. Share mein Add to Home Screen dabayein. Naye icon se EDWIN khol kar yaad dehani lagayein aur notifications ki ijazat dein.'],
  guide:['Import the .ics file once in your calendar. Check local times and turn on alerts. Calendar files include titles and may sync to your calendar account. Skip duplicate imports.',
    'Calendar mein .ics file aik baar import karein. Maqami waqt check karein aur alerts on karein. File mein naam bhi hote hain jo calendar account par sync ho sakte hain.'],
  upcoming:['Device reminders','Device ki yaad dehaniyan'],
- independent:['Changing a task or plan does not cancel alerts. Cancel device alerts here and imported events in your calendar.',
-   'Kaam ya mansooba badalne se alerts band nahi hote. Device alerts yahan se aur calendar ke alerts apne calendar se hatayein.'],
+ independent:['New reminders set from a task bell follow changes to its name and due date. Cancel alerts separately here and in your calendar.',
+   'Kaam ki ghanti se lagaye naye alerts naam aur tareekh ke saath badalte hain. Alerts yahan aur calendar mein alag se hatayein.'],
  cancel:['Cancel','Hatayein'],clear:['Cancel all device alerts','Saari yaad dehaniyan hatayein'],
  confirm:['Cancel all EDWIN reminders on this browser?','Is browser par EDWIN ki saari yaad dehaniyan hata dein?'],
  checking:['Checking device alerts…','Device check ho raha hai…'],
@@ -196,7 +227,7 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
  const lang=()=>document.documentElement.lang.startsWith('ur')?'ur':'en';
  const t=k=>copy[k][lang()==='ur'?1:0];
  const P=globalThis.EdwinPlan;
- let client,plan=null,busy=false,ready=false,checked=0,opened=0,submitted=false;
+ let linkedTask=null,client,plan=null,busy=false,ready=false,checked=0,opened=0,submitted=false;
  try{client=reminderClient(endpoint)}catch{client=null}
  // This panel only reads existing local alarms. It never requests push permission.
  let saved=[],refreshId=0,timerId=null;
@@ -254,7 +285,7 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
  };
  function list(box,items,cancel=false){
   box.replaceChildren();
-  if(cancel)el('all').hidden=!items.length;
+  if(cancel){el('all').hidden=!items.length;showHistory()}
   if(!items.length){addText(box,'p',t(cancel?'empty':'noPlan')).className='hint';return}
   for(const item of items.slice().sort((a,b)=>a.at-b.at)){
    const row=addText(box,'div','');row.className='rem-item';
@@ -265,15 +296,84 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
    if(cancel){
     const button=addText(row,'button',t('cancel'));
     button.setAttribute('aria-label',t('cancel')+' · '+item.title);
-    button.onclick=()=>change(item.id)
+    button.onclick=()=>change(item.id);
+    snoozeButtons(row,item,false)
    }
   }
+ }
+ function snoozeButtons(row,item,past){
+  const tools=addText(row,'div','');
+  tools.className='rem-snooze';
+  addText(tools,'span',t(past?'snooze':'delay'));
+  for(const minutes of [5,10,15]){
+   const b=addText(tools,'button',(past?'':'+')+minutes+' min');
+   b.type='button';
+   b.dataset.schedule='yes';
+   b.setAttribute('aria-label',t(past?'snooze':'delay')+' '+minutes+' min · '+item.title);
+   b.onclick=()=>journalAction('snooze',item,minutes)
+  }
+ }
+ let historyVersion=0;
+ async function showHistory(){
+  if(!client?.history)return;
+  const version=++historyVersion;
+  try{
+   const recent=await client.history();
+   if(version!==historyVersion)return;
+   const box=el('past-list');
+   box.replaceChildren();
+   el('past').hidden=!recent.length;
+   for(const item of recent){
+    const row=addText(box,'div','');
+    row.className='rem-item';
+    const col=addText(row,'div','');
+    addText(col,'b',item.title).dir='auto';
+    const d=new Date(item.at);
+    addText(col,'time',d.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})).dateTime=d.toISOString();
+    if(item.seen)addText(row,'span',t('seen')).className='rem-seen';
+    else{
+     const read=addText(row,'button',t('mark'));
+     read.className='rem-ack';
+     read.type='button';
+     read.setAttribute('aria-label',t('mark')+' · '+item.title);
+     read.onclick=()=>journalAction('ack',item);
+     snoozeButtons(row,item,true);
+    }
+   }
+   update();
+  }catch{if(version===historyVersion)say('listFail',true)}
+ }
+ async function journalAction(action,item,minutes){
+  if(busy||!client)return;
+  try{
+   busy=true;update();say('saving');
+   if(action==='snooze'){
+    const rows=await client.snooze(item,minutes);
+    remember(rows);list(el('existing'),rows,true);
+    say('postponed');
+   }else{
+    if(action==='ack')await client.acknowledge(item.id);
+    else await client.clearHistory();
+    await showHistory();say('');
+   }
+  }catch(e){fail(e)}
+  finally{busy=false;update()}
+ }
+ el('clear-history').onclick=()=>{if(confirm(t('eraseAsk')))journalAction('clear')};
+ async function edited(previous,item,toast){
+  if(!client?.revise||!previous?.uid||item.kind!=='task'||
+     (previous.title===item.title&&previous.due===item.due))return;
+  try{
+   const rows=await client.revise(previous,item);
+   if(rows){remember(rows);toast(t('updated'))}
+  }catch{toast(t('syncFail'));refresh()}
  }
  function update(){
   el('push').disabled=!ready||busy||submitted;
   el('all').disabled=busy;
   el('retry').disabled=busy;
-  dialog.querySelectorAll('.rem-item button,input,#rem-quick button').forEach(n=>n.disabled=busy)
+  el('clear-history').disabled=busy;
+  dialog.querySelectorAll('.rem-item button,input,#rem-quick button').forEach(n=>n.disabled=busy||(!ready&&n.dataset.schedule==='yes'))
  }
  function availability(state){
   ready=state==='ready';
@@ -313,7 +413,13 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
   try{
    busy=true;update();say('saving');
    // add runs synchronously up to its own permission request in the click task.
-   const next=await (id===undefined?client.add(selection().alerts):client.remove(id));
+   const opts={keep:true};
+   if(linkedTask){
+    opts.taskUid=linkedTask.uid;
+    opts.linkedDay=linkedTask.due||'';
+    opts.followTitle=linkedTask.title===el('title').value.trim();
+   }
+   const next=await (id===undefined?client.add(selection().alerts,opts):client.remove(id));
    remember(next);list(el('existing'),next,true);submitted=id===undefined;
    say(submitted?'saved':'removed')
   }catch(error){
@@ -359,6 +465,9 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
  el('close').onclick=()=>dialog.close();
  function open(task,schedule,showList=false){
   translate();plan=schedule||null;ready=false;submitted=false;say('');
+  linkedTask=!plan&&task?.kind==='task'&&task.uid?task:null;
+  el('linked').hidden=!linkedTask;
+  el('past').hidden=true;
   el('many').hidden=!plan;el('single').hidden=!!plan;
   if(plan){
    el('agenda').replaceChildren();
@@ -389,7 +498,9 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,
  globalThis.addEventListener?.('pageshow',event=>{if(event.persisted)refresh()});
  globalThis.addEventListener?.('focus',refresh);
  refresh();
- return {open,translate}
+ // Expire old titles on the next visit, even if the reminder panel stays closed.
+ if(client?.history)client.history().catch(()=>{});
+ return {open,translate,edited}
 }
 
 function addReminders(input,endpoint) {
@@ -407,6 +518,14 @@ function addReminders(input,endpoint) {
  patch('<div id="toast"',dialog+'\n<div id="toast"');
  patch('<script>\n/* EDWIN Focus.', '<script>\n'+script+'\n</script>\n<script>\n/* EDWIN Focus.');
  patch('globalThis.EdwinSharing?.translate();','globalThis.EdwinSharing?.translate();\n    globalThis.EdwinReminders?.translate();');
+ patch('/* online:linked-edit */',`if(original?.uid&&!warning)globalThis.EdwinReminders.edited(original,item,toast);`);
+ patch('/* online:linked-init */',`function linkForReminder(task){
+    if (!task.uid && !warning && globalThis.crypto?.randomUUID) {
+      task.uid=crypto.randomUUID();
+      save();
+      if(warning)delete task.uid;
+    }
+  }`);
  patch('/* online:task-bell */',`if(task.kind==='task'){
         const bellButton=document.createElement('button');
         bellButton.type='button';
@@ -414,10 +533,11 @@ function addReminders(input,endpoint) {
         bellButton.setAttribute('aria-haspopup','dialog');
         bellButton.append(icon('bell'));
         label(bellButton,(state.lang==='ur'?'Yaad dehani lagaayein':'Set reminder')+' · '+task.title);
+        bellButton.addEventListener('click',()=>linkForReminder(task));
         bellButton.onclick=()=>globalThis.EdwinReminders.open(task);
         row.append(bellButton);
       }`);
- patch("$('calendar').onclick = ()=>{",`$('rem-open').onclick=()=>globalThis.EdwinReminders?.open(state.tasks[0]);
+ patch("$('calendar').onclick = ()=>{",`$('rem-open').onclick=()=>globalThis.EdwinReminders?.open(state.tasks[0]&&{...state.tasks[0],uid:undefined});
   $('rem-plan').onclick=()=>{if(rows)globalThis.EdwinReminders?.open(null,{date:$('day').value,rows})};
   $('calendar').onclick = ()=>{`);
  return input

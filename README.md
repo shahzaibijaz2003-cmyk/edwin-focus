@@ -4,7 +4,7 @@ A small focus planner for getting back to a task after an interruption. Name the
 
 Use the English or Roman Urdu interface without an account. [Open the web planner](https://shahzaibijaz2003-cmyk.github.io/edwin-focus/) to use its optional feedback and usage sharing features, or download the **offline edition** to work without a connection. Both keep your workspace in your browser.
 
-[What’s new in v0.6.1](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
+[What’s new in v0.7.0](CHANGELOG.md)  ·  [Download the portable app](dist/EDWIN-Focus.html)  ·  [Try the five-minute exercise](docs/TRY.md)  ·  [Use the CLI](docs/CLI.md)
 
 ## Try it in a minute
 
@@ -29,9 +29,16 @@ Web par **Nahi, shukriya** chun kar bhi saare kaam kar sakte hain. **Raazdaari**
 
 ## Track focus time
 
-Open **Progress** to change the daily goal (60 minutes by default), review seven days at a time and select a day to see its minutes and sessions. Finishing at least one focus countdown each day keeps your streak going. Breaks and tasks marked done early earn no focus minutes.
+Open **Progress** to change the daily goal (60 minutes by default), review seven days at a time and select a day to see its minutes and sessions. Finishing at least one focus countdown each day keeps your streak going. Finishing early with **Done** saves the active seconds you spent and credits whole minutes toward the goal. Breaks, idle time, pauses, resets and deleted timers earn no extra credit. Only full countdowns count toward the session total and streak.
 
 Minutes count on the local date the timer ends, even if you reopen the planner later. The last 366 active days of totals stay in your browser. You can use Progress with usage sharing turned off.
+
+## Work through a week
+
+- On **Planner**, choose a date in **Weekly calendar** to inspect tasks due that day or add one with the date filled in. Use the week controls to go back or ahead. Dates use the calendar on your device.
+- Expand **Checklist** when editing a task to add up to 12 steps. Check steps off in the queue. A new recurring occurrence starts with its steps unchecked.
+- On **Progress**, open **Morning briefing** to see deadlines and write down a priority. Use **Evening review** to reflect and review your morning note. Keep the latest 30 daily entries. **Habits** lets you track up to 20 routines and adjust the latest seven days. Each habit remembers up to 366 check-ins.
+- On the web, choose **Commands** below the timer. Type or say “Add task Read for 25 minutes”, “Remind me in 5 minutes to call home” or “Plan 45 minutes for revision and writing”. Review the transcript and draft before saving. Your browser may use a remote speech service when you explicitly start listening. EDWIN does not store audio. If speech is unsupported or blocked, type the command.
 
 ## Plan a fixed window
 
@@ -42,21 +49,37 @@ If you have one hour before a shift, enter 60 minutes and one task per line. Wit
 - **Save .ics** downloads a calendar file containing the titles and times. Review it before importing. Times follow the receiving calendar’s local clock. A +1 marks the next day. Check plans across daylight-saving changes. Importing twice can create duplicates.
 - The planner draft lasts for the current page. Export it or add it to the queue before reloading. The timer never starts the next block by itself.
 
+### Smart planning
+
+In **Planner → Smart planning**, enter “90 minutes: revision, writing, lunch” or “90 minute: parhai, likhai aur lunch”. Choose **Preview plan**. Leave the field blank to fit existing tasks into your time budget using urgency, priority and the original durations. Shorter tasks can fit when a larger one cannot. **Start now** moves the draft to the current minute or next whole minute. Review before copying. Existing alerts stay at their original times.
+
+With a compatible installed language model, **Use on-device AI** can turn a free-form English note into a draft. Only the note and default time are provided to the local model. It can make mistakes. EDWIN never silently downloads a model or sends prompts to a remote AI service. Local rules work without a model.
+
+The web schedule also has a **Google Calendar** menu. Pick one event and open its draft. This shares that title, date, time and time zone with Google via a link that can remain in browser history. Verify details and save on Google. Calendar changes are independent of EDWIN.
+
 ## Where work lives
 
 The app uses browser local storage. Keep the same path, browser and profile. Some browsers isolate or disable storage for local files. Moving or renaming the file, clearing site data or using private browsing can make saved work unavailable. Use one editing tab at a time. If a second tab changes the data, the stale tab stops saving and displays a warning.
 
-Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas, language choice, daily goal and progress. **Restore from JSON** validates the backup and asks before replacing your workspace. Earlier v1 backups still work. Backups do not transfer device alerts. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
+Choose **Backup & restore** to download a plain JSON copy of the active queue, completed tasks, timer, notes, ideas, language choice, daily goal, checklists, habits, daily notes and progress. **Restore from JSON** validates the backup and asks before replacing your workspace. Earlier v1 backups still work. Backups do not transfer device alerts. Keep a second copy somewhere private. Backups and calendar files are unencrypted. Never attach them to public issues.
 
 A compatible v0.3 workspace can be loaded explicitly if the browser exposes it in the same storage location. Its original copy stays in place. The application cannot discover data in another browser profile or at an isolated file address.
 
-The timer uses the device clock to calculate elapsed time when reopened. Changing that clock can affect the result. The countdown does not schedule a background alert. Workspaces do not sync across devices.
+The timer uses the device clock to calculate elapsed time when reopened. Changing that clock can affect the result. The countdown does not schedule a background alert. Cross-device transfer is optional and manual on the web.
+
+### Optional device sync
+
+In the web edition, use **Settings → Device sync**, sign in with ChatGPT in the connection tab and request a 15-minute code. Paste it only in EDWIN and check your copy. Choose a separate passphrase of at least 12 characters. Save on one device, then use the same account, a fresh code and the same passphrase to load on another device. This is a manual snapshot transfer. Back up first. Loading replaces local work including a running timer. Concurrent writes are rejected if the server revision changed. Device alerts and unsaved drafts do not transfer. Disconnect revokes the active code. Closing the dialog clears its inputs but does not revoke a code. Do not share codes or passphrases.
+
+One encrypted copy is retained per account until overwritten or deleted. Delete it from Device sync separately from clearing the local workspace. The service keeps an account pseudonym, version, save time and encrypted payload, separate from analytics and the feedback inbox. It cannot reset a forgotten passphrase. Browser encryption uses Web Crypto with PBKDF2-SHA256, 600,000 iterations, a fresh 16-byte salt, and AES-256-GCM with a new 12-byte IV for each update. The current compact JSON limit for sync is 1,124,900 bytes. Use local JSON backup for larger workspaces.
 
 ## Phone reminders on the web
 
 Your next device reminder appears above the timer on **Focus**. Tap it to jump to the full device list. The countdown uses the local clock, switches to seconds in the last minute and moves on at the scheduled time. It cannot confirm delivery. Notifications may arrive later. Calendar imports are separate.
 
 Open **Reminders** on the Focus screen or tap the bell beside a task. Choose **+5 min**, **+15 min**, **+1 hour**, **Tomorrow 9 am** or enter a local date and time. Confirm with **Set device reminders** or download a calendar alert. If device alerts are temporarily unavailable, wait a minute and choose **Retry availability**.
+
+Delay a future alert by 5, 10 or 15 minutes. After it is due, snooze it from now or mark it seen. Recent history holds up to 50 entries for seven days locally. Due times do not prove delivery. Clear this history separately. New alerts made via the task bell follow name changes and due-date shifts. A custom alert title stays unchanged. Check the list after an edit, especially if offline. Clearing a due date or deleting a task does not cancel device alerts.
 
 To use the times in a plan, build the schedule and choose **Remind me of tasks**. Review the local times. Breaks and past start times are skipped.
 

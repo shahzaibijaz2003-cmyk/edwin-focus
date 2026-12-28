@@ -30,8 +30,9 @@ async function takeDue() {
         if (!cursor) return;
         const row = cursor.value;
         if (!Number.isSafeInteger(row.at) || row.at <= now + EARLY) {
-          if (Number.isSafeInteger(row.at) && row.at >= now - LATE) due.push(row);
-          cursor.delete();
+          if (!row.claimed && !row.seen && Number.isSafeInteger(row.at) && row.at >= now - LATE) due.push(row);
+          if (!row.keep || !Number.isSafeInteger(row.at) || row.at < now - 7 * 86400000) cursor.delete();
+          else if (!row.claimed) cursor.update({...row, claimed:true});
         }
         cursor.continue();
       };

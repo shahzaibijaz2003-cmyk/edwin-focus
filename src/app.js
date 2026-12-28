@@ -16,6 +16,7 @@
   const word = name => globalThis.EdwinWords[name][state.lang === 'ur' ? 1 : 0];
   const text = (id,value) => { $(id).textContent = value; };
   const path = {
+    mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6',
     bell:'M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1',
     chart:'M4 20V12M12 20V4M20 20V8',
     target:'M22 12a10 10 0 1 1-10-10m6 10a6 6 0 1 1-6-6m0 6 8-8m-4 4 1-4 4-2-1 3 3-1-3 4z',
@@ -151,7 +152,7 @@
     const now = new Date();
     const currentDay = localDate(now);
     if (currentDay!==lastDay) {
-      if (lastDay) { D.render(state,save); T.refresh(state); }
+      if (lastDay) { D.render(state,save); T.refresh(state,save); globalThis.EdwinRoutine.render(state,save); }
       lastDay = currentDay;
     }
     if (state.lang === 'ur') {
@@ -168,6 +169,8 @@
     });
     all('[data-label]').forEach(n=>label(n,word(n.dataset.label)));
     appearance();
+    smart.translate();
+    /* online:language */
     $('idea').placeholder = word('idea');
     $('note').placeholder = word('noteHint');
     $('list').placeholder = samples().map(t=>t.title).join('\n');
@@ -197,6 +200,7 @@
       state.timer = settled;
       save();
       D.render(state,save);
+      globalThis.EdwinRoutine.render(state,save);
       toast(word('ended'));
       hero();
       return;
@@ -302,7 +306,8 @@
     if ($('note').value !== state.note) $('note').value = state.note;
     hero();
     D.render(state,save);
-    T.refresh(state);
+    T.refresh(state,save);
+    globalThis.EdwinRoutine.render(state,save);
     storageStatus();
   }
   function commit() { save(); draw(); }
@@ -382,6 +387,7 @@
     const err = T.read(item);
     if (err) return text('taskError',err);
     const original = state.tasks[editAt];
+    if (original?.uid) item.uid=original.uid;
     if (original?.series && item.repeat && item.repeat===original.repeat) item.series=original.series;
     const resets = editAt===0 && state.tasks[0].minutes!==item.minutes;
     if (resets && !confirmReset()) return;
@@ -395,6 +401,7 @@
     }
     $('editor').close();
     commit();
+    /* online:linked-edit */
   };
   $('park').onsubmit = e=>{
     e.preventDefault();
@@ -421,6 +428,7 @@
     });
     dateLabel();
     if (selected===2) D.render(state,save);
+    globalThis.EdwinRoutine.render(state,save);
     window.scrollTo(0,0);
   }
   $('home').onclick = ()=>screen(0);
@@ -438,6 +446,7 @@
     return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   }
   function newPlan() {
+    smart.clear();
     const now = new Date();
     $('day').value = localDate(now);
     $('from').value = pad(now.getHours())+':'+pad(now.getMinutes());
@@ -448,6 +457,7 @@
     renderPlan();
   }
   function renderPlan(failed=false) {
+    /* online:google */
     $('usePlan').hidden = !rows;
     if (!rows) {
       empty('output',failed?'invalidPlan':'emptyPlan','plan');
@@ -463,7 +473,7 @@
       $('output').append(slot);
     }
     $('output').append(node('p','hint',P.clockLabel(rows[0].from)+' – '+
-      P.clockLabel(rows.at(-1).to)+'  ·  '+$('total').value+' min'));
+      P.clockLabel(rows.at(-1).to)+'  ·  '+(rows.at(-1).to-rows[0].from)+' min'));
   }
   $('build').oninput = ()=>{ rows=null; renderPlan(); };
   $('build').onsubmit = e=>{
@@ -545,7 +555,7 @@
     if (!file) return;
     text('dataError','');
     try {
-      if (file.size>2000000) throw new RangeError();
+      if (file.size>8000000) throw new RangeError();
       const raw = await file.text();
       if ($('vault').open) restore(raw);
     } catch { text('dataError',word('dataBad')); }
@@ -567,6 +577,9 @@
       localStorage.removeItem(probe);
     } catch { warning = 'blocked'; }
   }
+  const smart=globalThis.EdwinSmart.mount({getState:()=>state,localDate,commitPlan:list=>{rows=list;renderPlan();}});
+  /* online:features */
+  /* online:linked-init */
   translate();
   newPlan();
   draw();

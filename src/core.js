@@ -72,7 +72,7 @@
 
   function copyTask(item) {
     const fields = ['title', 'step', 'minutes', 'kind'];
-    for (const key of ['priority','due','repeat','series']) {
+    for (const key of ['priority','due','repeat','series','checks','uid']) {
       if (item != null && dataField(item,key)) fields.push(key);
     }
     record(item, fields, 'task');
@@ -81,8 +81,23 @@
     const minutes = integer(item.minutes, 1, 1440, 'minutes');
     check(item.kind === 'task' || item.kind === 'break', 'kind');
     const task = { title, step, minutes, kind: item.kind };
-    if (fields.length === 4) return task;
+    if (fields.includes('uid')) {
+      const uid=text(item.uid,36,'task.uid',true);
+      check(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(uid),'task.uid');
+      task.uid=uid;
+    }
+    if (fields.length === (task.uid ? 5 : 4)) return task;
     check(item.kind === 'task', 'task options');
+    if (fields.includes('checks')) {
+      list(item.checks,12,'task.checks');
+      check(item.checks.length>0,'task.checks');
+      task.checks=item.checks.map(entry=>{
+        record(entry,['label','done'],'checklist step');
+        const label=text(entry.label,100,'step label',true);
+        check(!/[\r\n]/.test(label) && typeof entry.done==='boolean','checklist step');
+        return {label,done:entry.done};
+      });
+    }
     if (fields.includes('priority')) {
       check(item.priority === 'high' || item.priority === 'low', 'priority');
       task.priority = item.priority;
@@ -121,16 +136,20 @@
     list(value.days, 366, 'daily.days');
     let previous = '';
     const days = value.days.map(row => {
-      record(row, ['date', 'minutes', 'sessions'], 'daily entry');
+      const fields=['date','minutes','sessions'];
+      const hasPartial=row!=null && dataField(row,'partialSec');
+      if (hasPartial) fields.push('partialSec');
+      record(row, fields, 'daily entry');
       const date = text(row.date, 10, 'daily.date');
       check(/^\d{4}-\d{2}-\d{2}$/.test(date) && date > previous, 'daily.date');
       const parsed = new Date(date + 'T00:00:00Z');
       check(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date, 'daily.date');
       previous = date;
-      const minutes = integer(row.minutes, 1, 1000000, 'daily.minutes');
-      const sessions = integer(row.sessions, 1, minutes, 'daily.sessions');
-      check(minutes <= sessions * 1440, 'daily.minutes');
-      return { date, minutes, sessions };
+      const partialSec = hasPartial ? integer(row.partialSec,1,60000000,'daily.partialSec') : 0;
+      const minutes = integer(row.minutes, hasPartial?0:1, 1000000, 'daily.minutes');
+      const sessions = integer(row.sessions, minutes?1:0, minutes, 'daily.sessions');
+      check(minutes <= sessions * 1440 && minutes*60+partialSec<=60000000, 'daily.minutes');
+      return { date, minutes, sessions, ...(hasPartial ? {partialSec} : {}) };
     });
     return { goal, lastEnd, days };
   }
@@ -139,21 +158,27 @@
     const fields = ['version', 'lang', 'tasks', 'done', 'ideas', 'note', 'timer'];
     const hasDaily = state != null && dataField(state, 'daily');
     if (hasDaily) fields.push('daily');
+    const hasRoutine = state != null && dataField(state, 'routine');
+    if (hasRoutine) fields.push('routine');
     record(state, fields, 'backup');
     check(state.version === 1, 'version');
     check(state.lang === 'en' || state.lang === 'ur', 'lang');
     list(state.tasks, 500, 'tasks');
     list(state.done, 500 - state.tasks.length, 'done');
     list(state.ideas, 300, 'ideas');
+    const tasks=state.tasks.map(copyTask),done=state.done.map(copyTask);
+    const links=[...tasks,...done].map(task=>task.uid).filter(Boolean);
+    check(new Set(links).size===links.length,'duplicate task.uid');
     return {
       version: 1,
       lang: state.lang,
-      tasks: state.tasks.map(copyTask),
-      done: state.done.map(copyTask),
+      tasks,
+      done,
       ideas: state.ideas.map(idea => text(idea, 300, 'idea', true)),
       note: text(state.note, 10000, 'note'),
       timer: copyTimer(state.timer, state.tasks.length > 0),
-      ...(hasDaily ? { daily: copyDaily(state.daily) } : {})
+      ...(hasDaily ? { daily: copyDaily(state.daily) } : {}),
+      ...(hasRoutine ? { routine: (globalThis.EdwinRoutine || require('./routine.js')).validate(state.routine) } : {})
     };
   }
 

@@ -108,6 +108,19 @@
   </section>
   <section id="planning" hidden>
     <div class="intro"><h1 data-t="block"></h1><p data-t="blockInfo"></p></div>
+    <details id="smart">
+      <summary id="smart-title"></summary>
+      <label id="smart-label" for="smart-input"></label>
+      <textarea id="smart-input" rows="2" maxlength="1200" dir="auto"></textarea>
+      <p class="hint" id="smart-help"></p>
+      <div class="actions">
+        <button id="smart-go" type="button" class="dark"></button>
+        <button id="smart-now" type="button" class="outline"></button>
+        <button id="smart-ai" type="button" class="outline" hidden></button>
+      </div>
+      <span id="smart-ai-info"></span>
+      <p class="hint" id="smart-status" role="status"></p>
+    </details>
     <div class="panes">
       <form class="card" id="build">
         <div class="duo">
@@ -136,7 +149,7 @@
   </section>
   <section id="daily" hidden></section>
   <footer>
-    <span>EDWIN Focus &nbsp;·&nbsp; v0.6.0</span>
+    <span>EDWIN Focus &nbsp;·&nbsp; v0.7.0</span>
     <button class="mini" id="data" data-icon="save" data-t="data"></button>
   </footer>
 </main>

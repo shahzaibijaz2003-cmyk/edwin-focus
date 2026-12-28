@@ -1,0 +1,11 @@
+#smart{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:17px 22px;margin-top:18px}
+#smart>summary{font-size:17px}
+#smart label{display:block;margin:14px 0 6px;font-size:15px}
+#smart .actions{gap:8px;margin-top:12px}
+#smart button{padding:10px 15px}
+#smart-status:empty{margin:0}
+#smart-status{color:var(--leaf);font-weight:550}
+#smart-input{font-size:16px}
+#smart-ai-info{display:block;font-size:13px;color:var(--muted);margin:8px 0}
+#rt-short{flex-wrap:wrap}
+@media(max-width:500px){#smart{padding:15px}#smart .actions button{flex:auto}}
