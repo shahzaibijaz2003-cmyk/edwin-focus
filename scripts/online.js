@@ -35,8 +35,8 @@ const words = {
   feedback:['Feedback','Raaye'],
   privacy:['Privacy','Raazdaari'],
   caption:['Share usage stats?','Istemaal ki maloomat bhejein?'],
-  summary:['With your permission, EDWIN counts page views and focus timer starts and finishes by language, device type and approximate country. A random browser ID lasts up to 90 days. Tasks and notes stay here.',
-    'Aap ki ijazat se EDWIN page khulne aur focus timer shuru aur khatam hone ki ginati rakhega. Is mein zabaan, device ki qisam, mulk ka andaza aur 90 din tak ek random browser ID shaamil hain. Kaam aur notes yahin rahenge.'],
+  summary:['With your permission, EDWIN counts page views and focus timer starts and finishes by language, device type and approximate country. A random browser ID lasts up to 90 days. Usage stats exclude tasks and notes.',
+    'Aap ki ijazat se EDWIN page khulne aur focus timer shuru aur khatam hone ki ginati rakhega. Is mein zabaan, device ki qisam, mulk ka andaza aur 90 din tak ek random browser ID shaamil hain. Kaam aur notes in aankron mein nahi honge.'],
   details:['Details','Tafseel'],
   yes:['Allow','Ijazat dein'],no:['No thanks','Nahi, shukriya'],close:['Close','Band karein'],
   privacyTitle:['Your privacy','Aap ki raazdaari'],
@@ -332,7 +332,15 @@ function hosted(input,endpoint=origin) {
     input=input.replace(token,()=>replacement);
   }
   patch("connect-src 'none'",'connect-src '+(endpoint==='self'?"'self'":endpoint));
-  patch('v0.6.0','v0.6.1 · Web');
+  patch('v0.7.0','v0.7.0 · Web');
+  patch('/* online:google */', "globalThis.EdwinGoogle?.render(rows, $('day').value, state.lang);");
+  const extra="globalThis.EdwinGoogle=("+require('./google.js').calendar.toString()+")();\n";
+  const remote=endpoint==='self'?'location.origin':JSON.stringify(endpoint);
+  const plugins=extra+"globalThis.EdwinVoice=("+require('./voice.js').voice.toString()+")({edit,screen,toast,icon});\n"+
+    "globalThis.EdwinSync=("+require('./device-sync.js').deviceSync.toString()+")().mount({origin:"+remote+",getState:()=>state,replace,canWrite:()=>!warning});";
+  if(/<\/script/i.test(plugins))throw Error('Invalid planner module');
+  patch('/* online:features */',plugins);
+  patch('/* online:language */','globalThis.EdwinVoice?.translate(); globalThis.EdwinSync?.translate();');
   patch('</style>',style+'\n</style>');
   patch('</nav>',`  <button type="button" id="ef-feedback" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6"/></svg><span data-copy="feedback"></span></button>\n    </nav>`);
   patch('<footer>',banner+'\n  <footer>');

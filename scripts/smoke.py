@@ -271,6 +271,8 @@ def check_browser(browser, width, height, mobile, scenario):
 
 
 if __name__ == "__main__":
+    import reminder_smoke
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=PROFILES, help="Run one profile (default: both)")
     args = parser.parse_args()
@@ -282,5 +284,6 @@ if __name__ == "__main__":
             for profile in [args.profile] if args.profile else PROFILES:
                 for scenario in (exercise, exercise_upgrades):
                     check_browser(browser, *PROFILES[profile], scenario)
+                reminder_smoke.check(browser, *PROFILES[profile], check_layout)
         finally:
             browser.close()
