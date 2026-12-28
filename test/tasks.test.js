@@ -94,3 +94,65 @@ test('text and filters combine without changing queue position or contents',()=>
   assert.equal(m('missing','today'),false);
   assert.equal(T.matches(task(),'','overdue','2026-12-29'),false);
 });
+
+test('subtasks are searchable, portable and independent for recurring tasks',()=>{
+  const checks=[{label:'Find the blue jacket',done:true},{label:'Fold it',done:false}];
+  const s=fresh([task({checks,repeat:'daily'})]);
+  assert.equal(T.matches(s.tasks[0],'JACKET','all'),true);
+  const copy=C.validate(s);
+  assert.deepEqual(copy.tasks[0].checks,checks);
+  assert.notEqual(copy.tasks[0].checks[0],checks[0]);
+  assert.ok(T.finish(copy,'2026-12-28'));
+  assert.ok(copy.tasks[0].checks.every(c=>!c.done));
+  assert.deepEqual(copy.done[0].checks,checks);
+  T.undo(copy,0);
+  assert.equal(copy.tasks.length,1);
+  assert.deepEqual(copy.tasks[0].checks,checks);
+  T.finish(copy,'2026-12-28');
+  copy.tasks[0].checks[1].done=true;
+  T.undo(copy,0);
+  assert.equal(copy.tasks.length,2);
+  assert.equal(copy.tasks[0].checks[1].done,true);
+  assert.deepEqual(C.validate(copy).tasks[1].checks,checks);
+});
+
+test('invalid checklist entries are rejected without invoking accessors',()=>{
+  const valid={label:'First',done:true};
+  let read=false;
+  const bad={get label(){read=true;return 'Study';},done:true};
+  for (const checks of [null,[],[bad],[{...valid,done:1}],[{...valid,label:' '}],
+    [{...valid,label:'x'.repeat(101)}],[{...valid,extra:1}],Array(13).fill(valid)]){
+    assert.throws(()=>C.validate(fresh([task({checks})])),TypeError);
+  }
+  assert.equal(read,false);
+  assert.throws(()=>C.validate(fresh([task({kind:'break',checks:[valid]})])),TypeError);
+});
+
+test('early Done only records time if the task can be completed',()=>{
+  const s=fresh([task({repeat:'daily'})]);
+  s.done=Array.from({length:499},()=>task());
+  const start=+new Date(2026,11,28,12);
+  s.timer=C.toggle(s.timer,start);
+  assert.equal(T.finish(s,'2026-12-28',start+60000),false);
+  assert.equal(s.daily,undefined);
+  s.done.pop();
+  assert.ok(T.finish(s,'2026-12-28',start+90000));
+  assert.equal(C.validate(s).daily.days[0].partialSec,90);
+});
+
+test('linked task UUIDs survive round trips without leaking onto new dates',()=>{
+  const uid='00000000-0000-4000-8000-000000000001';
+  const s=fresh([task({uid,repeat:'daily'})]);
+  assert.deepEqual(C.validate(s),s);
+  assert.equal(C.validate(fresh([task({kind:'break',uid})])).tasks[0].uid,uid);
+  assert.ok(T.finish(s,'2026-12-28'));
+  assert.equal(s.tasks[0].uid,undefined);
+  assert.equal(s.done[0].uid,uid);
+  assert.deepEqual(C.validate(s),s);
+  T.undo(s,0);
+  assert.equal(s.tasks[0].uid,uid);
+  for (const uid of [null,'','x'.repeat(36),'01234567-0000-4000-1000-000000000001']){
+    assert.throws(()=>C.validate(fresh([task({uid})])),TypeError);
+  }
+  assert.throws(()=>C.validate(fresh([task({uid}),task({uid})])),TypeError);
+});

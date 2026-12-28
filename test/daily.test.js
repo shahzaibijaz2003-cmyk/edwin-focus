@@ -84,3 +84,74 @@ test('progress records are bounded to 366 active days and still import cleanly',
   assert.equal(restored.daily.days.length,366);
   assert.equal(D.summary(restored,new Date(noon(369))).streak,366);
 });
+
+test('Done early counts only focused seconds, including resumed timers, once',()=>{
+  const s=state(), start=noon(5);
+  s.timer=C.toggle(s.timer,start);
+  s.timer=C.toggle(s.timer,start+300000);
+  s.timer=C.toggle(s.timer,start+480000);
+  assert.equal(D.partial(s,start+780900),true);
+  assert.equal(D.partial(s,start+850000),false);
+  assert.equal(D.record(s,start+1900000),false);
+  const loaded=C.validate(s);
+  const stats=D.summary(loaded,new Date(start));
+  assert.equal(stats.today.partialSec,600);
+  assert.equal(stats.minutes,10);
+  assert.equal(stats.sessions,0);
+  assert.equal(stats.streak,0);
+  assert.deepEqual(s.daily.days,[{date:'2026-12-05',minutes:0,sessions:0,partialSec:600}]);
+  finish(loaded,25,start+1900000);
+  const combined=D.summary(C.validate(loaded),new Date(start));
+  assert.equal(combined.today.minutes,35);
+  assert.equal(combined.today.sessions,1);
+  assert.equal(combined.streak,1);
+});
+
+test('breaks, unstarted clocks and subsecond taps earn no early credit',()=>{
+  const s=state(), start=noon(6);
+  assert.equal(D.partial(s,start),false);
+  s.timer=C.toggle(s.timer,start);
+  assert.equal(D.partial(s,start+900),false);
+  s.tasks[0].kind='break';
+  assert.equal(D.partial(s,start+70000),false);
+  assert.equal(s.daily,undefined);
+});
+
+test('a late Done between ticks counts as a full timer just once',()=>{
+  const s=state(), start=noon(6);
+  s.timer=C.toggle(s.timer,start);
+  assert.equal(D.partial(s,start+1500000),true);
+  assert.equal(D.record(s,start+1500010),false);
+  assert.deepEqual(s.daily.days,[{date:'2026-12-06',minutes:25,sessions:1}]);
+});
+
+test('short efforts accumulate across dates but never manufacture a streak',()=>{
+  const s=state();
+  finish(s,25,noon(4));
+  for (const d of [5,6]){
+    s.timer=C.toggle(C.timer(),noon(d));
+    s.timer=C.toggle(s.timer,noon(d)+35000);
+    assert.ok(D.partial(s,noon(d)+660000));
+  }
+  finish(s,25,noon(7));
+  const stats=D.summary(C.validate(s),new Date(noon(7)));
+  assert.equal(stats.partialSec,70);
+  assert.equal(stats.minutes,51);
+  assert.equal(stats.sessions,2);
+  assert.equal(stats.streak,1);
+  assert.equal(D.summary(s,new Date(noon(6))).streak,0);
+});
+
+test('backups reject forged or impossible early time values',()=>{
+  const s=state();
+  finish(s,25,noon(5));
+  const row=s.daily.days[0];
+  for (const partialSec of [0,-5,1.2,'1',60000000,null]){
+    row.partialSec=partialSec;
+    assert.throws(()=>C.validate(s),TypeError);
+  }
+  let read=false;
+  Object.defineProperty(row,'partialSec',{get(){read=true;return 20;},enumerable:true});
+  assert.throws(()=>C.validate(s),TypeError);
+  assert.equal(read,false);
+});
