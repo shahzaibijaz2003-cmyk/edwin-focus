@@ -1,5 +1,14 @@
 # Changes
 
+## 0.7.0 · 28 December 2026
+
+- Preview a plan for a limited time window, navigate the week, track habits, keep a daily briefing and review, and check off subtasks in English or Roman Urdu.
+- Credit active time on early Done. Partial time contributes to the goal. Completed sessions and streaks still require a full focus timer.
+- Delay or snooze device alerts on the web, review recent due times, mark seen and maintain links from the task bell to edits.
+- Try typed or supported speech commands, browser-local AI planning where available and a Google Calendar draft for individual blocks.
+- Transfer an encrypted workspace between devices on demand, using a separate passphrase, a ChatGPT sign-in and short-lived codes. Local-only use remains the default.
+- Retain earlier v1 backups and keep the portable edition free of web integrations.
+
 ## 0.6.1 · 28 December 2026 · Web
 
 - See the next device reminder, local time and time remaining on Focus. Tap the card to manage all upcoming reminders. It shows seconds in the last minute and advances after the scheduled time.
