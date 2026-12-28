@@ -352,7 +352,11 @@ function hosted(input,endpoint=origin) {
     save();
     if (!warning) globalThis.EdwinSharing?.toggle(state.tasks[0]?.kind==='task',prior,state.timer);`);
   patch("img-src data:", "img-src 'self' data:; worker-src 'self'; manifest-src 'self'");
-  patch('</head>', '<link rel="manifest" href="./manifest.webmanifest">\n<link rel="icon" type="image/svg+xml" href="./edwin.svg">\n</head>');
+  patch('</head>', `<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./edwin-192.png">
+<link rel="icon" type="image/svg+xml" href="./edwin.svg">
+</head>`);
   return require('./reminders.js').addReminders(input,endpoint);
 }
 module.exports={hosted,sharing,words,origin};
