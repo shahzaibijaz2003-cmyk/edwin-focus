@@ -239,6 +239,65 @@ def exercise_upgrades(page):
     check_layout(page)
 
 
+def exercise_replan(page):
+    """Test a fixed departure, retained task identities, reporting and offline export."""
+    at = page.locator
+    page.clock.set_fixed_time("2028-02-29T14:20:00Z")
+    page.goto(HTML.as_uri())
+    for name, duration, priority in [("Email", 20, "low"), ("Study", 20, "high"), ("Write", 15, "normal")]:
+        at("#add").click()
+        at("#title").fill(name)
+        at("#minutes").fill(str(duration))
+        at("#task-project").fill("Personal")
+        at("#task-priority").select_option(priority)
+        at("#apply").click()
+
+    at("#plan").click()
+    at("#shift-details > summary").click()
+    at("#shift-add").click()
+    at("#shift-start").fill("16:00")
+    at("#shift-end").fill("22:00")
+    at("#shift-travel").fill("60")
+    check_layout(page)
+    at("#shift-save").click()
+    expect(at(".sh-status")).to_contain_text("Busy time updated")
+    at("#ag-panel > summary").click()
+    at("#ag-plus60").click()
+    at("#ag-preview").click()
+    expect(at("#ag-preview-list")).to_contain_text("40 min free")
+    expect(at("#ag-preview-list")).to_contain_text("Still in queue · Email")
+    check_layout(page)
+    at("#ag-apply").click()
+    schedule = download(page, "#ag-export", ".ics").decode("utf-8-sig")
+    assert "DTEND:20280229T150000Z" in schedule
+    assert "SUMMARY:Email" not in schedule
+    at("#ag-undo").click()
+    at("#home").click()
+    expect(at("#headline")).to_have_text("Email")
+    at("#plan").click()
+    at("#ag-preview").click()
+    at("#ag-apply").click()
+    page.reload()
+    expect(at("#headline")).to_have_text("Study")
+    expect(at("#agendaNext")).to_contain_text("Study")
+    expect(at("#pending .item")).to_have_count(3)
+    at("#ix-quick").click()
+    at("#ix-reason").select_option("noise")
+    at("#ix-note").fill("Loud room")
+    at("#ix-save").click()
+    at("#progressTab").click()
+    for tab, expected in [("week", "Weekly review"), ("projects", "Personal"),
+                          ("rewards", "First session"), ("journal", "Loud room")]:
+        at("#ix-" + tab).click()
+        expect(at("#ix-content")).to_contain_text(expected)
+        check_layout(page)
+    at("#lang").click()
+    check_layout(page)
+    at("#plan").click()
+    expect(at("#ag-panel > summary")).to_have_text("Din ka plan badlein")
+
+
+
 def check_browser(browser, width, height, mobile, scenario):
     context = browser.new_context(
         viewport={"width": width, "height": height}, is_mobile=mobile,
@@ -282,7 +341,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(executable_path=os.environ.get("BROWSER_PATH") or None)
         try:
             for profile in [args.profile] if args.profile else PROFILES:
-                for scenario in (exercise, exercise_upgrades):
+                for scenario in (exercise, exercise_upgrades, exercise_replan):
                     check_browser(browser, *PROFILES[profile], scenario)
                 reminder_smoke.check(browser, *PROFILES[profile], check_layout)
         finally:

@@ -80,10 +80,15 @@ function reminderClient(endpoint) {
     if(permission!=='granted')fail('denied');
     return exclusive(async()=>{
       const rows=await list(),fresh=[];
+      // Group identifiers are local only. Do not silently include unrelated
+      // pre-existing one-off alarms in a group that can later be cancelled.
+      const seriesId=options.repeat?crypto.randomUUID():null;
       for(const row of items){
-        if(![...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at&&r.taskUid===options.taskUid))
-          fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang,
+        const duplicate=[...rows,...fresh].some(r=>r.title===row.title&&r.at===row.at&&r.taskUid===options.taskUid);
+        if(duplicate&&seriesId)fail('overlap');
+        if(!duplicate)fresh.push({id:crypto.randomUUID(),title:row.title,at:row.at,lang:row.lang,
             ...(options.keep?{keep:true}:{}),
+            ...(seriesId?{seriesId,repeat:options.repeat}:{}),
             ...(options.taskUid?{taskUid:options.taskUid,followTitle:!!options.followTitle,linkedDay:options.linkedDay}:{})});
       }
       if(rows.length+fresh.length>50)fail('full');
@@ -106,9 +111,11 @@ function reminderClient(endpoint) {
     return exclusive(async()=>{
       const device=JSON.parse(localStorage.getItem(identity)||'null');
       if(!device?.token||!device.endpoint)fail('offline');
-      const active=await list(),remain=active.filter(r=>id!=='all'&&r.id!==id);
+      const active=await list();
+      const cancel=r=>id==='all'||r.id===id||(!!id?.seriesId&&r.seriesId===id.seriesId);
+      const remain=active.filter(r=>!cancel(r));
       await sync(device,remain);
-      await alarms('readwrite',s=>{for(const row of active)if(id==='all'||id===row.id)s.delete(row.id)});
+      await alarms('readwrite',s=>{for(const row of active)if(cancel(row))s.delete(row.id)});
       if(!remain.length) {
         try {
           const reg=registration||await navigator.serviceWorker?.getRegistration('./');
@@ -194,6 +201,26 @@ function reminderClient(endpoint) {
       if(changes.length)return replace(rows,changes);
     });
   }
+  // The planner asks for one reviewed batch. Guard against stale tabs and
+  // avoid moving a series (or a reminder that changed since the preview).
+  async function move(batch){
+    if(!Array.isArray(batch)||!batch.length||batch.length>50)fail('invalid');
+    return exclusive(async()=>{
+      const rows=await list(),now=Date.now(),ids=new Set();
+      const changes=batch.map(({id,from,at})=>{
+        const row=rows.find(r=>r.id===id);
+        if(!row||row.seriesId||ids.has(id)||row.at!==from||row.at<=now||
+           !Number.isSafeInteger(at)||at<=now||at>now+30*day)fail('invalid');
+        ids.add(id);
+        return {...row,at};
+      });
+      for(const row of changes){
+        if([...rows.filter(r=>!ids.has(r.id)),...changes].some(r=>r.id!==row.id&&
+           r.title===row.title&&r.taskUid===row.taskUid&&r.at===row.at))fail('overlap');
+      }
+      return replace(rows,changes);
+    });
+  }
   async function snooze(item,minutes){
     if(![5,10,15].includes(minutes))fail('invalid');
     const now=Date.now();
@@ -210,6 +237,6 @@ function reminderClient(endpoint) {
       return replace(rows,[{...row,at}]);
     });
   }
-  return {status,list,add,remove,history,acknowledge,clearHistory,revise,snooze};
+  return {status,list,add,remove,history,acknowledge,clearHistory,revise,snooze,move};
 }
 module.exports={reminderClient};

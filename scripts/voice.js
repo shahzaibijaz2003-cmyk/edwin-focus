@@ -18,14 +18,27 @@ function voice({edit,screen,toast,icon}={}) {
     if(/^(?:(?:open|show)(?: my)? )?(?:progress|taraqqi|ترقی|پروگریس)(?: dikhao| kholo| دکھاؤ| دکھاو)?$/i.test(s))return {kind:'progress'};
     if(/^(?:(?:open|show)(?: my)? )?(?:habits|aadatein|عادتیں)(?: dikhao| دکھاؤ)?$/i.test(s))return {kind:'habits'};
     if(/^(?:(?:open|show)(?: my)? )?(?:reminders?|yaad dehani|ریمائنڈر)(?: dikhao| kholo| دکھاؤ)?$/i.test(s))return {kind:'reminders'};
+    if(/^(?:open |show )?(?:shift planner|shifts|meri shift|meri shifts)(?: dikhao| kholo)?$/i.test(s))return {kind:'shifts'};
+    const revise=digits(s).match(/^(?:replan(?: my day)?|plan badlo|din ka plan badlo|mere paas|meray paas|i have|i['’]ve got)(?: (?:for )?(\d{1,4}) (?:minutes?|mins?|منٹ)(?: (?:left|hain|hain baqi|bachay hain|bache hain))?)?$/i);
+    if(revise){
+      if(!revise[1]&&!/^(replan|plan badlo|din ka plan badlo)/i.test(s))return null;
+      const minutes=revise[1]?Number(revise[1]):null;
+      if(minutes!==null&&(!minutes||minutes>1440))return null;
+      return {kind:'replan',minutes,text:s};
+    }
     const plan=s.match(/^(?:plan banao|plan|mansooba banao|پلان بناؤ|منصوبہ بناؤ) (.+)$/i);
     if(plan)return {kind:'plan',text:digits(plan[1]).replace(/^(\d+) منٹ /,'$1 minutes ').replace(/ اور /g,', ')};
     const task=s.match(/^(?:add (?:a )?task|new task|kaam (?:banao|likho|joro)|کام (?:بناؤ|لکھو))[,،:]? (.+)$/i);
     if(task){
-      const parts=task[1].match(/^(.+?)(?: for)? ([^ ]+|twenty[ -]five) (?:mins?|minutes?|منٹ)$/i);
-      const text=parts?parts[1]:task[1], minutes=parts?amount(parts[2]):null;
-      if(text.length>140 || (parts && (!Number.isInteger(minutes)||minutes<1||minutes>1440)))return null;
-      return {kind:'task',text,minutes};
+      let title=task[1],extra={};
+      const project=title.match(/\s+#([^#\n]{1,40})$/);
+      if(project){extra.project=project[1].trim();title=title.slice(0,project.index);}
+      const day=title.match(/^(today|tomorrow|aaj|kal)\s+|\s+(?:due )?(today|tomorrow|aaj|kal)$/i);
+      if(day){extra.offset=/tomorrow|kal/i.test(day[0])?1:0;title=title.replace(day[0],'');}
+      const parts=title.match(/^(.+?)(?: for)? ([^ ]+|twenty[ -]five) (?:mins?|minutes?|منٹ)$/i);
+      const text=parts?parts[1]:title, minutes=parts?amount(parts[2]):null;
+      if(!text.trim()||text.length>140 || (parts && (!Number.isInteger(minutes)||minutes<1||minutes>1440)))return null;
+      return {kind:'task',text,minutes,...extra};
     }
     const rem=s.match(/^(?:remind me in|yaad dilao|یاد دلاؤ) (.+?) (?:mins?|minutes?|منٹ)(?: to| baad| بعد)?[,،:]? (.+)$/i);
     if(rem){
@@ -33,6 +46,11 @@ function voice({edit,screen,toast,icon}={}) {
       if(Number.isInteger(minutes)&&minutes>0&&minutes<=43200&&rem[2].length<=140)
         return {kind:'reminder',minutes,text:rem[2]};
     }
+    // Send only plausible reminder notes to the date parser. Ambiguous dates
+    // are clarified in the editable reminder dialog before any permission prompt.
+    if(!rem && s.length<=300 && /\b(?:tomorrow|today|kal|aaj|roz|rozana|har|every|daily|weekly|monthly|weekdays|remind me|yaad dilao|yaad dilana)\b/i.test(s) &&
+      /(?:\d+\s*(?:am|pm|baje|bajay|ghantay|hours?|hrs?|minutes?|mins?)\b|\d{1,2}:\d\d)/i.test(digits(s)))
+      return {kind:'phrase',text:digits(s)};
     return null;
   }
   if(typeof document==='undefined')return {parse};
@@ -86,6 +104,7 @@ function voice({edit,screen,toast,icon}={}) {
       planner:t('Open Planner','Mansooba kholein'),progress:t('Show progress','Taraqqi dekhein'),
       habits:t('Show habits','Aadatein dekhein'),reminders:t('Show reminders','Yaad dehaniyan dekhein'),
       task:t('Review task','Kaam dekhein'),reminder:t('Review reminder','Yaad dehani dekhein'),
+      replan:t('Replan my day','Din ka plan badlein'),shifts:t('Open shifts','Shifts kholein'),phrase:t('Review reminder','Yaad dehani dekhein'),
       plan:t('Review plan','Mansooba dekhein')
     };
     apply.hidden=!a;
@@ -120,6 +139,9 @@ function voice({edit,screen,toast,icon}={}) {
     const commands=[
       t('Add task Read for 25 minutes','Kaam banao Parhai 25 minute'),
       t('Remind me in 5 minutes to call home','Yaad dilao 5 minute baad ghar phone karna'),
+      t('Every Friday at 9 pm call home','Har Jumma raat 9 baje Ammi ko call'),
+      t('Replan my day for 40 minutes','Mere paas 40 minute hain'),
+      t('Open shifts','Meri shifts dikhao'),
       t('Show progress','Taraqqi dikhao'),t('Show habits','Aadatein dikhao'),
       t('Open planner','Mansooba kholo'),t('Show reminders','Yaad dehani dikhao'),
       t('Plan 45 minutes for revision and writing','Mansooba banao 45 minute parhai aur likhai')
@@ -183,6 +205,20 @@ function voice({edit,screen,toast,icon}={}) {
     }
     panel.close();
     if(a.kind==='planner')return screen(1);
+    if(a.kind==='phrase')return globalThis.EdwinReminders.natural(a.text);
+    if(a.kind==='replan'||a.kind==='shifts'){
+      screen(1);
+      const section=$(a.kind==='replan'?'ag-panel':'shift-details');
+      section.open=true;
+      if(a.minutes){
+        const d=Math.ceil(Date.now()/60000)*60000;
+        const wall=ms=>new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16);
+        $('ag-from').value=wall(d);$('ag-to').value=wall(d+a.minutes*60000);
+        $('ag-from').dispatchEvent(new Event('input',{bubbles:true}));
+        if(!$('ag-preview').disabled)$('ag-preview').click();
+      }
+      section.scrollIntoView({block:'start'});return;
+    }
     if(a.kind==='progress'||a.kind==='habits'){
       screen(2);
       if(a.kind==='habits')$('rt-habits')?.scrollIntoView({block:'start'});
@@ -201,6 +237,11 @@ function voice({edit,screen,toast,icon}={}) {
       edit();
       if(!$('editor').open)return;
       $('title').value=a.text;
+      if(a.offset!==undefined){
+        const d=new Date();d.setDate(d.getDate()+a.offset);
+        $('task-due').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      }
+      if(a.project){$('task-project').value=a.project;$('task-project').dispatchEvent(new Event('input'));}
       if(a.minutes)$('minutes').value=a.minutes;
       return;
     }
