@@ -22,8 +22,48 @@ function upcomingReminders(date, rows, lang, now=Date.now()) {
   return {date,tasks,alerts};
 }
 
+// Compute from absolute times so a suspended phone never accumulates drift.
+function nextReminder(items,now,lang){
+ const pending=items.filter(row=>Number.isSafeInteger(row?.at)&&row.at>now&&row.at<=8640000000000000);
+ if(!pending.length)return null;
+ const item=pending.reduce((a,b)=>a.at<=b.at?a:b);
+ const ms=item.at-now,minutes=Math.ceil(ms/60000),ur=lang==='ur';
+ const days=Math.floor(minutes/1440),hours=Math.floor(minutes/60)%24,mins=minutes%60;
+ const parts=[];
+ if(ms<60000)parts.push(Math.ceil(ms/1000)+' sec');
+ else{
+  if(days)parts.push(days+(ur?' din':days===1?' day':' days'));
+  if(hours)parts.push(hours+(ur?(hours===1?' ghanta':' ghante'):' hr'));
+  if(mins&&!days)parts.push(mins+' min');
+ }
+ const value=parts.join(' ');
+ return {item,count:pending.length,label:ur?value+' baad':'In '+value};
+}
+
 const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg>';
 const style=`
+#rem-next{display:flex;align-items:center;text-align:left;width:100%;margin:0 0 14px;padding:13px 18px;gap:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 2px 6px #143b2c04}
+#rem-next:hover{border-color:var(--leaf)}
+#rem-next .rem-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--wash);color:var(--leaf)}
+#rem-next .rem-mark svg{width:21px;height:21px}
+.rem-caption{display:flex;gap:3px;flex-direction:column;flex:1;min-width:0}
+.rem-caption small{font-size:12px;font-weight:400;color:var(--muted)}
+#rem-next-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.rem-timing{display:grid;gap:4px;text-align:right;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+#rem-left{font-weight:700;font-size:15px;color:var(--leaf)}
+#rem-next .rem-jump{flex:none;color:var(--leaf);width:16px;height:16px}
+#rem-count{margin-left:5px;font-weight:700;color:var(--leaf)}
+#rem-list-head{scroll-margin:20px}
+@media(max-width:600px){
+ #rem-next{padding:11px 12px;gap:9px;margin-bottom:12px;border-radius:14px}
+ #rem-next-title{font-size:14px}
+ #rem-left{font-size:13px}
+ .rem-timing,.rem-caption small{font-size:11px}
+ #rem-next .rem-mark{height:33px;width:33px}
+ #rem-next .rem-jump{display:none}
+}
+@media(max-width:360px){#rem-next .rem-mark{display:none}}
+
 .rem-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 #rem-open{background:#e2ece4;color:#195544;min-height:40px;padding:8px 13px}
 #rem-open:hover{background:#d6e5d8}
@@ -68,6 +108,13 @@ const style=`
 }
 @media(max-width:455px){.rem-meta{flex-basis:100%;justify-content:space-between}#desk>.meta{gap:9px}}
 `;
+const dashboard=`
+    <button id="rem-next" type="button" aria-haspopup="dialog" hidden>
+      <span class="rem-mark">${bell}</span>
+      <span class="rem-caption"><small><span data-rem="next"></span><span id="rem-count"></span></small><b dir="auto" id="rem-next-title"></b></span>
+      <span class="rem-timing"><b id="rem-left"></b><time id="rem-due"></time></span>
+      <svg class="rem-jump" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button>`;
 const dialog=`
 <dialog id="rem-dialog" aria-labelledby="rem-head">
   <div class="row"><h2 id="rem-head" data-rem="heading"></h2><button id="rem-close" type="button" class="icon">×</button></div>
@@ -92,7 +139,7 @@ const dialog=`
     <p class="hint" data-rem="apple"></p>
     <p class="hint" data-rem="guide"></p>
   </details>
-  <div class="rem-group"><h3 data-rem="upcoming"></h3>
+  <div class="rem-group"><h3 id="rem-list-head" tabindex="-1" data-rem="upcoming"></h3>
     <p class="hint" data-rem="independent"></p>
     <div id="rem-existing"></div>
     <button class="risk outline" id="rem-all" type="button" data-rem="clear" hidden></button>
@@ -100,6 +147,7 @@ const dialog=`
 </dialog>`;
 
 const copy={
+ next:['Next reminder','Agli yaad dehani'],today:['Today','Aaj'],tomorrowLabel:['Tomorrow','Kal'],
  heading:['Reminders','Yaad dehani'],
  plan:['Remind me of tasks','Kaam yaad dilayein'],
  planHint:['Upcoming tasks only, in local time. Breaks and past start times are skipped.','Sirf aanay walay kaam, aap ke maqami waqt par. Waqfay aur guzray huay auqaat shaamil nahi.'],
@@ -143,16 +191,59 @@ const copy={
  failed:['Could not confirm the change. Check your connection and reopen reminders.','Tabdeeli ki tasdeeq nahi hui. Internet check kar ke dobara kholein.']
 };
 
-function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy){
+function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy,compute=nextReminder){
  const el=id=>document.getElementById('rem-'+id), dialog=el('dialog');
  const lang=()=>document.documentElement.lang.startsWith('ur')?'ur':'en';
  const t=k=>copy[k][lang()==='ur'?1:0];
  const P=globalThis.EdwinPlan;
  let client,plan=null,busy=false,ready=false,checked=0,opened=0,submitted=false;
  try{client=reminderClient(endpoint)}catch{client=null}
+ // This panel only reads existing local alarms. It never requests push permission.
+ let saved=[],refreshId=0,timerId=null;
+ function paint(){
+  if(timerId!==null)clearTimeout(timerId);
+  timerId=null;
+  const now=Date.now(),next=compute(saved,now,lang());
+  el('next').hidden=!next;
+  if(!next){el('next-title').textContent='';return}
+  const {item,label,count}=next;
+  const at=new Date(item.at),today=new Date(now),tomorrow=new Date(now);
+  tomorrow.setDate(today.getDate()+1);
+  const day=at.toDateString()===today.toDateString()?t('today'):
+    at.toDateString()===tomorrow.toDateString()?t('tomorrowLabel'):
+    at.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const write=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
+  write('next-title',item.title);
+  write('count',count>1?'+'+(count-1):'');
+  write('left',label);
+  write('due',day+' · '+at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}));
+  el('due').dateTime=at.toISOString();
+  if(document.hidden)return;
+  const ms=item.at-now,unit=ms<=60000?1000:60000;
+  timerId=setTimeout(()=>{
+   if(Date.now()>=item.at && dialog.open && !busy)list(el('existing'),saved.filter(row=>row.at>Date.now()),true);
+   paint();
+  },ms%unit||unit);
+ }
+ function remember(rows){
+  refreshId++;
+  saved=rows;
+  paint()
+ }
+ async function refresh(){
+  if(!client||busy||document.hidden)return;
+  const id=++refreshId;
+  try{
+   const records=await client.list();
+   if(id!==refreshId||busy)return;
+   remember(records);
+   if(dialog.open)list(el('existing'),records,true)
+  }catch{if(id===refreshId)remember([])}
+ }
  function translate(){
   document.querySelectorAll('[data-rem]').forEach(n=>n.textContent=t(n.dataset.rem));
   el('close').setAttribute('aria-label',t('close'));
+  paint();
  }
  const say=(key,error=false)=>{
   el('message').textContent=key?t(key):'';
@@ -223,7 +314,7 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
    busy=true;update();say('saving');
    // add runs synchronously up to its own permission request in the click task.
    const next=await (id===undefined?client.add(selection().alerts):client.remove(id));
-   list(el('existing'),next,true);submitted=id===undefined;
+   remember(next);list(el('existing'),next,true);submitted=id===undefined;
    say(submitted?'saved':'removed')
   }catch(error){
    if(['inactive','offline','denied'].includes(error?.message))availability(error.message);
@@ -266,7 +357,7 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
   else {submitted=false;update();say('')}
  };
  el('close').onclick=()=>dialog.close();
- function open(task,schedule){
+ function open(task,schedule,showList=false){
   translate();plan=schedule||null;ready=false;submitted=false;say('');
   el('many').hidden=!plan;el('single').hidden=!!plan;
   if(plan){
@@ -281,10 +372,23 @@ function controls(endpoint,reminderClient,calendarAlerts,upcomingReminders,copy)
   el('existing').replaceChildren();el('all').hidden=true;
   retry();dialog.showModal();dialog.scrollTop=0;
   const current=++opened;
+  if(showList){
+   list(el('existing'),saved.filter(r=>r.at>Date.now()),true);
+   el('list-head').focus({preventScroll:true});
+   el('list-head').scrollIntoView({block:'start'})
+  }
   if(client)Promise.resolve().then(()=>client.list()).then(records=>{
-   if(current===opened&&!busy&&!submitted){list(el('existing'),records,true);update()}
+   if(current===opened&&!busy&&!submitted){remember(records);list(el('existing'),records,true);update()}
   }).catch(()=>{if(current===opened&&!busy&&!submitted)el('existing').textContent=t('listFail')})
  }
+ el('next').onclick=()=>open(null,null,true);
+ document.addEventListener?.('visibilitychange',()=>{
+  if(document.hidden){if(timerId!==null)clearTimeout(timerId);timerId=null}
+  else {paint();refresh()}
+ });
+ globalThis.addEventListener?.('pageshow',event=>{if(event.persisted)refresh()});
+ globalThis.addEventListener?.('focus',refresh);
+ refresh();
  return {open,translate}
 }
 
@@ -294,9 +398,10 @@ function addReminders(input,endpoint) {
   if(input.split(token).length!==2)throw Error('Expected one reminder anchor: '+token);
   input=input.replace(token,()=>replacement)
  }
- const script='globalThis.EdwinReminders=('+controls.toString()+')('+[JSON.stringify(endpoint),reminderClient.toString(),calendarAlerts.toString(),upcomingReminders.toString(),JSON.stringify(copy)].join(',')+');';
+ const script='globalThis.EdwinReminders=('+controls.toString()+')('+[JSON.stringify(endpoint),reminderClient.toString(),calendarAlerts.toString(),upcomingReminders.toString(),JSON.stringify(copy),nextReminder.toString()].join(',')+');';
  if(/<\/script/i.test(script))throw Error('Invalid reminder module');
  patch('</style>',style+'\n</style>');
+ patch('<section class="view" aria-labelledby="headline">',dashboard+'\n    <section class="view" aria-labelledby="headline">');
  patch('<span id="local"></span>','<div class="rem-meta"><span id="local"></span><button type="button" id="rem-open" aria-haspopup="dialog">'+bell+'<span data-rem="heading"></span></button></div>');
  patch('<button class="outline" id="calendar"', '<button class="outline" type="button" id="rem-plan" aria-haspopup="dialog">'+bell+'<span data-rem="plan"></span></button>\n            <button class="outline" id="calendar"');
  patch('<div id="toast"',dialog+'\n<div id="toast"');
@@ -317,4 +422,4 @@ function addReminders(input,endpoint) {
   $('calendar').onclick = ()=>{`);
  return input
 }
-module.exports={addReminders,upcomingReminders};
+module.exports={addReminders,upcomingReminders,nextReminder};
