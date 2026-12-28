@@ -351,6 +351,8 @@ function hosted(input,endpoint=origin) {
     state.timer = C.toggle(state.timer,now);
     save();
     if (!warning) globalThis.EdwinSharing?.toggle(state.tasks[0]?.kind==='task',prior,state.timer);`);
-  return input;
+  patch("img-src data:", "img-src 'self' data:; worker-src 'self'; manifest-src 'self'");
+  patch('</head>', '<link rel="manifest" href="./manifest.webmanifest">\n<link rel="icon" type="image/svg+xml" href="./edwin.svg">\n</head>');
+  return require('./reminders.js').addReminders(input,endpoint);
 }
 module.exports={hosted,sharing,words,origin};
